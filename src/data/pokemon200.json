@@ -1,0 +1,5157 @@
+[
+  {
+    "id": 1,
+    "slug": "bulbasaur",
+    "name": "妙蛙种子",
+    "rarity": 2,
+    "energy": 60,
+    "types": [
+      "Grass",
+      "Poison"
+    ],
+    "stats": [
+      78,
+      56,
+      70,
+      56,
+      68,
+      54
+    ],
+    "move": [
+      "藤鞭",
+      "Grass",
+      "Physical",
+      66
+    ],
+    "mech": null
+  },
+  {
+    "id": 2,
+    "slug": "ivysaur",
+    "name": "妙蛙草",
+    "rarity": 3,
+    "energy": 90,
+    "types": [
+      "Grass",
+      "Poison"
+    ],
+    "stats": [
+      104,
+      74,
+      92,
+      74,
+      88,
+      70
+    ],
+    "move": [
+      "飞叶快刀",
+      "Grass",
+      "Physical",
+      88
+    ],
+    "mech": null
+  },
+  {
+    "id": 3,
+    "slug": "venusaur",
+    "name": "妙蛙花",
+    "rarity": 5,
+    "energy": 144,
+    "types": [
+      "Grass",
+      "Poison"
+    ],
+    "stats": [
+      144,
+      100,
+      128,
+      102,
+      118,
+      96
+    ],
+    "move": [
+      "疯狂植物",
+      "Grass",
+      "Special",
+      136
+    ],
+    "mech": "DYNAMAX",
+    "mechLabel": "超极巨灰飞鞭灭"
+  },
+  {
+    "id": 4,
+    "slug": "charmander",
+    "name": "小火龙",
+    "rarity": 2,
+    "energy": 64,
+    "types": [
+      "Fire"
+    ],
+    "stats": [
+      82,
+      62,
+      68,
+      54,
+      58,
+      66
+    ],
+    "move": [
+      "火花",
+      "Fire",
+      "Special",
+      68
+    ],
+    "mech": null
+  },
+  {
+    "id": 5,
+    "slug": "charmeleon",
+    "name": "火恐龙",
+    "rarity": 3,
+    "energy": 92,
+    "types": [
+      "Fire"
+    ],
+    "stats": [
+      108,
+      78,
+      92,
+      68,
+      74,
+      82
+    ],
+    "move": [
+      "火焰牙",
+      "Fire",
+      "Physical",
+      88
+    ],
+    "mech": null
+  },
+  {
+    "id": 6,
+    "slug": "charizard",
+    "name": "喷火龙",
+    "rarity": 6,
+    "energy": 168,
+    "types": [
+      "Fire",
+      "Flying"
+    ],
+    "stats": [
+      164,
+      118,
+      146,
+      102,
+      108,
+      124
+    ],
+    "move": [
+      "爆炸烈焰",
+      "Fire",
+      "Special",
+      150
+    ],
+    "mech": "DYNAMAX",
+    "mechLabel": "超极巨地狱灭焰"
+  },
+  {
+    "id": 7,
+    "slug": "squirtle",
+    "name": "杰尼龟",
+    "rarity": 2,
+    "energy": 60,
+    "types": [
+      "Water"
+    ],
+    "stats": [
+      80,
+      56,
+      62,
+      72,
+      68,
+      52
+    ],
+    "move": [
+      "水枪",
+      "Water",
+      "Special",
+      66
+    ],
+    "mech": null
+  },
+  {
+    "id": 8,
+    "slug": "wartortle",
+    "name": "卡咪龟",
+    "rarity": 3,
+    "energy": 90,
+    "types": [
+      "Water"
+    ],
+    "stats": [
+      104,
+      74,
+      82,
+      94,
+      88,
+      68
+    ],
+    "move": [
+      "水流尾",
+      "Water",
+      "Physical",
+      88
+    ],
+    "mech": null
+  },
+  {
+    "id": 9,
+    "slug": "blastoise",
+    "name": "水箭龟",
+    "rarity": 5,
+    "energy": 144,
+    "types": [
+      "Water"
+    ],
+    "stats": [
+      146,
+      102,
+      116,
+      122,
+      122,
+      94
+    ],
+    "move": [
+      "加农水炮",
+      "Water",
+      "Special",
+      136
+    ],
+    "mech": "DYNAMAX",
+    "mechLabel": "超极巨水炮轰击"
+  },
+  {
+    "id": 12,
+    "slug": "butterfree",
+    "name": "巴大蝶",
+    "rarity": 3,
+    "energy": 92,
+    "types": [
+      "Bug",
+      "Flying"
+    ],
+    "stats": [
+      88,
+      90,
+      68,
+      89,
+      65,
+      95
+    ],
+    "move": [
+      "虫鸣",
+      "Bug",
+      "Special",
+      91
+    ],
+    "mech": null
+  },
+  {
+    "id": 18,
+    "slug": "pidgeot",
+    "name": "大比鸟",
+    "rarity": 3,
+    "energy": 80,
+    "types": [
+      "Normal",
+      "Flying"
+    ],
+    "stats": [
+      94,
+      100,
+      83,
+      81,
+      98,
+      81
+    ],
+    "move": [
+      "暴风",
+      "Flying",
+      "Special",
+      83
+    ],
+    "mech": "MEGA",
+    "mechLabel": "超级大比鸟"
+  },
+  {
+    "id": 25,
+    "slug": "pikachu",
+    "name": "皮卡丘",
+    "rarity": 5,
+    "energy": 138,
+    "types": [
+      "Electric"
+    ],
+    "stats": [
+      128,
+      98,
+      118,
+      82,
+      88,
+      134
+    ],
+    "move": [
+      "十万伏特",
+      "Electric",
+      "Special",
+      128
+    ],
+    "mech": "Z_MOVE",
+    "mechLabel": "千万伏特 Z"
+  },
+  {
+    "id": 26,
+    "slug": "raichu",
+    "name": "雷丘",
+    "rarity": 4,
+    "energy": 118,
+    "types": [
+      "Electric"
+    ],
+    "stats": [
+      122,
+      102,
+      110,
+      80,
+      92,
+      126
+    ],
+    "move": [
+      "打雷",
+      "Electric",
+      "Special",
+      116
+    ],
+    "mech": null
+  },
+  {
+    "id": 37,
+    "slug": "vulpix",
+    "name": "六尾",
+    "rarity": 2,
+    "energy": 58,
+    "types": [
+      "Fire"
+    ],
+    "stats": [
+      81,
+      67,
+      58,
+      71,
+      50,
+      66
+    ],
+    "move": [
+      "火焰漩涡",
+      "Fire",
+      "Special",
+      61
+    ],
+    "mech": null
+  },
+  {
+    "id": 38,
+    "slug": "ninetales",
+    "name": "九尾",
+    "rarity": 3,
+    "energy": 88,
+    "types": [
+      "Fire"
+    ],
+    "stats": [
+      90,
+      102,
+      81,
+      79,
+      74,
+      84
+    ],
+    "move": [
+      "大字爆炎",
+      "Fire",
+      "Special",
+      81
+    ],
+    "mech": null
+  },
+  {
+    "id": 39,
+    "slug": "jigglypuff",
+    "name": "胖丁",
+    "rarity": 3,
+    "energy": 86,
+    "types": [
+      "Normal",
+      "Fairy"
+    ],
+    "stats": [
+      81,
+      97,
+      89,
+      83,
+      92,
+      81
+    ],
+    "move": [
+      "巨声",
+      "Normal",
+      "Special",
+      92
+    ],
+    "mech": null
+  },
+  {
+    "id": 52,
+    "slug": "meowth",
+    "name": "喵喵",
+    "rarity": 3,
+    "energy": 82,
+    "types": [
+      "Normal"
+    ],
+    "stats": [
+      101,
+      79,
+      83,
+      95,
+      77,
+      90
+    ],
+    "move": [
+      "聚宝功",
+      "Normal",
+      "Physical",
+      82
+    ],
+    "mech": null
+  },
+  {
+    "id": 54,
+    "slug": "psyduck",
+    "name": "可达鸭",
+    "rarity": 3,
+    "energy": 88,
+    "types": [
+      "Water"
+    ],
+    "stats": [
+      88,
+      70,
+      80,
+      87,
+      96,
+      88
+    ],
+    "move": [
+      "念力",
+      "Psychic",
+      "Special",
+      88
+    ],
+    "mech": null
+  },
+  {
+    "id": 58,
+    "slug": "growlithe",
+    "name": "卡蒂狗",
+    "rarity": 2,
+    "energy": 62,
+    "types": [
+      "Fire"
+    ],
+    "stats": [
+      84,
+      72,
+      68,
+      56,
+      58,
+      68
+    ],
+    "move": [
+      "蓄能焰袭",
+      "Fire",
+      "Physical",
+      68
+    ],
+    "mech": null
+  },
+  {
+    "id": 59,
+    "slug": "arcanine",
+    "name": "风速狗",
+    "rarity": 4,
+    "energy": 124,
+    "types": [
+      "Fire"
+    ],
+    "stats": [
+      134,
+      118,
+      108,
+      92,
+      92,
+      114
+    ],
+    "move": [
+      "闪焰冲锋",
+      "Fire",
+      "Physical",
+      120
+    ],
+    "mech": null
+  },
+  {
+    "id": 65,
+    "slug": "alakazam",
+    "name": "胡地",
+    "rarity": 5,
+    "energy": 142,
+    "types": [
+      "Psychic"
+    ],
+    "stats": [
+      110,
+      108,
+      96,
+      132,
+      129,
+      119
+    ],
+    "move": [
+      "精神强念",
+      "Psychic",
+      "Special",
+      142
+    ],
+    "mech": "MEGA",
+    "mechLabel": "超级胡地"
+  },
+  {
+    "id": 68,
+    "slug": "machamp",
+    "name": "怪力",
+    "rarity": 5,
+    "energy": 149,
+    "types": [
+      "Fighting"
+    ],
+    "stats": [
+      144,
+      112,
+      109,
+      143,
+      119,
+      117
+    ],
+    "move": [
+      "爆裂拳",
+      "Fighting",
+      "Physical",
+      129
+    ],
+    "mech": "DYNAMAX",
+    "mechLabel": "超极巨会心一击"
+  },
+  {
+    "id": 80,
+    "slug": "slowbro",
+    "name": "呆壳兽",
+    "rarity": 3,
+    "energy": 82,
+    "types": [
+      "Water",
+      "Psychic"
+    ],
+    "stats": [
+      88,
+      68,
+      103,
+      94,
+      62,
+      69
+    ],
+    "move": [
+      "热水",
+      "Water",
+      "Special",
+      84
+    ],
+    "mech": null
+  },
+  {
+    "id": 92,
+    "slug": "gastly",
+    "name": "鬼斯",
+    "rarity": 2,
+    "energy": 62,
+    "types": [
+      "Ghost",
+      "Poison"
+    ],
+    "stats": [
+      74,
+      50,
+      84,
+      46,
+      56,
+      78
+    ],
+    "move": [
+      "奇异之风",
+      "Ghost",
+      "Special",
+      68
+    ],
+    "mech": null
+  },
+  {
+    "id": 93,
+    "slug": "haunter",
+    "name": "鬼斯通",
+    "rarity": 3,
+    "energy": 94,
+    "types": [
+      "Ghost",
+      "Poison"
+    ],
+    "stats": [
+      96,
+      64,
+      108,
+      60,
+      72,
+      98
+    ],
+    "move": [
+      "暗影爪",
+      "Ghost",
+      "Physical",
+      88
+    ],
+    "mech": null
+  },
+  {
+    "id": 94,
+    "slug": "gengar",
+    "name": "耿鬼",
+    "rarity": 5,
+    "energy": 146,
+    "types": [
+      "Ghost",
+      "Poison"
+    ],
+    "stats": [
+      136,
+      88,
+      146,
+      86,
+      96,
+      132
+    ],
+    "move": [
+      "暗影球",
+      "Ghost",
+      "Special",
+      134
+    ],
+    "mech": "DYNAMAX",
+    "mechLabel": "超极巨幻影幽魂"
+  },
+  {
+    "id": 95,
+    "slug": "onix",
+    "name": "大岩蛇",
+    "rarity": 3,
+    "energy": 90,
+    "types": [
+      "Rock",
+      "Ground"
+    ],
+    "stats": [
+      83,
+      86,
+      85,
+      84,
+      88,
+      83
+    ],
+    "move": [
+      "岩石封锁",
+      "Rock",
+      "Physical",
+      86
+    ],
+    "mech": null
+  },
+  {
+    "id": 104,
+    "slug": "cubone",
+    "name": "卡拉卡拉",
+    "rarity": 3,
+    "energy": 97,
+    "types": [
+      "Ground"
+    ],
+    "stats": [
+      85,
+      93,
+      75,
+      64,
+      70,
+      100
+    ],
+    "move": [
+      "骨头回力镖",
+      "Ground",
+      "Physical",
+      83
+    ],
+    "mech": null
+  },
+  {
+    "id": 115,
+    "slug": "kangaskhan",
+    "name": "袋兽",
+    "rarity": 3,
+    "energy": 84,
+    "types": [
+      "Normal"
+    ],
+    "stats": [
+      95,
+      91,
+      84,
+      95,
+      65,
+      82
+    ],
+    "move": [
+      "百万吨重拳",
+      "Normal",
+      "Physical",
+      87
+    ],
+    "mech": "MEGA",
+    "mechLabel": "超级袋兽"
+  },
+  {
+    "id": 123,
+    "slug": "scyther",
+    "name": "飞天螳螂",
+    "rarity": 3,
+    "energy": 97,
+    "types": [
+      "Bug",
+      "Flying"
+    ],
+    "stats": [
+      99,
+      101,
+      74,
+      68,
+      75,
+      93
+    ],
+    "move": [
+      "连斩",
+      "Bug",
+      "Physical",
+      90
+    ],
+    "mech": null
+  },
+  {
+    "id": 125,
+    "slug": "electabuzz",
+    "name": "电击兽",
+    "rarity": 3,
+    "energy": 87,
+    "types": [
+      "Electric"
+    ],
+    "stats": [
+      107,
+      94,
+      75,
+      75,
+      89,
+      84
+    ],
+    "move": [
+      "雷电拳",
+      "Electric",
+      "Physical",
+      84
+    ],
+    "mech": null
+  },
+  {
+    "id": 126,
+    "slug": "magmar",
+    "name": "鸭嘴火兽",
+    "rarity": 3,
+    "energy": 95,
+    "types": [
+      "Fire"
+    ],
+    "stats": [
+      114,
+      73,
+      87,
+      90,
+      72,
+      71
+    ],
+    "move": [
+      "喷射火焰",
+      "Fire",
+      "Special",
+      89
+    ],
+    "mech": null
+  },
+  {
+    "id": 129,
+    "slug": "magikarp",
+    "name": "鲤鱼王",
+    "rarity": 2,
+    "energy": 44,
+    "types": [
+      "Water"
+    ],
+    "stats": [
+      66,
+      44,
+      42,
+      64,
+      48,
+      80
+    ],
+    "move": [
+      "撞击",
+      "Normal",
+      "Physical",
+      54
+    ],
+    "mech": null
+  },
+  {
+    "id": 130,
+    "slug": "gyarados",
+    "name": "暴鲤龙",
+    "rarity": 5,
+    "energy": 146,
+    "types": [
+      "Water",
+      "Flying"
+    ],
+    "stats": [
+      148,
+      138,
+      86,
+      98,
+      112,
+      102
+    ],
+    "move": [
+      "攀瀑",
+      "Water",
+      "Physical",
+      134
+    ],
+    "mech": "MEGA",
+    "mechLabel": "超级暴鲤龙"
+  },
+  {
+    "id": 131,
+    "slug": "lapras",
+    "name": "拉普拉斯",
+    "rarity": 4,
+    "energy": 122,
+    "types": [
+      "Water",
+      "Ice"
+    ],
+    "stats": [
+      154,
+      92,
+      102,
+      94,
+      106,
+      74
+    ],
+    "move": [
+      "冰冻光束",
+      "Ice",
+      "Special",
+      116
+    ],
+    "mech": "DYNAMAX",
+    "mechLabel": "超极巨极光旋律"
+  },
+  {
+    "id": 132,
+    "slug": "ditto",
+    "name": "百变怪",
+    "rarity": 3,
+    "energy": 87,
+    "types": [
+      "Normal"
+    ],
+    "stats": [
+      91,
+      97,
+      76,
+      90,
+      69,
+      89
+    ],
+    "move": [
+      "变身冲击",
+      "Normal",
+      "Physical",
+      86
+    ],
+    "mech": null
+  },
+  {
+    "id": 133,
+    "slug": "eevee",
+    "name": "伊布",
+    "rarity": 3,
+    "energy": 88,
+    "types": [
+      "Normal"
+    ],
+    "stats": [
+      98,
+      76,
+      74,
+      72,
+      82,
+      78
+    ],
+    "move": [
+      "电光一闪",
+      "Normal",
+      "Physical",
+      84
+    ],
+    "mech": "Z_MOVE",
+    "mechLabel": "九彩升华齐聚顶"
+  },
+  {
+    "id": 134,
+    "slug": "vaporeon",
+    "name": "水伊布",
+    "rarity": 4,
+    "energy": 120,
+    "types": [
+      "Water"
+    ],
+    "stats": [
+      150,
+      78,
+      118,
+      78,
+      106,
+      82
+    ],
+    "move": [
+      "水炮",
+      "Water",
+      "Special",
+      116
+    ],
+    "mech": null
+  },
+  {
+    "id": 135,
+    "slug": "jolteon",
+    "name": "雷伊布",
+    "rarity": 4,
+    "energy": 120,
+    "types": [
+      "Electric"
+    ],
+    "stats": [
+      116,
+      78,
+      120,
+      76,
+      104,
+      138
+    ],
+    "move": [
+      "十万伏特",
+      "Electric",
+      "Special",
+      116
+    ],
+    "mech": null
+  },
+  {
+    "id": 136,
+    "slug": "flareon",
+    "name": "火伊布",
+    "rarity": 4,
+    "energy": 120,
+    "types": [
+      "Fire"
+    ],
+    "stats": [
+      116,
+      134,
+      102,
+      76,
+      114,
+      82
+    ],
+    "move": [
+      "闪焰冲锋",
+      "Fire",
+      "Physical",
+      118
+    ],
+    "mech": null
+  },
+  {
+    "id": 142,
+    "slug": "aerodactyl",
+    "name": "化石翼龙",
+    "rarity": 5,
+    "energy": 150,
+    "types": [
+      "Rock",
+      "Flying"
+    ],
+    "stats": [
+      109,
+      105,
+      115,
+      99,
+      119,
+      102
+    ],
+    "move": [
+      "原始之力",
+      "Rock",
+      "Special",
+      130
+    ],
+    "mech": "MEGA",
+    "mechLabel": "超级化石翼龙"
+  },
+  {
+    "id": 143,
+    "slug": "snorlax",
+    "name": "卡比兽",
+    "rarity": 5,
+    "energy": 144,
+    "types": [
+      "Normal"
+    ],
+    "stats": [
+      182,
+      124,
+      78,
+      86,
+      122,
+      54
+    ],
+    "move": [
+      "终极冲击",
+      "Normal",
+      "Physical",
+      136
+    ],
+    "mech": "DYNAMAX",
+    "mechLabel": "超极巨资源再生"
+  },
+  {
+    "id": 144,
+    "slug": "articuno",
+    "name": "急冻鸟",
+    "rarity": 5,
+    "energy": 148,
+    "types": [
+      "Ice",
+      "Flying"
+    ],
+    "stats": [
+      146,
+      96,
+      118,
+      114,
+      132,
+      102
+    ],
+    "move": [
+      "暴风雪",
+      "Ice",
+      "Special",
+      136
+    ],
+    "mech": null
+  },
+  {
+    "id": 145,
+    "slug": "zapdos",
+    "name": "闪电鸟",
+    "rarity": 5,
+    "energy": 150,
+    "types": [
+      "Electric",
+      "Flying"
+    ],
+    "stats": [
+      146,
+      102,
+      136,
+      100,
+      104,
+      118
+    ],
+    "move": [
+      "打雷",
+      "Electric",
+      "Special",
+      138
+    ],
+    "mech": null
+  },
+  {
+    "id": 146,
+    "slug": "moltres",
+    "name": "火焰鸟",
+    "rarity": 5,
+    "energy": 148,
+    "types": [
+      "Fire",
+      "Flying"
+    ],
+    "stats": [
+      146,
+      110,
+      136,
+      104,
+      100,
+      108
+    ],
+    "move": [
+      "神鸟猛击",
+      "Flying",
+      "Physical",
+      138
+    ],
+    "mech": null
+  },
+  {
+    "id": 147,
+    "slug": "dratini",
+    "name": "迷你龙",
+    "rarity": 2,
+    "energy": 66,
+    "types": [
+      "Dragon"
+    ],
+    "stats": [
+      84,
+      68,
+      64,
+      56,
+      58,
+      60
+    ],
+    "move": [
+      "龙卷风",
+      "Dragon",
+      "Special",
+      68
+    ],
+    "mech": null
+  },
+  {
+    "id": 148,
+    "slug": "dragonair",
+    "name": "哈克龙",
+    "rarity": 4,
+    "energy": 112,
+    "types": [
+      "Dragon"
+    ],
+    "stats": [
+      118,
+      94,
+      92,
+      84,
+      88,
+      88
+    ],
+    "move": [
+      "龙之波动",
+      "Dragon",
+      "Special",
+      108
+    ],
+    "mech": null
+  },
+  {
+    "id": 149,
+    "slug": "dragonite",
+    "name": "快龙",
+    "rarity": 6,
+    "energy": 164,
+    "types": [
+      "Dragon",
+      "Flying"
+    ],
+    "stats": [
+      168,
+      148,
+      122,
+      114,
+      118,
+      110
+    ],
+    "move": [
+      "流星群",
+      "Dragon",
+      "Special",
+      148
+    ],
+    "mech": "Z_MOVE",
+    "mechLabel": "究极巨龙震天地"
+  },
+  {
+    "id": 150,
+    "slug": "mewtwo",
+    "name": "超梦",
+    "rarity": 6,
+    "energy": 180,
+    "types": [
+      "Psychic"
+    ],
+    "stats": [
+      184,
+      128,
+      168,
+      112,
+      118,
+      148
+    ],
+    "move": [
+      "精神击破",
+      "Psychic",
+      "Special",
+      160
+    ],
+    "mech": "MEGA",
+    "mechLabel": "超级精神风暴"
+  },
+  {
+    "id": 151,
+    "slug": "mew",
+    "name": "梦幻",
+    "rarity": 6,
+    "energy": 166,
+    "types": [
+      "Psychic"
+    ],
+    "stats": [
+      164,
+      124,
+      128,
+      120,
+      120,
+      128
+    ],
+    "move": [
+      "精神强念",
+      "Psychic",
+      "Special",
+      148
+    ],
+    "mech": "Z_MOVE",
+    "mechLabel": "起源超新星大爆炸"
+  },
+  {
+    "id": 152,
+    "slug": "chikorita",
+    "name": "菊草叶",
+    "rarity": 2,
+    "energy": 57,
+    "types": [
+      "Grass"
+    ],
+    "stats": [
+      90,
+      69,
+      55,
+      62,
+      51,
+      66
+    ],
+    "move": [
+      "飞叶快刀",
+      "Grass",
+      "Physical",
+      62
+    ],
+    "mech": null
+  },
+  {
+    "id": 154,
+    "slug": "meganium",
+    "name": "大竺葵",
+    "rarity": 3,
+    "energy": 89,
+    "types": [
+      "Grass"
+    ],
+    "stats": [
+      114,
+      88,
+      103,
+      88,
+      70,
+      81
+    ],
+    "move": [
+      "日光束",
+      "Grass",
+      "Special",
+      87
+    ],
+    "mech": null
+  },
+  {
+    "id": 155,
+    "slug": "cyndaquil",
+    "name": "火球鼠",
+    "rarity": 2,
+    "energy": 48,
+    "types": [
+      "Fire"
+    ],
+    "stats": [
+      69,
+      56,
+      48,
+      63,
+      50,
+      56
+    ],
+    "move": [
+      "火花",
+      "Fire",
+      "Special",
+      70
+    ],
+    "mech": null
+  },
+  {
+    "id": 157,
+    "slug": "typhlosion",
+    "name": "火暴兽",
+    "rarity": 5,
+    "energy": 149,
+    "types": [
+      "Fire"
+    ],
+    "stats": [
+      158,
+      131,
+      124,
+      122,
+      132,
+      143
+    ],
+    "move": [
+      "喷火",
+      "Fire",
+      "Special",
+      137
+    ],
+    "mech": null
+  },
+  {
+    "id": 158,
+    "slug": "totodile",
+    "name": "小锯鳄",
+    "rarity": 3,
+    "energy": 95,
+    "types": [
+      "Water"
+    ],
+    "stats": [
+      95,
+      103,
+      74,
+      65,
+      65,
+      76
+    ],
+    "move": [
+      "咬住",
+      "Dark",
+      "Physical",
+      87
+    ],
+    "mech": null
+  },
+  {
+    "id": 160,
+    "slug": "feraligatr",
+    "name": "大力鳄",
+    "rarity": 5,
+    "energy": 155,
+    "types": [
+      "Water"
+    ],
+    "stats": [
+      145,
+      141,
+      109,
+      96,
+      138,
+      99
+    ],
+    "move": [
+      "水流裂破",
+      "Water",
+      "Physical",
+      136
+    ],
+    "mech": null
+  },
+  {
+    "id": 172,
+    "slug": "pichu",
+    "name": "皮丘",
+    "rarity": 2,
+    "energy": 58,
+    "types": [
+      "Electric"
+    ],
+    "stats": [
+      74,
+      54,
+      60,
+      46,
+      52,
+      72
+    ],
+    "move": [
+      "电击",
+      "Electric",
+      "Special",
+      64
+    ],
+    "mech": null
+  },
+  {
+    "id": 175,
+    "slug": "togepi",
+    "name": "波克比",
+    "rarity": 3,
+    "energy": 86,
+    "types": [
+      "Fairy"
+    ],
+    "stats": [
+      92,
+      86,
+      85,
+      93,
+      95,
+      79
+    ],
+    "move": [
+      "挥指",
+      "Fairy",
+      "Special",
+      90
+    ],
+    "mech": null
+  },
+  {
+    "id": 181,
+    "slug": "ampharos",
+    "name": "电龙",
+    "rarity": 3,
+    "energy": 80,
+    "types": [
+      "Electric"
+    ],
+    "stats": [
+      96,
+      92,
+      102,
+      63,
+      64,
+      74
+    ],
+    "move": [
+      "十万伏特",
+      "Electric",
+      "Special",
+      81
+    ],
+    "mech": "MEGA",
+    "mechLabel": "超级电龙"
+  },
+  {
+    "id": 183,
+    "slug": "marill",
+    "name": "玛力露",
+    "rarity": 3,
+    "energy": 83,
+    "types": [
+      "Water",
+      "Fairy"
+    ],
+    "stats": [
+      97,
+      91,
+      81,
+      83,
+      63,
+      67
+    ],
+    "move": [
+      "水流尾",
+      "Water",
+      "Physical",
+      90
+    ],
+    "mech": null
+  },
+  {
+    "id": 196,
+    "slug": "espeon",
+    "name": "太阳伊布",
+    "rarity": 4,
+    "energy": 122,
+    "types": [
+      "Psychic"
+    ],
+    "stats": [
+      116,
+      78,
+      134,
+      76,
+      108,
+      122
+    ],
+    "move": [
+      "精神强念",
+      "Psychic",
+      "Special",
+      118
+    ],
+    "mech": null
+  },
+  {
+    "id": 197,
+    "slug": "umbreon",
+    "name": "月亮伊布",
+    "rarity": 5,
+    "energy": 136,
+    "types": [
+      "Dark"
+    ],
+    "stats": [
+      148,
+      86,
+      84,
+      124,
+      136,
+      86
+    ],
+    "move": [
+      "恶之波动",
+      "Dark",
+      "Special",
+      126
+    ],
+    "mech": null
+  },
+  {
+    "id": 199,
+    "slug": "slowking",
+    "name": "呆呆王",
+    "rarity": 3,
+    "energy": 89,
+    "types": [
+      "Water",
+      "Psychic"
+    ],
+    "stats": [
+      116,
+      72,
+      86,
+      93,
+      80,
+      105
+    ],
+    "move": [
+      "预知未来",
+      "Psychic",
+      "Special",
+      85
+    ],
+    "mech": null
+  },
+  {
+    "id": 202,
+    "slug": "wobbuffet",
+    "name": "果然翁",
+    "rarity": 3,
+    "energy": 90,
+    "types": [
+      "Psychic"
+    ],
+    "stats": [
+      102,
+      95,
+      82,
+      64,
+      81,
+      69
+    ],
+    "move": [
+      "双倍奉还",
+      "Psychic",
+      "Special",
+      82
+    ],
+    "mech": null
+  },
+  {
+    "id": 208,
+    "slug": "steelix",
+    "name": "大钢蛇",
+    "rarity": 4,
+    "energy": 118,
+    "types": [
+      "Steel",
+      "Ground"
+    ],
+    "stats": [
+      102,
+      103,
+      94,
+      128,
+      105,
+      124
+    ],
+    "move": [
+      "铁尾",
+      "Steel",
+      "Physical",
+      122
+    ],
+    "mech": "MEGA",
+    "mechLabel": "超级大钢蛇"
+  },
+  {
+    "id": 212,
+    "slug": "scizor",
+    "name": "巨钳螳螂",
+    "rarity": 5,
+    "energy": 144,
+    "types": [
+      "Bug",
+      "Steel"
+    ],
+    "stats": [
+      134,
+      142,
+      74,
+      114,
+      96,
+      88
+    ],
+    "move": [
+      "子弹拳",
+      "Steel",
+      "Physical",
+      132
+    ],
+    "mech": "MEGA",
+    "mechLabel": "超级巨钳螳螂"
+  },
+  {
+    "id": 214,
+    "slug": "heracross",
+    "name": "赫拉克罗斯",
+    "rarity": 5,
+    "energy": 153,
+    "types": [
+      "Bug",
+      "Fighting"
+    ],
+    "stats": [
+      118,
+      130,
+      138,
+      133,
+      121,
+      140
+    ],
+    "move": [
+      "超级角击",
+      "Bug",
+      "Physical",
+      140
+    ],
+    "mech": "MEGA",
+    "mechLabel": "超级赫拉克罗斯"
+  },
+  {
+    "id": 229,
+    "slug": "houndoom",
+    "name": "黑鲁加",
+    "rarity": 4,
+    "energy": 126,
+    "types": [
+      "Dark",
+      "Fire"
+    ],
+    "stats": [
+      129,
+      131,
+      127,
+      93,
+      80,
+      109
+    ],
+    "move": [
+      "恶之波动",
+      "Dark",
+      "Special",
+      114
+    ],
+    "mech": "MEGA",
+    "mechLabel": "超级黑鲁加"
+  },
+  {
+    "id": 243,
+    "slug": "raikou",
+    "name": "雷公",
+    "rarity": 5,
+    "energy": 153,
+    "types": [
+      "Electric"
+    ],
+    "stats": [
+      141,
+      110,
+      106,
+      123,
+      102,
+      146
+    ],
+    "move": [
+      "打雷",
+      "Electric",
+      "Special",
+      133
+    ],
+    "mech": null
+  },
+  {
+    "id": 244,
+    "slug": "entei",
+    "name": "炎帝",
+    "rarity": 5,
+    "energy": 145,
+    "types": [
+      "Fire"
+    ],
+    "stats": [
+      106,
+      100,
+      131,
+      100,
+      105,
+      106
+    ],
+    "move": [
+      "圣之火",
+      "Fire",
+      "Physical",
+      142
+    ],
+    "mech": null
+  },
+  {
+    "id": 245,
+    "slug": "suicune",
+    "name": "水君",
+    "rarity": 5,
+    "energy": 150,
+    "types": [
+      "Water"
+    ],
+    "stats": [
+      154,
+      92,
+      112,
+      128,
+      128,
+      104
+    ],
+    "move": [
+      "水炮",
+      "Water",
+      "Special",
+      138
+    ],
+    "mech": null
+  },
+  {
+    "id": 246,
+    "slug": "larvitar",
+    "name": "幼基拉斯",
+    "rarity": 2,
+    "energy": 64,
+    "types": [
+      "Rock",
+      "Ground"
+    ],
+    "stats": [
+      82,
+      74,
+      54,
+      62,
+      62,
+      54
+    ],
+    "move": [
+      "岩崩",
+      "Rock",
+      "Physical",
+      68
+    ],
+    "mech": null
+  },
+  {
+    "id": 247,
+    "slug": "pupitar",
+    "name": "沙基拉斯",
+    "rarity": 3,
+    "energy": 84,
+    "types": [
+      "Rock",
+      "Ground"
+    ],
+    "stats": [
+      92,
+      103,
+      79,
+      98,
+      66,
+      68
+    ],
+    "move": [
+      "岩崩",
+      "Rock",
+      "Physical",
+      88
+    ],
+    "mech": null
+  },
+  {
+    "id": 248,
+    "slug": "tyranitar",
+    "name": "班基拉斯",
+    "rarity": 6,
+    "energy": 166,
+    "types": [
+      "Rock",
+      "Dark"
+    ],
+    "stats": [
+      172,
+      152,
+      110,
+      126,
+      118,
+      86
+    ],
+    "move": [
+      "尖石攻击",
+      "Rock",
+      "Physical",
+      150
+    ],
+    "mech": "MEGA",
+    "mechLabel": "超级班基拉斯"
+  },
+  {
+    "id": 249,
+    "slug": "lugia",
+    "name": "洛奇亚",
+    "rarity": 6,
+    "energy": 176,
+    "types": [
+      "Psychic",
+      "Flying"
+    ],
+    "stats": [
+      182,
+      114,
+      124,
+      144,
+      162,
+      128
+    ],
+    "move": [
+      "气旋攻击",
+      "Flying",
+      "Special",
+      156
+    ],
+    "mech": null
+  },
+  {
+    "id": 250,
+    "slug": "ho-oh",
+    "name": "凤王",
+    "rarity": 6,
+    "energy": 176,
+    "types": [
+      "Fire",
+      "Flying"
+    ],
+    "stats": [
+      182,
+      148,
+      128,
+      112,
+      162,
+      112
+    ],
+    "move": [
+      "神圣之火",
+      "Fire",
+      "Physical",
+      156
+    ],
+    "mech": null
+  },
+  {
+    "id": 251,
+    "slug": "celebi",
+    "name": "时拉比",
+    "rarity": 5,
+    "energy": 139,
+    "types": [
+      "Psychic",
+      "Grass"
+    ],
+    "stats": [
+      115,
+      130,
+      130,
+      140,
+      107,
+      100
+    ],
+    "move": [
+      "飞叶风暴",
+      "Grass",
+      "Special",
+      134
+    ],
+    "mech": null
+  },
+  {
+    "id": 252,
+    "slug": "treecko",
+    "name": "木守宫",
+    "rarity": 2,
+    "energy": 60,
+    "types": [
+      "Grass"
+    ],
+    "stats": [
+      76,
+      56,
+      70,
+      50,
+      62,
+      76
+    ],
+    "move": [
+      "种子机关枪",
+      "Grass",
+      "Physical",
+      66
+    ],
+    "mech": null
+  },
+  {
+    "id": 254,
+    "slug": "sceptile",
+    "name": "蜥蜴王",
+    "rarity": 5,
+    "energy": 144,
+    "types": [
+      "Grass"
+    ],
+    "stats": [
+      134,
+      104,
+      124,
+      86,
+      102,
+      136
+    ],
+    "move": [
+      "叶刃",
+      "Grass",
+      "Physical",
+      134
+    ],
+    "mech": "MEGA",
+    "mechLabel": "超级蜥蜴王"
+  },
+  {
+    "id": 255,
+    "slug": "torchic",
+    "name": "火稚鸡",
+    "rarity": 2,
+    "energy": 60,
+    "types": [
+      "Fire"
+    ],
+    "stats": [
+      78,
+      66,
+      74,
+      52,
+      58,
+      56
+    ],
+    "move": [
+      "火花",
+      "Fire",
+      "Special",
+      66
+    ],
+    "mech": null
+  },
+  {
+    "id": 257,
+    "slug": "blaziken",
+    "name": "火焰鸡",
+    "rarity": 5,
+    "energy": 146,
+    "types": [
+      "Fire",
+      "Fighting"
+    ],
+    "stats": [
+      140,
+      136,
+      126,
+      88,
+      88,
+      104
+    ],
+    "move": [
+      "火焰踢",
+      "Fire",
+      "Physical",
+      136
+    ],
+    "mech": "MEGA",
+    "mechLabel": "超级火焰鸡"
+  },
+  {
+    "id": 258,
+    "slug": "mudkip",
+    "name": "水跃鱼",
+    "rarity": 2,
+    "energy": 60,
+    "types": [
+      "Water"
+    ],
+    "stats": [
+      82,
+      72,
+      58,
+      60,
+      60,
+      52
+    ],
+    "move": [
+      "水枪",
+      "Water",
+      "Special",
+      66
+    ],
+    "mech": null
+  },
+  {
+    "id": 260,
+    "slug": "swampert",
+    "name": "巨沼怪",
+    "rarity": 5,
+    "energy": 146,
+    "types": [
+      "Water",
+      "Ground"
+    ],
+    "stats": [
+      156,
+      126,
+      104,
+      108,
+      108,
+      82
+    ],
+    "move": [
+      "地震",
+      "Ground",
+      "Physical",
+      136
+    ],
+    "mech": "MEGA",
+    "mechLabel": "超级巨沼怪"
+  },
+  {
+    "id": 280,
+    "slug": "ralts",
+    "name": "拉鲁拉丝",
+    "rarity": 2,
+    "energy": 56,
+    "types": [
+      "Psychic",
+      "Fairy"
+    ],
+    "stats": [
+      68,
+      44,
+      62,
+      44,
+      56,
+      54
+    ],
+    "move": [
+      "魅惑之声",
+      "Fairy",
+      "Special",
+      62
+    ],
+    "mech": null
+  },
+  {
+    "id": 281,
+    "slug": "kirlia",
+    "name": "奇鲁莉安",
+    "rarity": 3,
+    "energy": 88,
+    "types": [
+      "Psychic",
+      "Fairy"
+    ],
+    "stats": [
+      90,
+      99,
+      97,
+      76,
+      91,
+      77
+    ],
+    "move": [
+      "魔法叶",
+      "Grass",
+      "Special",
+      83
+    ],
+    "mech": null
+  },
+  {
+    "id": 282,
+    "slug": "gardevoir",
+    "name": "沙奈朵",
+    "rarity": 5,
+    "energy": 146,
+    "types": [
+      "Psychic",
+      "Fairy"
+    ],
+    "stats": [
+      134,
+      86,
+      142,
+      86,
+      128,
+      104
+    ],
+    "move": [
+      "月亮之力",
+      "Fairy",
+      "Special",
+      136
+    ],
+    "mech": "MEGA",
+    "mechLabel": "超级沙奈朵"
+  },
+  {
+    "id": 302,
+    "slug": "sableye",
+    "name": "勾魂眼",
+    "rarity": 3,
+    "energy": 92,
+    "types": [
+      "Dark",
+      "Ghost"
+    ],
+    "stats": [
+      111,
+      75,
+      93,
+      68,
+      77,
+      87
+    ],
+    "move": [
+      "暗影爪",
+      "Ghost",
+      "Physical",
+      81
+    ],
+    "mech": null
+  },
+  {
+    "id": 303,
+    "slug": "mawile",
+    "name": "大嘴娃",
+    "rarity": 3,
+    "energy": 97,
+    "types": [
+      "Steel",
+      "Fairy"
+    ],
+    "stats": [
+      92,
+      80,
+      83,
+      74,
+      91,
+      90
+    ],
+    "move": [
+      "嬉闹",
+      "Fairy",
+      "Physical",
+      88
+    ],
+    "mech": "MEGA",
+    "mechLabel": "超级大嘴娃"
+  },
+  {
+    "id": 306,
+    "slug": "aggron",
+    "name": "波士可多拉",
+    "rarity": 4,
+    "energy": 124,
+    "types": [
+      "Steel",
+      "Rock"
+    ],
+    "stats": [
+      132,
+      122,
+      76,
+      158,
+      78,
+      66
+    ],
+    "move": [
+      "铁尾",
+      "Steel",
+      "Physical",
+      118
+    ],
+    "mech": "MEGA",
+    "mechLabel": "超级波士可多拉"
+  },
+  {
+    "id": 330,
+    "slug": "flygon",
+    "name": "沙漠蜻蜓",
+    "rarity": 4,
+    "energy": 111,
+    "types": [
+      "Ground",
+      "Dragon"
+    ],
+    "stats": [
+      144,
+      112,
+      121,
+      88,
+      79,
+      129
+    ],
+    "move": [
+      "大地之力",
+      "Ground",
+      "Special",
+      118
+    ],
+    "mech": null
+  },
+  {
+    "id": 334,
+    "slug": "altaria",
+    "name": "七夕青鸟",
+    "rarity": 3,
+    "energy": 93,
+    "types": [
+      "Dragon",
+      "Flying"
+    ],
+    "stats": [
+      77,
+      89,
+      86,
+      73,
+      86,
+      81
+    ],
+    "move": [
+      "龙之波动",
+      "Dragon",
+      "Special",
+      85
+    ],
+    "mech": "MEGA",
+    "mechLabel": "超级七夕青鸟"
+  },
+  {
+    "id": 350,
+    "slug": "milotic",
+    "name": "美纳斯",
+    "rarity": 5,
+    "energy": 142,
+    "types": [
+      "Water"
+    ],
+    "stats": [
+      163,
+      106,
+      133,
+      126,
+      97,
+      98
+    ],
+    "move": [
+      "水炮",
+      "Water",
+      "Special",
+      134
+    ],
+    "mech": null
+  },
+  {
+    "id": 359,
+    "slug": "absol",
+    "name": "阿勃梭鲁",
+    "rarity": 4,
+    "energy": 121,
+    "types": [
+      "Dark"
+    ],
+    "stats": [
+      100,
+      112,
+      100,
+      79,
+      110,
+      98
+    ],
+    "move": [
+      "暗袭要害",
+      "Dark",
+      "Physical",
+      120
+    ],
+    "mech": "MEGA",
+    "mechLabel": "超级阿勃梭鲁"
+  },
+  {
+    "id": 371,
+    "slug": "bagon",
+    "name": "宝贝龙",
+    "rarity": 3,
+    "energy": 77,
+    "types": [
+      "Dragon"
+    ],
+    "stats": [
+      82,
+      82,
+      102,
+      64,
+      94,
+      84
+    ],
+    "move": [
+      "龙息",
+      "Dragon",
+      "Special",
+      92
+    ],
+    "mech": null
+  },
+  {
+    "id": 373,
+    "slug": "salamence",
+    "name": "暴飞龙",
+    "rarity": 5,
+    "energy": 152,
+    "types": [
+      "Dragon",
+      "Flying"
+    ],
+    "stats": [
+      154,
+      146,
+      126,
+      98,
+      98,
+      122
+    ],
+    "move": [
+      "龙爪",
+      "Dragon",
+      "Physical",
+      140
+    ],
+    "mech": "MEGA",
+    "mechLabel": "超级暴飞龙"
+  },
+  {
+    "id": 374,
+    "slug": "beldum",
+    "name": "铁哑铃",
+    "rarity": 3,
+    "energy": 96,
+    "types": [
+      "Steel",
+      "Psychic"
+    ],
+    "stats": [
+      97,
+      96,
+      91,
+      78,
+      94,
+      83
+    ],
+    "move": [
+      "猛撞",
+      "Normal",
+      "Physical",
+      90
+    ],
+    "mech": null
+  },
+  {
+    "id": 376,
+    "slug": "metagross",
+    "name": "巨金怪",
+    "rarity": 6,
+    "energy": 164,
+    "types": [
+      "Steel",
+      "Psychic"
+    ],
+    "stats": [
+      156,
+      152,
+      114,
+      144,
+      110,
+      96
+    ],
+    "move": [
+      "彗星拳",
+      "Steel",
+      "Physical",
+      148
+    ],
+    "mech": "MEGA",
+    "mechLabel": "超级巨金怪"
+  },
+  {
+    "id": 377,
+    "slug": "regirock",
+    "name": "雷吉洛克",
+    "rarity": 4,
+    "energy": 118,
+    "types": [
+      "Rock"
+    ],
+    "stats": [
+      106,
+      104,
+      107,
+      117,
+      91,
+      99
+    ],
+    "move": [
+      "尖石攻击",
+      "Rock",
+      "Physical",
+      107
+    ],
+    "mech": null
+  },
+  {
+    "id": 378,
+    "slug": "regice",
+    "name": "雷吉艾斯",
+    "rarity": 4,
+    "energy": 125,
+    "types": [
+      "Ice"
+    ],
+    "stats": [
+      103,
+      92,
+      109,
+      89,
+      96,
+      129
+    ],
+    "move": [
+      "暴风雪",
+      "Ice",
+      "Special",
+      120
+    ],
+    "mech": null
+  },
+  {
+    "id": 379,
+    "slug": "registeel",
+    "name": "雷吉斯奇鲁",
+    "rarity": 4,
+    "energy": 118,
+    "types": [
+      "Steel"
+    ],
+    "stats": [
+      124,
+      122,
+      135,
+      108,
+      99,
+      126
+    ],
+    "move": [
+      "加农光炮",
+      "Steel",
+      "Special",
+      117
+    ],
+    "mech": null
+  },
+  {
+    "id": 380,
+    "slug": "latias",
+    "name": "拉帝亚斯",
+    "rarity": 5,
+    "energy": 139,
+    "types": [
+      "Dragon",
+      "Psychic"
+    ],
+    "stats": [
+      121,
+      126,
+      128,
+      118,
+      98,
+      117
+    ],
+    "move": [
+      "薄雾球",
+      "Psychic",
+      "Special",
+      128
+    ],
+    "mech": "MEGA",
+    "mechLabel": "超级拉帝亚斯"
+  },
+  {
+    "id": 381,
+    "slug": "latios",
+    "name": "拉帝欧斯",
+    "rarity": 5,
+    "energy": 139,
+    "types": [
+      "Dragon",
+      "Psychic"
+    ],
+    "stats": [
+      109,
+      153,
+      139,
+      115,
+      141,
+      136
+    ],
+    "move": [
+      "洁净光芒",
+      "Psychic",
+      "Special",
+      144
+    ],
+    "mech": "MEGA",
+    "mechLabel": "超级拉帝欧斯"
+  },
+  {
+    "id": 382,
+    "slug": "kyogre",
+    "name": "盖欧卡",
+    "rarity": 6,
+    "energy": 178,
+    "types": [
+      "Water"
+    ],
+    "stats": [
+      180,
+      118,
+      166,
+      110,
+      152,
+      114
+    ],
+    "move": [
+      "根源波动",
+      "Water",
+      "Special",
+      158
+    ],
+    "mech": "MEGA",
+    "mechLabel": "原始回归·海皇"
+  },
+  {
+    "id": 383,
+    "slug": "groudon",
+    "name": "固拉多",
+    "rarity": 6,
+    "energy": 178,
+    "types": [
+      "Ground"
+    ],
+    "stats": [
+      180,
+      166,
+      118,
+      152,
+      110,
+      114
+    ],
+    "move": [
+      "断崖之剑",
+      "Ground",
+      "Physical",
+      158
+    ],
+    "mech": "MEGA",
+    "mechLabel": "原始回归·大地"
+  },
+  {
+    "id": 384,
+    "slug": "rayquaza",
+    "name": "烈空坐",
+    "rarity": 6,
+    "energy": 182,
+    "types": [
+      "Dragon",
+      "Flying"
+    ],
+    "stats": [
+      186,
+      162,
+      162,
+      114,
+      114,
+      136
+    ],
+    "move": [
+      "画龙点睛",
+      "Flying",
+      "Physical",
+      162
+    ],
+    "mech": "MEGA",
+    "mechLabel": "裂空天陨破"
+  },
+  {
+    "id": 385,
+    "slug": "jirachi",
+    "name": "基拉祈",
+    "rarity": 5,
+    "energy": 140,
+    "types": [
+      "Steel",
+      "Psychic"
+    ],
+    "stats": [
+      122,
+      144,
+      131,
+      119,
+      141,
+      98
+    ],
+    "move": [
+      "破灭之愿",
+      "Steel",
+      "Special",
+      130
+    ],
+    "mech": null
+  },
+  {
+    "id": 386,
+    "slug": "deoxys",
+    "name": "代欧奇希斯",
+    "rarity": 5,
+    "energy": 152,
+    "types": [
+      "Psychic"
+    ],
+    "stats": [
+      143,
+      147,
+      132,
+      117,
+      139,
+      138
+    ],
+    "move": [
+      "精神突进",
+      "Psychic",
+      "Special",
+      138
+    ],
+    "mech": null
+  },
+  {
+    "id": 387,
+    "slug": "turtwig",
+    "name": "草苗龟",
+    "rarity": 3,
+    "energy": 85,
+    "types": [
+      "Grass"
+    ],
+    "stats": [
+      98,
+      74,
+      79,
+      73,
+      96,
+      92
+    ],
+    "move": [
+      "飞叶快刀",
+      "Grass",
+      "Physical",
+      85
+    ],
+    "mech": null
+  },
+  {
+    "id": 389,
+    "slug": "torterra",
+    "name": "土台龟",
+    "rarity": 4,
+    "energy": 126,
+    "types": [
+      "Grass",
+      "Ground"
+    ],
+    "stats": [
+      93,
+      119,
+      98,
+      107,
+      84,
+      119
+    ],
+    "move": [
+      "地震",
+      "Ground",
+      "Physical",
+      113
+    ],
+    "mech": null
+  },
+  {
+    "id": 390,
+    "slug": "chimchar",
+    "name": "小火焰猴",
+    "rarity": 2,
+    "energy": 60,
+    "types": [
+      "Fire"
+    ],
+    "stats": [
+      78,
+      66,
+      66,
+      54,
+      54,
+      70
+    ],
+    "move": [
+      "火焰轮",
+      "Fire",
+      "Physical",
+      66
+    ],
+    "mech": null
+  },
+  {
+    "id": 392,
+    "slug": "infernape",
+    "name": "烈焰猴",
+    "rarity": 4,
+    "energy": 124,
+    "types": [
+      "Fire",
+      "Fighting"
+    ],
+    "stats": [
+      126,
+      116,
+      116,
+      86,
+      86,
+      122
+    ],
+    "move": [
+      "近身战",
+      "Fighting",
+      "Physical",
+      120
+    ],
+    "mech": null
+  },
+  {
+    "id": 393,
+    "slug": "piplup",
+    "name": "波加曼",
+    "rarity": 2,
+    "energy": 60,
+    "types": [
+      "Water"
+    ],
+    "stats": [
+      82,
+      60,
+      68,
+      62,
+      64,
+      52
+    ],
+    "move": [
+      "泡沫光线",
+      "Water",
+      "Special",
+      66
+    ],
+    "mech": null
+  },
+  {
+    "id": 395,
+    "slug": "empoleon",
+    "name": "帝王拿波",
+    "rarity": 4,
+    "energy": 124,
+    "types": [
+      "Water",
+      "Steel"
+    ],
+    "stats": [
+      134,
+      98,
+      124,
+      102,
+      112,
+      82
+    ],
+    "move": [
+      "加农光炮",
+      "Steel",
+      "Special",
+      118
+    ],
+    "mech": null
+  },
+  {
+    "id": 403,
+    "slug": "shinx",
+    "name": "小猫怪",
+    "rarity": 3,
+    "energy": 82,
+    "types": [
+      "Electric"
+    ],
+    "stats": [
+      108,
+      73,
+      98,
+      80,
+      94,
+      79
+    ],
+    "move": [
+      "电光",
+      "Electric",
+      "Physical",
+      91
+    ],
+    "mech": null
+  },
+  {
+    "id": 405,
+    "slug": "luxray",
+    "name": "伦琴猫",
+    "rarity": 4,
+    "energy": 127,
+    "types": [
+      "Electric"
+    ],
+    "stats": [
+      102,
+      110,
+      85,
+      91,
+      87,
+      85
+    ],
+    "move": [
+      "疯狂伏特",
+      "Electric",
+      "Physical",
+      121
+    ],
+    "mech": null
+  },
+  {
+    "id": 407,
+    "slug": "roserade",
+    "name": "罗丝雷朵",
+    "rarity": 3,
+    "energy": 86,
+    "types": [
+      "Grass",
+      "Poison"
+    ],
+    "stats": [
+      100,
+      85,
+      81,
+      83,
+      89,
+      89
+    ],
+    "move": [
+      "花瓣舞",
+      "Grass",
+      "Special",
+      83
+    ],
+    "mech": null
+  },
+  {
+    "id": 442,
+    "slug": "spiritomb",
+    "name": "花岩怪",
+    "rarity": 3,
+    "energy": 78,
+    "types": [
+      "Ghost",
+      "Dark"
+    ],
+    "stats": [
+      109,
+      85,
+      99,
+      68,
+      87,
+      105
+    ],
+    "move": [
+      "恶之波动",
+      "Dark",
+      "Special",
+      89
+    ],
+    "mech": null
+  },
+  {
+    "id": 443,
+    "slug": "gible",
+    "name": "圆陆鲨",
+    "rarity": 2,
+    "energy": 64,
+    "types": [
+      "Dragon",
+      "Ground"
+    ],
+    "stats": [
+      86,
+      74,
+      50,
+      56,
+      56,
+      56
+    ],
+    "move": [
+      "龙之怒",
+      "Dragon",
+      "Special",
+      68
+    ],
+    "mech": null
+  },
+  {
+    "id": 445,
+    "slug": "garchomp",
+    "name": "烈咬陆鲨",
+    "rarity": 6,
+    "energy": 166,
+    "types": [
+      "Dragon",
+      "Ground"
+    ],
+    "stats": [
+      174,
+      152,
+      102,
+      114,
+      104,
+      124
+    ],
+    "move": [
+      "龙神俯冲",
+      "Dragon",
+      "Physical",
+      150
+    ],
+    "mech": "MEGA",
+    "mechLabel": "超级烈咬陆鲨"
+  },
+  {
+    "id": 447,
+    "slug": "riolu",
+    "name": "利欧路",
+    "rarity": 3,
+    "energy": 86,
+    "types": [
+      "Fighting"
+    ],
+    "stats": [
+      96,
+      88,
+      64,
+      66,
+      64,
+      82
+    ],
+    "move": [
+      "发劲",
+      "Fighting",
+      "Physical",
+      84
+    ],
+    "mech": null
+  },
+  {
+    "id": 448,
+    "slug": "lucario",
+    "name": "路卡利欧",
+    "rarity": 6,
+    "energy": 160,
+    "types": [
+      "Fighting",
+      "Steel"
+    ],
+    "stats": [
+      150,
+      138,
+      140,
+      104,
+      100,
+      122
+    ],
+    "move": [
+      "波导弹",
+      "Fighting",
+      "Special",
+      142
+    ],
+    "mech": "MEGA",
+    "mechLabel": "超级波导爆发"
+  },
+  {
+    "id": 461,
+    "slug": "weavile",
+    "name": "玛狃拉",
+    "rarity": 4,
+    "energy": 122,
+    "types": [
+      "Dark",
+      "Ice"
+    ],
+    "stats": [
+      109,
+      133,
+      100,
+      115,
+      105,
+      132
+    ],
+    "move": [
+      "冰柱坠击",
+      "Ice",
+      "Physical",
+      107
+    ],
+    "mech": null
+  },
+  {
+    "id": 466,
+    "slug": "electivire",
+    "name": "电击魔兽",
+    "rarity": 4,
+    "energy": 109,
+    "types": [
+      "Electric"
+    ],
+    "stats": [
+      93,
+      120,
+      125,
+      88,
+      106,
+      117
+    ],
+    "move": [
+      "雷电拳",
+      "Electric",
+      "Physical",
+      121
+    ],
+    "mech": null
+  },
+  {
+    "id": 467,
+    "slug": "magmortar",
+    "name": "鸭嘴炎兽",
+    "rarity": 4,
+    "energy": 120,
+    "types": [
+      "Fire"
+    ],
+    "stats": [
+      118,
+      98,
+      135,
+      82,
+      86,
+      100
+    ],
+    "move": [
+      "喷射火焰",
+      "Fire",
+      "Special",
+      116
+    ],
+    "mech": null
+  },
+  {
+    "id": 468,
+    "slug": "togekiss",
+    "name": "波克基斯",
+    "rarity": 5,
+    "energy": 153,
+    "types": [
+      "Fairy",
+      "Flying"
+    ],
+    "stats": [
+      148,
+      141,
+      126,
+      121,
+      136,
+      143
+    ],
+    "move": [
+      "空气斩",
+      "Flying",
+      "Special",
+      143
+    ],
+    "mech": null
+  },
+  {
+    "id": 470,
+    "slug": "leafeon",
+    "name": "叶伊布",
+    "rarity": 4,
+    "energy": 120,
+    "types": [
+      "Grass"
+    ],
+    "stats": [
+      116,
+      120,
+      76,
+      134,
+      82,
+      110
+    ],
+    "move": [
+      "叶刃",
+      "Grass",
+      "Physical",
+      116
+    ],
+    "mech": null
+  },
+  {
+    "id": 471,
+    "slug": "glaceon",
+    "name": "冰伊布",
+    "rarity": 4,
+    "energy": 120,
+    "types": [
+      "Ice"
+    ],
+    "stats": [
+      116,
+      76,
+      136,
+      118,
+      106,
+      82
+    ],
+    "move": [
+      "暴风雪",
+      "Ice",
+      "Special",
+      118
+    ],
+    "mech": null
+  },
+  {
+    "id": 473,
+    "slug": "mamoswine",
+    "name": "象牙猪",
+    "rarity": 4,
+    "energy": 128,
+    "types": [
+      "Ice",
+      "Ground"
+    ],
+    "stats": [
+      108,
+      91,
+      124,
+      104,
+      103,
+      127
+    ],
+    "move": [
+      "地震",
+      "Ground",
+      "Physical",
+      117
+    ],
+    "mech": null
+  },
+  {
+    "id": 475,
+    "slug": "gallade",
+    "name": "艾路雷朵",
+    "rarity": 4,
+    "energy": 124,
+    "types": [
+      "Psychic",
+      "Fighting"
+    ],
+    "stats": [
+      122,
+      136,
+      82,
+      82,
+      122,
+      98
+    ],
+    "move": [
+      "圣剑",
+      "Fighting",
+      "Physical",
+      120
+    ],
+    "mech": "MEGA",
+    "mechLabel": "超级艾路雷朵"
+  },
+  {
+    "id": 479,
+    "slug": "rotom",
+    "name": "洛托姆",
+    "rarity": 3,
+    "energy": 84,
+    "types": [
+      "Electric",
+      "Ghost"
+    ],
+    "stats": [
+      82,
+      72,
+      97,
+      92,
+      70,
+      94
+    ],
+    "move": [
+      "放电",
+      "Electric",
+      "Special",
+      87
+    ],
+    "mech": null
+  },
+  {
+    "id": 483,
+    "slug": "dialga",
+    "name": "帝牙卢卡",
+    "rarity": 6,
+    "energy": 178,
+    "types": [
+      "Steel",
+      "Dragon"
+    ],
+    "stats": [
+      178,
+      136,
+      166,
+      136,
+      118,
+      112
+    ],
+    "move": [
+      "时光咆哮",
+      "Dragon",
+      "Special",
+      160
+    ],
+    "mech": null
+  },
+  {
+    "id": 484,
+    "slug": "palkia",
+    "name": "帕路奇亚",
+    "rarity": 6,
+    "energy": 178,
+    "types": [
+      "Water",
+      "Dragon"
+    ],
+    "stats": [
+      172,
+      136,
+      166,
+      118,
+      136,
+      122
+    ],
+    "move": [
+      "亚空裂斩",
+      "Dragon",
+      "Special",
+      158
+    ],
+    "mech": null
+  },
+  {
+    "id": 487,
+    "slug": "giratina",
+    "name": "骑拉帝纳",
+    "rarity": 6,
+    "energy": 164,
+    "types": [
+      "Ghost",
+      "Dragon"
+    ],
+    "stats": [
+      173,
+      126,
+      122,
+      142,
+      107,
+      177
+    ],
+    "move": [
+      "暗影潜袭",
+      "Ghost",
+      "Physical",
+      160
+    ],
+    "mech": null
+  },
+  {
+    "id": 491,
+    "slug": "darkrai",
+    "name": "达克莱伊",
+    "rarity": 5,
+    "energy": 147,
+    "types": [
+      "Dark"
+    ],
+    "stats": [
+      155,
+      101,
+      110,
+      144,
+      97,
+      141
+    ],
+    "move": [
+      "暗黑洞",
+      "Dark",
+      "Special",
+      136
+    ],
+    "mech": null
+  },
+  {
+    "id": 493,
+    "slug": "arceus",
+    "name": "阿尔宙斯",
+    "rarity": 6,
+    "energy": 188,
+    "types": [
+      "Normal"
+    ],
+    "stats": [
+      192,
+      148,
+      148,
+      144,
+      144,
+      148
+    ],
+    "move": [
+      "制裁光砾",
+      "Normal",
+      "Special",
+      164
+    ],
+    "mech": null
+  },
+  {
+    "id": 495,
+    "slug": "snivy",
+    "name": "藤藤蛇",
+    "rarity": 3,
+    "energy": 97,
+    "types": [
+      "Grass"
+    ],
+    "stats": [
+      91,
+      72,
+      68,
+      73,
+      95,
+      71
+    ],
+    "move": [
+      "青草搅拌器",
+      "Grass",
+      "Special",
+      79
+    ],
+    "mech": null
+  },
+  {
+    "id": 497,
+    "slug": "serperior",
+    "name": "君主蛇",
+    "rarity": 4,
+    "energy": 118,
+    "types": [
+      "Grass"
+    ],
+    "stats": [
+      133,
+      109,
+      127,
+      97,
+      84,
+      89
+    ],
+    "move": [
+      "飞叶风暴",
+      "Grass",
+      "Special",
+      116
+    ],
+    "mech": null
+  },
+  {
+    "id": 498,
+    "slug": "tepig",
+    "name": "暖暖猪",
+    "rarity": 3,
+    "energy": 83,
+    "types": [
+      "Fire"
+    ],
+    "stats": [
+      99,
+      73,
+      94,
+      73,
+      86,
+      94
+    ],
+    "move": [
+      "蓄能焰袭",
+      "Fire",
+      "Physical",
+      78
+    ],
+    "mech": null
+  },
+  {
+    "id": 500,
+    "slug": "emboar",
+    "name": "炎武王",
+    "rarity": 4,
+    "energy": 123,
+    "types": [
+      "Fire",
+      "Fighting"
+    ],
+    "stats": [
+      113,
+      99,
+      133,
+      97,
+      124,
+      99
+    ],
+    "move": [
+      "闪焰冲锋",
+      "Fire",
+      "Physical",
+      110
+    ],
+    "mech": null
+  },
+  {
+    "id": 501,
+    "slug": "oshawott",
+    "name": "水水獭",
+    "rarity": 3,
+    "energy": 87,
+    "types": [
+      "Water"
+    ],
+    "stats": [
+      105,
+      74,
+      100,
+      95,
+      76,
+      89
+    ],
+    "move": [
+      "贝壳刃",
+      "Water",
+      "Physical",
+      80
+    ],
+    "mech": null
+  },
+  {
+    "id": 503,
+    "slug": "samurott",
+    "name": "大剑鬼",
+    "rarity": 4,
+    "energy": 116,
+    "types": [
+      "Water"
+    ],
+    "stats": [
+      129,
+      104,
+      136,
+      116,
+      78,
+      88
+    ],
+    "move": [
+      "水炮",
+      "Water",
+      "Special",
+      118
+    ],
+    "mech": null
+  },
+  {
+    "id": 526,
+    "slug": "gigalith",
+    "name": "庞岩怪",
+    "rarity": 4,
+    "energy": 112,
+    "types": [
+      "Rock"
+    ],
+    "stats": [
+      136,
+      131,
+      61,
+      127,
+      80,
+      48
+    ],
+    "move": [
+      "岩崩",
+      "Rock",
+      "Physical",
+      112
+    ],
+    "mech": null
+  },
+  {
+    "id": 530,
+    "slug": "excadrill",
+    "name": "龙头地鼠",
+    "rarity": 4,
+    "energy": 126,
+    "types": [
+      "Ground",
+      "Steel"
+    ],
+    "stats": [
+      100,
+      84,
+      109,
+      84,
+      95,
+      93
+    ],
+    "move": [
+      "直冲钻",
+      "Ground",
+      "Physical",
+      107
+    ],
+    "mech": null
+  },
+  {
+    "id": 553,
+    "slug": "krookodile",
+    "name": "流氓鳄",
+    "rarity": 4,
+    "energy": 108,
+    "types": [
+      "Ground",
+      "Dark"
+    ],
+    "stats": [
+      103,
+      133,
+      122,
+      81,
+      88,
+      125
+    ],
+    "move": [
+      "地震",
+      "Ground",
+      "Physical",
+      121
+    ],
+    "mech": null
+  },
+  {
+    "id": 570,
+    "slug": "zorua",
+    "name": "索罗亚",
+    "rarity": 3,
+    "energy": 84,
+    "types": [
+      "Dark"
+    ],
+    "stats": [
+      86,
+      76,
+      92,
+      58,
+      58,
+      84
+    ],
+    "move": [
+      "暗袭要害",
+      "Dark",
+      "Physical",
+      82
+    ],
+    "mech": null
+  },
+  {
+    "id": 571,
+    "slug": "zoroark",
+    "name": "索罗亚克",
+    "rarity": 4,
+    "energy": 122,
+    "types": [
+      "Dark"
+    ],
+    "stats": [
+      116,
+      116,
+      130,
+      78,
+      78,
+      120
+    ],
+    "move": [
+      "暗黑爆破",
+      "Dark",
+      "Special",
+      118
+    ],
+    "mech": null
+  },
+  {
+    "id": 584,
+    "slug": "vanilluxe",
+    "name": "多多冰",
+    "rarity": 3,
+    "energy": 96,
+    "types": [
+      "Ice"
+    ],
+    "stats": [
+      108,
+      96,
+      114,
+      92,
+      98,
+      86
+    ],
+    "move": [
+      "冰冻干燥",
+      "Ice",
+      "Special",
+      92
+    ],
+    "mech": null
+  },
+  {
+    "id": 609,
+    "slug": "chandelure",
+    "name": "水晶灯火灵",
+    "rarity": 4,
+    "energy": 124,
+    "types": [
+      "Ghost",
+      "Fire"
+    ],
+    "stats": [
+      116,
+      72,
+      148,
+      102,
+      102,
+      96
+    ],
+    "move": [
+      "过热",
+      "Fire",
+      "Special",
+      122
+    ],
+    "mech": null
+  },
+  {
+    "id": 612,
+    "slug": "haxorus",
+    "name": "双斧战龙",
+    "rarity": 5,
+    "energy": 140,
+    "types": [
+      "Dragon"
+    ],
+    "stats": [
+      114,
+      151,
+      149,
+      118,
+      101,
+      103
+    ],
+    "move": [
+      "逆鳞",
+      "Dragon",
+      "Physical",
+      130
+    ],
+    "mech": null
+  },
+  {
+    "id": 625,
+    "slug": "bisharp",
+    "name": "劈斩司令",
+    "rarity": 4,
+    "energy": 118,
+    "types": [
+      "Dark",
+      "Steel"
+    ],
+    "stats": [
+      137,
+      101,
+      87,
+      85,
+      115,
+      117
+    ],
+    "move": [
+      "铁头",
+      "Steel",
+      "Physical",
+      108
+    ],
+    "mech": null
+  },
+  {
+    "id": 635,
+    "slug": "hydreigon",
+    "name": "三首恶龙",
+    "rarity": 5,
+    "energy": 152,
+    "types": [
+      "Dark",
+      "Dragon"
+    ],
+    "stats": [
+      152,
+      118,
+      144,
+      106,
+      106,
+      114
+    ],
+    "move": [
+      "流星群",
+      "Dragon",
+      "Special",
+      142
+    ],
+    "mech": null
+  },
+  {
+    "id": 637,
+    "slug": "volcarona",
+    "name": "火神蛾",
+    "rarity": 5,
+    "energy": 146,
+    "types": [
+      "Bug",
+      "Fire"
+    ],
+    "stats": [
+      142,
+      78,
+      146,
+      84,
+      118,
+      116
+    ],
+    "move": [
+      "火之舞",
+      "Fire",
+      "Special",
+      136
+    ],
+    "mech": null
+  },
+  {
+    "id": 643,
+    "slug": "reshiram",
+    "name": "莱希拉姆",
+    "rarity": 6,
+    "energy": 176,
+    "types": [
+      "Dragon",
+      "Fire"
+    ],
+    "stats": [
+      178,
+      136,
+      166,
+      118,
+      136,
+      112
+    ],
+    "move": [
+      "青焰",
+      "Fire",
+      "Special",
+      158
+    ],
+    "mech": null
+  },
+  {
+    "id": 644,
+    "slug": "zekrom",
+    "name": "捷克罗姆",
+    "rarity": 6,
+    "energy": 176,
+    "types": [
+      "Dragon",
+      "Electric"
+    ],
+    "stats": [
+      178,
+      166,
+      136,
+      136,
+      118,
+      112
+    ],
+    "move": [
+      "雷击",
+      "Electric",
+      "Physical",
+      158
+    ],
+    "mech": null
+  },
+  {
+    "id": 646,
+    "slug": "kyurem",
+    "name": "酋雷姆",
+    "rarity": 5,
+    "energy": 137,
+    "types": [
+      "Dragon",
+      "Ice"
+    ],
+    "stats": [
+      151,
+      118,
+      107,
+      98,
+      112,
+      153
+    ],
+    "move": [
+      "冰封世界",
+      "Ice",
+      "Special",
+      140
+    ],
+    "mech": null
+  },
+  {
+    "id": 649,
+    "slug": "genesect",
+    "name": "盖诺赛克特",
+    "rarity": 5,
+    "energy": 154,
+    "types": [
+      "Bug",
+      "Steel"
+    ],
+    "stats": [
+      117,
+      150,
+      98,
+      129,
+      138,
+      123
+    ],
+    "move": [
+      "高科技光炮",
+      "Steel",
+      "Special",
+      139
+    ],
+    "mech": null
+  },
+  {
+    "id": 650,
+    "slug": "chespin",
+    "name": "哈力栗",
+    "rarity": 3,
+    "energy": 95,
+    "types": [
+      "Grass"
+    ],
+    "stats": [
+      87,
+      103,
+      93,
+      66,
+      95,
+      99
+    ],
+    "move": [
+      "藤鞭",
+      "Grass",
+      "Physical",
+      82
+    ],
+    "mech": null
+  },
+  {
+    "id": 652,
+    "slug": "chesnaught",
+    "name": "布里卡隆",
+    "rarity": 4,
+    "energy": 115,
+    "types": [
+      "Grass",
+      "Fighting"
+    ],
+    "stats": [
+      102,
+      133,
+      121,
+      102,
+      112,
+      121
+    ],
+    "move": [
+      "木槌",
+      "Grass",
+      "Physical",
+      117
+    ],
+    "mech": null
+  },
+  {
+    "id": 653,
+    "slug": "fennekin",
+    "name": "火狐狸",
+    "rarity": 3,
+    "energy": 82,
+    "types": [
+      "Fire"
+    ],
+    "stats": [
+      99,
+      85,
+      77,
+      70,
+      63,
+      101
+    ],
+    "move": [
+      "火焰漩涡",
+      "Fire",
+      "Special",
+      79
+    ],
+    "mech": null
+  },
+  {
+    "id": 655,
+    "slug": "delphox",
+    "name": "妖火红狐",
+    "rarity": 4,
+    "energy": 118,
+    "types": [
+      "Fire",
+      "Psychic"
+    ],
+    "stats": [
+      131,
+      106,
+      83,
+      107,
+      85,
+      130
+    ],
+    "move": [
+      "魔法火焰",
+      "Fire",
+      "Special",
+      109
+    ],
+    "mech": null
+  },
+  {
+    "id": 656,
+    "slug": "froakie",
+    "name": "呱呱泡蛙",
+    "rarity": 2,
+    "energy": 64,
+    "types": [
+      "Water"
+    ],
+    "stats": [
+      80,
+      62,
+      68,
+      52,
+      54,
+      76
+    ],
+    "move": [
+      "泡沫",
+      "Water",
+      "Special",
+      68
+    ],
+    "mech": null
+  },
+  {
+    "id": 657,
+    "slug": "frogadier",
+    "name": "呱头蛙",
+    "rarity": 3,
+    "energy": 94,
+    "types": [
+      "Water"
+    ],
+    "stats": [
+      104,
+      78,
+      94,
+      68,
+      72,
+      102
+    ],
+    "move": [
+      "水之波动",
+      "Water",
+      "Special",
+      90
+    ],
+    "mech": null
+  },
+  {
+    "id": 658,
+    "slug": "greninja",
+    "name": "甲贺忍蛙",
+    "rarity": 6,
+    "energy": 166,
+    "types": [
+      "Water",
+      "Dark"
+    ],
+    "stats": [
+      152,
+      122,
+      142,
+      96,
+      102,
+      152
+    ],
+    "move": [
+      "飞水手里剑",
+      "Water",
+      "Special",
+      146
+    ],
+    "mech": "BOND",
+    "mechLabel": "羁绊水手里剑"
+  },
+  {
+    "id": 663,
+    "slug": "talonflame",
+    "name": "烈箭鹰",
+    "rarity": 4,
+    "energy": 121,
+    "types": [
+      "Fire",
+      "Flying"
+    ],
+    "stats": [
+      97,
+      132,
+      130,
+      96,
+      83,
+      102
+    ],
+    "move": [
+      "勇鸟猛攻",
+      "Flying",
+      "Physical",
+      115
+    ],
+    "mech": null
+  },
+  {
+    "id": 681,
+    "slug": "aegislash",
+    "name": "坚盾剑怪",
+    "rarity": 4,
+    "energy": 124,
+    "types": [
+      "Steel",
+      "Ghost"
+    ],
+    "stats": [
+      116,
+      134,
+      134,
+      136,
+      136,
+      76
+    ],
+    "move": [
+      "圣剑",
+      "Fighting",
+      "Physical",
+      120
+    ],
+    "mech": null
+  },
+  {
+    "id": 700,
+    "slug": "sylveon",
+    "name": "仙子伊布",
+    "rarity": 5,
+    "energy": 138,
+    "types": [
+      "Fairy"
+    ],
+    "stats": [
+      148,
+      82,
+      126,
+      82,
+      138,
+      78
+    ],
+    "move": [
+      "月亮之力",
+      "Fairy",
+      "Special",
+      130
+    ],
+    "mech": null
+  },
+  {
+    "id": 706,
+    "slug": "goodra",
+    "name": "黏美龙",
+    "rarity": 4,
+    "energy": 124,
+    "types": [
+      "Dragon"
+    ],
+    "stats": [
+      105,
+      88,
+      111,
+      110,
+      78,
+      85
+    ],
+    "move": [
+      "龙之波动",
+      "Dragon",
+      "Special",
+      116
+    ],
+    "mech": null
+  },
+  {
+    "id": 715,
+    "slug": "noivern",
+    "name": "音波龙",
+    "rarity": 4,
+    "energy": 118,
+    "types": [
+      "Flying",
+      "Dragon"
+    ],
+    "stats": [
+      121,
+      86,
+      106,
+      79,
+      88,
+      124
+    ],
+    "move": [
+      "爆音波",
+      "Normal",
+      "Special",
+      108
+    ],
+    "mech": null
+  },
+  {
+    "id": 716,
+    "slug": "xerneas",
+    "name": "哲尔尼亚斯",
+    "rarity": 6,
+    "energy": 176,
+    "types": [
+      "Fairy"
+    ],
+    "stats": [
+      188,
+      142,
+      144,
+      114,
+      118,
+      118
+    ],
+    "move": [
+      "月亮之力",
+      "Fairy",
+      "Special",
+      156
+    ],
+    "mech": null
+  },
+  {
+    "id": 717,
+    "slug": "yveltal",
+    "name": "伊裴尔塔尔",
+    "rarity": 5,
+    "energy": 137,
+    "types": [
+      "Dark",
+      "Flying"
+    ],
+    "stats": [
+      136,
+      130,
+      124,
+      116,
+      129,
+      133
+    ],
+    "move": [
+      "死亡之翼",
+      "Flying",
+      "Special",
+      136
+    ],
+    "mech": null
+  },
+  {
+    "id": 718,
+    "slug": "zygarde",
+    "name": "基格尔德",
+    "rarity": 5,
+    "energy": 149,
+    "types": [
+      "Dragon",
+      "Ground"
+    ],
+    "stats": [
+      157,
+      117,
+      136,
+      140,
+      136,
+      132
+    ],
+    "move": [
+      "千箭齐发",
+      "Ground",
+      "Physical",
+      139
+    ],
+    "mech": null
+  },
+  {
+    "id": 722,
+    "slug": "rowlet",
+    "name": "木木枭",
+    "rarity": 2,
+    "energy": 60,
+    "types": [
+      "Grass",
+      "Flying"
+    ],
+    "stats": [
+      86,
+      64,
+      60,
+      62,
+      58,
+      54
+    ],
+    "move": [
+      "树叶",
+      "Grass",
+      "Physical",
+      64
+    ],
+    "mech": null
+  },
+  {
+    "id": 724,
+    "slug": "decidueye",
+    "name": "狙射树枭",
+    "rarity": 4,
+    "energy": 122,
+    "types": [
+      "Grass",
+      "Ghost"
+    ],
+    "stats": [
+      128,
+      118,
+      112,
+      92,
+      112,
+      86
+    ],
+    "move": [
+      "缝影",
+      "Ghost",
+      "Physical",
+      118
+    ],
+    "mech": "Z_MOVE",
+    "mechLabel": "遮天蔽日暗影箭"
+  },
+  {
+    "id": 727,
+    "slug": "incineroar",
+    "name": "炽焰咆哮虎",
+    "rarity": 4,
+    "energy": 124,
+    "types": [
+      "Fire",
+      "Dark"
+    ],
+    "stats": [
+      142,
+      126,
+      94,
+      104,
+      104,
+      78
+    ],
+    "move": [
+      "DD金勾臂",
+      "Dark",
+      "Physical",
+      120
+    ],
+    "mech": "Z_MOVE",
+    "mechLabel": "极恶飞跃粉碎击"
+  },
+  {
+    "id": 730,
+    "slug": "primarina",
+    "name": "西狮海壬",
+    "rarity": 4,
+    "energy": 115,
+    "types": [
+      "Water",
+      "Fairy"
+    ],
+    "stats": [
+      113,
+      132,
+      91,
+      120,
+      118,
+      118
+    ],
+    "move": [
+      "泡影的咏叹调",
+      "Water",
+      "Special",
+      110
+    ],
+    "mech": null
+  },
+  {
+    "id": 745,
+    "slug": "lycanroc",
+    "name": "鬃岩狼人",
+    "rarity": 3,
+    "energy": 86,
+    "types": [
+      "Rock"
+    ],
+    "stats": [
+      102,
+      102,
+      82,
+      70,
+      85,
+      83
+    ],
+    "move": [
+      "冲岩",
+      "Rock",
+      "Physical",
+      88
+    ],
+    "mech": null
+  },
+  {
+    "id": 778,
+    "slug": "mimikyu",
+    "name": "谜拟Q",
+    "rarity": 4,
+    "energy": 122,
+    "types": [
+      "Ghost",
+      "Fairy"
+    ],
+    "stats": [
+      112,
+      110,
+      74,
+      96,
+      118,
+      114
+    ],
+    "move": [
+      "嬉闹",
+      "Fairy",
+      "Physical",
+      116
+    ],
+    "mech": "Z_MOVE",
+    "mechLabel": "亲密无间大乱揍"
+  },
+  {
+    "id": 785,
+    "slug": "tapu-koko",
+    "name": "卡璞·鸣鸣",
+    "rarity": 4,
+    "energy": 124,
+    "types": [
+      "Electric",
+      "Fairy"
+    ],
+    "stats": [
+      139,
+      102,
+      97,
+      82,
+      105,
+      133
+    ],
+    "move": [
+      "自然之怒",
+      "Fairy",
+      "Special",
+      120
+    ],
+    "mech": null
+  },
+  {
+    "id": 791,
+    "slug": "solgaleo",
+    "name": "索尔迦雷欧",
+    "rarity": 5,
+    "energy": 137,
+    "types": [
+      "Psychic",
+      "Steel"
+    ],
+    "stats": [
+      155,
+      154,
+      120,
+      137,
+      104,
+      119
+    ],
+    "move": [
+      "流星闪冲",
+      "Steel",
+      "Physical",
+      135
+    ],
+    "mech": "Z_MOVE",
+    "mechLabel": "日光回旋下苍穹"
+  },
+  {
+    "id": 792,
+    "slug": "lunala",
+    "name": "露奈雅拉",
+    "rarity": 5,
+    "energy": 146,
+    "types": [
+      "Psychic",
+      "Ghost"
+    ],
+    "stats": [
+      119,
+      138,
+      120,
+      134,
+      95,
+      134
+    ],
+    "move": [
+      "暗影之光",
+      "Ghost",
+      "Special",
+      129
+    ],
+    "mech": "Z_MOVE",
+    "mechLabel": "月华飞溅落灵霄"
+  },
+  {
+    "id": 800,
+    "slug": "necrozma",
+    "name": "奈克洛兹玛",
+    "rarity": 5,
+    "energy": 144,
+    "types": [
+      "Psychic"
+    ],
+    "stats": [
+      163,
+      118,
+      127,
+      142,
+      117,
+      117
+    ],
+    "move": [
+      "光子喷涌",
+      "Psychic",
+      "Special",
+      135
+    ],
+    "mech": null
+  },
+  {
+    "id": 807,
+    "slug": "zeraora",
+    "name": "捷拉奥拉",
+    "rarity": 4,
+    "energy": 124,
+    "types": [
+      "Electric"
+    ],
+    "stats": [
+      137,
+      107,
+      93,
+      111,
+      122,
+      103
+    ],
+    "move": [
+      "等离子闪电拳",
+      "Electric",
+      "Physical",
+      121
+    ],
+    "mech": null
+  },
+  {
+    "id": 812,
+    "slug": "rillaboom",
+    "name": "轰擂金刚猩",
+    "rarity": 4,
+    "energy": 119,
+    "types": [
+      "Grass"
+    ],
+    "stats": [
+      129,
+      88,
+      106,
+      115,
+      99,
+      128
+    ],
+    "move": [
+      "鼓击",
+      "Grass",
+      "Physical",
+      110
+    ],
+    "mech": "DYNAMAX",
+    "mechLabel": "超极巨狂欢乱打"
+  },
+  {
+    "id": 813,
+    "slug": "scorbunny",
+    "name": "炎兔儿",
+    "rarity": 2,
+    "energy": 62,
+    "types": [
+      "Fire"
+    ],
+    "stats": [
+      80,
+      74,
+      52,
+      54,
+      54,
+      78
+    ],
+    "move": [
+      "蓄能焰袭",
+      "Fire",
+      "Physical",
+      66
+    ],
+    "mech": null
+  },
+  {
+    "id": 815,
+    "slug": "cinderace",
+    "name": "闪焰王牌",
+    "rarity": 5,
+    "energy": 146,
+    "types": [
+      "Fire"
+    ],
+    "stats": [
+      138,
+      134,
+      84,
+      92,
+      92,
+      136
+    ],
+    "move": [
+      "火焰球",
+      "Fire",
+      "Physical",
+      138
+    ],
+    "mech": "DYNAMAX",
+    "mechLabel": "超极巨破阵火球"
+  },
+  {
+    "id": 818,
+    "slug": "inteleon",
+    "name": "千面避役",
+    "rarity": 4,
+    "energy": 127,
+    "types": [
+      "Water"
+    ],
+    "stats": [
+      117,
+      96,
+      115,
+      110,
+      88,
+      131
+    ],
+    "move": [
+      "狙击",
+      "Water",
+      "Special",
+      112
+    ],
+    "mech": "DYNAMAX",
+    "mechLabel": "超极巨水枪狙击"
+  },
+  {
+    "id": 823,
+    "slug": "corviknight",
+    "name": "钢铠鸦",
+    "rarity": 4,
+    "energy": 118,
+    "types": [
+      "Flying",
+      "Steel"
+    ],
+    "stats": [
+      145,
+      127,
+      124,
+      79,
+      110,
+      89
+    ],
+    "move": [
+      "钢翼",
+      "Steel",
+      "Physical",
+      120
+    ],
+    "mech": "DYNAMAX",
+    "mechLabel": "超极巨钢铁阵风"
+  },
+  {
+    "id": 887,
+    "slug": "dragapult",
+    "name": "多龙巴鲁托",
+    "rarity": 5,
+    "energy": 154,
+    "types": [
+      "Dragon",
+      "Ghost"
+    ],
+    "stats": [
+      146,
+      136,
+      118,
+      92,
+      92,
+      156
+    ],
+    "move": [
+      "龙箭",
+      "Dragon",
+      "Physical",
+      142
+    ],
+    "mech": null
+  },
+  {
+    "id": 888,
+    "slug": "zacian",
+    "name": "苍响",
+    "rarity": 6,
+    "energy": 184,
+    "types": [
+      "Fairy",
+      "Steel"
+    ],
+    "stats": [
+      168,
+      174,
+      102,
+      132,
+      132,
+      162
+    ],
+    "move": [
+      "巨兽斩",
+      "Steel",
+      "Physical",
+      162
+    ],
+    "mech": null
+  },
+  {
+    "id": 889,
+    "slug": "zamazenta",
+    "name": "藏玛然特",
+    "rarity": 5,
+    "energy": 137,
+    "types": [
+      "Fighting",
+      "Steel"
+    ],
+    "stats": [
+      119,
+      125,
+      119,
+      98,
+      143,
+      96
+    ],
+    "move": [
+      "巨兽弹",
+      "Steel",
+      "Physical",
+      144
+    ],
+    "mech": null
+  },
+  {
+    "id": 890,
+    "slug": "eternatus",
+    "name": "无极汰那",
+    "rarity": 4,
+    "energy": 113,
+    "types": [
+      "Poison",
+      "Dragon"
+    ],
+    "stats": [
+      106,
+      97,
+      90,
+      91,
+      117,
+      89
+    ],
+    "move": [
+      "极巨炮",
+      "Dragon",
+      "Special",
+      108
+    ],
+    "mech": null
+  },
+  {
+    "id": 906,
+    "slug": "sprigatito",
+    "name": "新叶喵",
+    "rarity": 2,
+    "energy": 62,
+    "types": [
+      "Grass"
+    ],
+    "stats": [
+      78,
+      68,
+      56,
+      62,
+      56,
+      74
+    ],
+    "move": [
+      "树叶",
+      "Grass",
+      "Physical",
+      66
+    ],
+    "mech": null
+  },
+  {
+    "id": 908,
+    "slug": "meowscarada",
+    "name": "魔幻假面喵",
+    "rarity": 4,
+    "energy": 126,
+    "types": [
+      "Grass",
+      "Dark"
+    ],
+    "stats": [
+      126,
+      124,
+      96,
+      86,
+      86,
+      138
+    ],
+    "move": [
+      "千变万花",
+      "Grass",
+      "Physical",
+      122
+    ],
+    "mech": null
+  },
+  {
+    "id": 909,
+    "slug": "fuecoco",
+    "name": "呆火鳄",
+    "rarity": 2,
+    "energy": 56,
+    "types": [
+      "Fire"
+    ],
+    "stats": [
+      81,
+      80,
+      60,
+      66,
+      66,
+      71
+    ],
+    "move": [
+      "火花",
+      "Fire",
+      "Special",
+      64
+    ],
+    "mech": null
+  },
+  {
+    "id": 911,
+    "slug": "skeledirge",
+    "name": "骨纹巨声鳄",
+    "rarity": 4,
+    "energy": 118,
+    "types": [
+      "Fire",
+      "Ghost"
+    ],
+    "stats": [
+      117,
+      102,
+      133,
+      105,
+      95,
+      97
+    ],
+    "move": [
+      "闪焰高歌",
+      "Fire",
+      "Special",
+      112
+    ],
+    "mech": null
+  },
+  {
+    "id": 914,
+    "slug": "quaquaval",
+    "name": "狂欢浪舞鸭",
+    "rarity": 4,
+    "energy": 119,
+    "types": [
+      "Water",
+      "Fighting"
+    ],
+    "stats": [
+      104,
+      87,
+      109,
+      83,
+      125,
+      101
+    ],
+    "move": [
+      "流水旋舞",
+      "Water",
+      "Physical",
+      117
+    ],
+    "mech": null
+  },
+  {
+    "id": 937,
+    "slug": "ceruledge",
+    "name": "苍炎刃鬼",
+    "rarity": 5,
+    "energy": 146,
+    "types": [
+      "Fire",
+      "Ghost"
+    ],
+    "stats": [
+      134,
+      140,
+      78,
+      96,
+      116,
+      104
+    ],
+    "move": [
+      "悔念剑",
+      "Fire",
+      "Physical",
+      136
+    ],
+    "mech": null
+  },
+  {
+    "id": 959,
+    "slug": "tinkaton",
+    "name": "巨锻匠",
+    "rarity": 4,
+    "energy": 121,
+    "types": [
+      "Fairy",
+      "Steel"
+    ],
+    "stats": [
+      131,
+      87,
+      97,
+      112,
+      125,
+      116
+    ],
+    "move": [
+      "巨力锤",
+      "Steel",
+      "Physical",
+      114
+    ],
+    "mech": null
+  },
+  {
+    "id": 1007,
+    "slug": "koraidon",
+    "name": "故勒顿",
+    "rarity": 6,
+    "energy": 184,
+    "types": [
+      "Fighting",
+      "Dragon"
+    ],
+    "stats": [
+      178,
+      162,
+      106,
+      132,
+      118,
+      152
+    ],
+    "move": [
+      "全开猛撞",
+      "Fighting",
+      "Physical",
+      162
+    ],
+    "mech": null
+  },
+  {
+    "id": 1008,
+    "slug": "miraidon",
+    "name": "密勒顿",
+    "rarity": 6,
+    "energy": 184,
+    "types": [
+      "Electric",
+      "Dragon"
+    ],
+    "stats": [
+      178,
+      106,
+      162,
+      118,
+      132,
+      152
+    ],
+    "move": [
+      "闪电猛冲",
+      "Electric",
+      "Special",
+      162
+    ],
+    "mech": null
+  }
+]
