@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig(({ mode }) => ({
-  base: mode === 'production' ? '/AI-pokemon/' : '/',
+  base: mode === 'production' ? './' : '/',
   plugins: [react(), tailwindcss()],
   server: {
     port: 5173,

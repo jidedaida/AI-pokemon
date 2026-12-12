@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { ArrowLeft, BookOpen, Box, Layers, RotateCcw, Search, Sparkles, Star, X } from 'lucide-react';
 import { MEZASTAR_SUPERSTAR_TAGS, TAG_BY_ID, TAG_CATALOG } from '../data/tags';
 import { soundEngine } from '../engine/sound';
+import { handlePokemonImgError } from '../utils/imageFallback';
 import type { OwnedTag, TagDef, TagRarity, TrainerSave } from '../types/game';
 import { MezaTagCard } from './MezaTagCard';
 import { Pokemon3DViewer } from './Pokemon3DViewer';
@@ -23,8 +24,14 @@ export const TagBinder: React.FC<TagBinderProps> = ({
   const [tab, setTab] = useState<'inventory' | 'pokedex'>('pokedex');
   const [query, setQuery] = useState('');
   const [rarityFilter, setRarityFilter] = useState<RarityFilter>('superstar');
+  const [visibleCount, setVisibleCount] = useState<number>(30);
   const [inspectItem, setInspectItem] = useState<{ tag: TagDef; owned?: OwnedTag } | null>(null);
   const [inspectMode, setInspectMode] = useState<'card' | 'glb'>('card');
+
+  // 切换页签、筛选或搜索关键词时重置分批加载上限，避免一次性并发 203 个图片请求导致弱网/Pages 限流断连
+  useEffect(() => {
+    setVisibleCount(30);
+  }, [tab, rarityFilter, query]);
 
   useEffect(() => {
     if (!inspectItem) return;
@@ -217,109 +224,136 @@ export const TagBinder: React.FC<TagBinderProps> = ({
         </div>
       </div>
 
-      {/* 内容网格 */}
-      <div className="flex-1 overflow-y-auto px-3 py-3">
+      {/* 内容网格（分批渐进渲染 + 滚动触底自动续载，彻底规避弱网 203 并发裂图） */}
+      <div
+        className="flex-1 overflow-y-auto px-3 py-3"
+        onScroll={(e) => {
+          const el = e.currentTarget;
+          const total = tab === 'inventory' ? sortedOwned.length : filteredPokedex.length;
+          if (visibleCount < total && el.scrollTop + el.clientHeight >= el.scrollHeight - 280) {
+            setVisibleCount((prev) => Math.min(total, prev + 24));
+          }
+        }}
+      >
         {tab === 'inventory' ? (
           sortedOwned.length > 0 ? (
-            <div className="grid grid-cols-3 gap-2.5">
-              {sortedOwned.map((owned) => {
-                const tag = TAG_BY_ID[owned.tagId];
-                if (!tag) return null;
-                return (
-                  <MezaTagCard
-                    key={owned.instanceId}
-                    tag={tag}
-                    mode="picker"
-                    onClick={() => {
-                      soundEngine.playClick();
-                      soundEngine.playCry(tag.cry);
-                      setInspectItem({ tag, owned });
-                    }}
-                  />
-                );
-              })}
-            </div>
+            <>
+              <div className="grid grid-cols-3 gap-2.5">
+                {sortedOwned.slice(0, visibleCount).map((owned) => {
+                  const tag = TAG_BY_ID[owned.tagId];
+                  if (!tag) return null;
+                  return (
+                    <MezaTagCard
+                      key={owned.instanceId}
+                      tag={tag}
+                      mode="picker"
+                      onClick={() => {
+                        soundEngine.playClick();
+                        soundEngine.playCry(tag.cry);
+                        setInspectItem({ tag, owned });
+                      }}
+                    />
+                  );
+                })}
+              </div>
+              {visibleCount < sortedOwned.length && (
+                <div className="mt-3 flex justify-center">
+                  <button
+                    type="button"
+                    onClick={() => setVisibleCount((prev) => Math.min(sortedOwned.length, prev + 30))}
+                    className="px-4 py-1.5 rounded-full bg-slate-800/90 hover:bg-slate-700 border border-white/15 text-[11px] font-bold text-cyan-200 cursor-pointer"
+                  >
+                    已显示 {visibleCount}/{sortedOwned.length} · 点击加载更多
+                  </button>
+                </div>
+              )}
+            </>
           ) : (
             <div className="h-40 flex items-center justify-center text-xs text-slate-500">
               当前筛选条件下暂无已拥有星盘
             </div>
           )
         ) : (
-          <div className="grid grid-cols-3 gap-2.5">
-            {filteredPokedex.map((tag) => {
-              const unlocked = discoveredSet.has(tag.tagId);
-              if (unlocked) {
+          <>
+            <div className="grid grid-cols-3 gap-2.5">
+              {filteredPokedex.slice(0, visibleCount).map((tag) => {
+                const unlocked = discoveredSet.has(tag.tagId);
+                if (unlocked) {
+                  return (
+                    <MezaTagCard
+                      key={tag.tagId}
+                      tag={tag}
+                      mode="picker"
+                      onClick={() => {
+                        soundEngine.playClick();
+                        soundEngine.playCry(tag.cry);
+                        setInspectItem({ tag });
+                      }}
+                    />
+                  );
+                }
                 return (
-                  <MezaTagCard
+                  <div
                     key={tag.tagId}
-                    tag={tag}
-                    mode="picker"
                     onClick={() => {
                       soundEngine.playClick();
-                      soundEngine.playCry(tag.cry);
                       setInspectItem({ tag });
                     }}
-                  />
+                    title="未收服（点击仍可预览图鉴星盘）"
+                    className="relative h-[206px] w-full max-w-[132px] mx-auto rounded-full border-2 border-dashed border-slate-600/85 hover:border-amber-300/70 bg-slate-900/80 py-4 px-2 flex flex-col items-center justify-between text-center cursor-pointer transition-colors overflow-hidden"
+                  >
+                    {tag.illustration && (
+                      <img
+                        src={tag.illustration}
+                        alt={tag.name}
+                        decoding="async"
+                        onError={(e) => handlePokemonImgError(e, tag.speciesId, 'illustration')}
+                        style={{ objectPosition: tag.illustrationFocus ?? '50% 42%' }}
+                        className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-35 grayscale-[55%]"
+                      />
+                    )}
+                    <div className="relative z-10 flex items-center gap-0.5">
+                      {Array.from({ length: tag.rarity }).map((_, i) => (
+                        <Star key={i} className="w-2.5 h-2.5 text-slate-400" />
+                      ))}
+                    </div>
+                    {!tag.illustration ? (
+                      <img
+                        src={tag.artwork}
+                        alt={tag.name}
+                        decoding="async"
+                        onError={(e) => handlePokemonImgError(e, tag.speciesId, 'artwork')}
+                        className="relative z-10 w-18 h-18 object-contain opacity-65 grayscale-[65%] brightness-90"
+                      />
+                    ) : (
+                      <div className="relative z-10 px-2 py-0.5 rounded-full bg-slate-950/75 border border-amber-300/40 text-[9px] font-black text-amber-200">
+                        ★ 明星宝可梦
+                      </div>
+                    )}
+                    <div className="relative z-10 bg-slate-950/75 px-2 py-0.5 rounded-xl">
+                      <div className="text-[11px] font-black text-slate-100 truncate max-w-[92px]">
+                        {tag.name}
+                      </div>
+                      <div className="text-[9px] font-mono text-slate-300">
+                        #{String(tag.speciesId).padStart(3, '0')} · 未收服
+                      </div>
+                    </div>
+                  </div>
                 );
-              }
-              return (
-                <div
-                  key={tag.tagId}
-                  onClick={() => {
-                    soundEngine.playClick();
-                    setInspectItem({ tag });
-                  }}
-                  title="未收服（点击仍可预览图鉴星盘）"
-                  className="relative h-[206px] w-full max-w-[132px] mx-auto rounded-full border-2 border-dashed border-slate-600/85 hover:border-amber-300/70 bg-slate-900/80 py-4 px-2 flex flex-col items-center justify-between text-center cursor-pointer transition-colors overflow-hidden"
+              })}
+            </div>
+            {visibleCount < filteredPokedex.length && (
+              <div className="mt-3 flex justify-center">
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((prev) => Math.min(filteredPokedex.length, prev + 30))}
+                  className="px-4 py-1.5 rounded-full bg-slate-800/90 hover:bg-slate-700 border border-white/15 text-[11px] font-bold text-cyan-200 cursor-pointer"
                 >
-                  {tag.illustration && (
-                    <img
-                      src={tag.illustration}
-                      alt={tag.name}
-                      decoding="async"
-                      onError={(e) => {
-                        e.currentTarget.style.display = 'none';
-                      }}
-                      style={{ objectPosition: tag.illustrationFocus ?? '50% 42%' }}
-                      className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-35 grayscale-[55%]"
-                    />
-                  )}
-                  <div className="relative z-10 flex items-center gap-0.5">
-                    {Array.from({ length: tag.rarity }).map((_, i) => (
-                      <Star key={i} className="w-2.5 h-2.5 text-slate-400" />
-                    ))}
-                  </div>
-                  {!tag.illustration ? (
-                    <img
-                      src={tag.artwork}
-                      alt={tag.name}
-                      decoding="async"
-                      onError={(e) => {
-                        const img = e.currentTarget;
-                        if (!img.dataset.fb) {
-                          img.dataset.fb = '1';
-                          img.src = `https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/${tag.speciesId}.png`;
-                        }
-                      }}
-                      className="relative z-10 w-18 h-18 object-contain opacity-65 grayscale-[65%] brightness-90"
-                    />
-                  ) : (
-                    <div className="relative z-10 px-2 py-0.5 rounded-full bg-slate-950/75 border border-amber-300/40 text-[9px] font-black text-amber-200">
-                      ★ 明星宝可梦
-                    </div>
-                  )}
-                  <div className="relative z-10 bg-slate-950/75 px-2 py-0.5 rounded-xl">
-                    <div className="text-[11px] font-black text-slate-100 truncate max-w-[92px]">
-                      {tag.name}
-                    </div>
-                    <div className="text-[9px] font-mono text-slate-300">
-                      #{String(tag.speciesId).padStart(3, '0')} · 未收服
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+                  已显示 {visibleCount}/{filteredPokedex.length} · 下滑或点击加载更多
+                </button>
+              </div>
+            )}
+          </>
         )}
       </div>
 

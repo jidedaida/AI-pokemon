@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { Sparkles } from 'lucide-react';
 import { BALL_CATALOG } from '../data/tags';
 import { soundEngine } from '../engine/sound';
+import { handlePokemonImgError } from '../utils/imageFallback';
 import type { OwnedTag, TagDef } from '../types/game';
 import { MezaTagCard } from './MezaTagCard';
 
@@ -134,7 +135,13 @@ export const DispenseModal: React.FC<DispenseModalProps> = ({
 
             <div className="mt-1.5 flex items-center justify-center gap-3 text-[11px] text-slate-300">
               <span className="inline-flex items-center gap-1">
-                <img src={ballDef.icon} alt={ballDef.name} className="w-4 h-4 pixel-art" />
+                <img
+                  src={ballDef.icon}
+                  alt={ballDef.name}
+                  decoding="async"
+                  onError={(e) => handlePokemonImgError(e, 0, 'ball')}
+                  className="w-4 h-4 pixel-art"
+                />
                 {ballDef.name}收服
               </span>
               <span>·</span>

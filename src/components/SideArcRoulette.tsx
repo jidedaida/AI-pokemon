@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { subscribeArcadeButton } from '../engine/arcadeBus';
 import { soundEngine } from '../engine/sound';
+import { handlePokemonImgError } from '../utils/imageFallback';
 
 export interface ArcRouletteSlice {
   id: string;
@@ -203,6 +204,8 @@ export const SideArcRoulette: React.FC<SideArcRouletteProps> = ({
                       src={slice.iconUrl}
                       alt={slice.label}
                       draggable={false}
+                      decoding="async"
+                      onError={(e) => handlePokemonImgError(e, 0, 'ball')}
                       className="w-6 h-6 pixel-art object-contain drop-shadow"
                     />
                   ) : (

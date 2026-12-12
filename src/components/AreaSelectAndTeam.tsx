@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ArrowLeft, Radar, Sparkles, Swords } from 'lucide-react';
 import { AREA_CATALOG, TAG_BY_ID } from '../data/tags';
 import { soundEngine } from '../engine/sound';
+import { handlePokemonImgError } from '../utils/imageFallback';
 import type { AreaDef, TagDef, TrainerSave } from '../types/game';
 import { MezaTagCard } from './MezaTagCard';
 
@@ -17,6 +18,7 @@ export const AreaSelectAndTeam: React.FC<AreaSelectAndTeamProps> = ({
   onStartBattle,
 }) => {
   const [selectedAreaId, setSelectedAreaId] = useState<string>(AREA_CATALOG[0].id);
+  const [visibleOwnedCount, setVisibleOwnedCount] = useState<number>(24);
 
   // 去重展示玩家拥有的不同星盘（同一 tagId 按库存数量也可多次编入，此处以 unique instanceId 选 3 张）
   const sortedOwned = useMemo(() => {
@@ -89,8 +91,16 @@ export const AreaSelectAndTeam: React.FC<AreaSelectAndTeamProps> = ({
         </button>
       </div>
 
-      {/* 中间滚动区 */}
-      <div className="flex-1 overflow-y-auto px-3 py-2.5 space-y-4 w-full">
+      {/* 中间滚动区（滚动触底渐进续载，防止 203 张星盘瞬时并发请求） */}
+      <div
+        className="flex-1 overflow-y-auto px-3 py-2.5 space-y-4 w-full"
+        onScroll={(e) => {
+          const el = e.currentTarget;
+          if (visibleOwnedCount < sortedOwned.length && el.scrollTop + el.clientHeight >= el.scrollHeight - 260) {
+            setVisibleOwnedCount((prev) => Math.min(sortedOwned.length, prev + 24));
+          }
+        }}
+      >
         {/* 1. 紧凑 2 列区域选择（一屏尽览 6 大区域） */}
         <section>
           <div className="flex items-center justify-between mb-2">
@@ -131,6 +141,8 @@ export const AreaSelectAndTeam: React.FC<AreaSelectAndTeamProps> = ({
                             key={bossId}
                             src={t.artwork}
                             alt={t.name}
+                            decoding="async"
+                            onError={(e) => handlePokemonImgError(e, t.speciesId, 'artwork')}
                             className="w-7 h-7 object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)]"
                           />
                         );
@@ -155,7 +167,7 @@ export const AreaSelectAndTeam: React.FC<AreaSelectAndTeamProps> = ({
           </div>
 
           <div className="grid grid-cols-3 gap-2 pt-1">
-            {sortedOwned.map((owned) => {
+            {sortedOwned.slice(0, visibleOwnedCount).map((owned) => {
               const tag = TAG_BY_ID[owned.tagId];
               if (!tag) return null;
               const isSelected = selectedInstanceIds.includes(owned.instanceId);
@@ -170,6 +182,17 @@ export const AreaSelectAndTeam: React.FC<AreaSelectAndTeamProps> = ({
               );
             })}
           </div>
+          {visibleOwnedCount < sortedOwned.length && (
+            <div className="mt-2.5 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setVisibleOwnedCount((prev) => Math.min(sortedOwned.length, prev + 30))}
+                className="px-4 py-1.5 rounded-full bg-slate-800/90 hover:bg-slate-700 border border-white/15 text-[11px] font-bold text-cyan-200 cursor-pointer"
+              >
+                已显示 {visibleOwnedCount}/{sortedOwned.length} · 点击加载更多
+              </button>
+            </div>
+          )}
         </section>
       </div>
 
@@ -183,7 +206,13 @@ export const AreaSelectAndTeam: React.FC<AreaSelectAndTeamProps> = ({
                 title={`${t.name} (${t.rarity}★)`}
                 className="w-9 h-9 rounded-full bg-slate-900 border border-amber-300/60 flex items-center justify-center shadow"
               >
-                <img src={t.artwork} alt={t.name} className="w-7 h-7 object-contain" />
+                <img
+                  src={t.artwork}
+                  alt={t.name}
+                  decoding="async"
+                  onError={(e) => handlePokemonImgError(e, t.speciesId, 'artwork')}
+                  className="w-7 h-7 object-contain"
+                />
               </div>
             ))}
           </div>

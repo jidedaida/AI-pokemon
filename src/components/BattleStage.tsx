@@ -23,6 +23,7 @@ import {
 } from '../engine/battleMath';
 import { soundEngine } from '../engine/sound';
 import { createOwnedTag } from '../engine/storage';
+import { handlePokemonImgError } from '../utils/imageFallback';
 import type {
   AreaDef,
   BallType,
@@ -933,6 +934,8 @@ export const BattleStage: React.FC<BattleStageProps> = ({
                     src={currentLockedEnemy.tag.frontSprite}
                     alt={currentLockedEnemy.tag.name}
                     draggable={false}
+                    decoding="async"
+                    onError={(e) => handlePokemonImgError(e, currentLockedEnemy.tag.speciesId, 'front')}
                     className={`relative z-10 ${
                       currentLockedEnemy.tag.frontSprite.includes('/sprites-3d/')
                         ? 'sprite-3d h-26 sm:h-30'
@@ -971,6 +974,8 @@ export const BattleStage: React.FC<BattleStageProps> = ({
                     src={currentActivePlayer.tag.backSprite}
                     alt={currentActivePlayer.tag.name}
                     draggable={false}
+                    decoding="async"
+                    onError={(e) => handlePokemonImgError(e, currentActivePlayer.tag.speciesId, 'back')}
                     className={`relative z-10 ${
                       currentActivePlayer.tag.backSprite.includes('/sprites-3d/')
                         ? 'sprite-3d h-26 sm:h-30'
@@ -1112,6 +1117,8 @@ export const BattleStage: React.FC<BattleStageProps> = ({
                         src={enemy.tag.frontSprite}
                         alt={enemy.tag.name}
                         draggable={false}
+                        decoding="async"
+                        onError={(e) => handlePokemonImgError(e, enemy.tag.speciesId, 'front')}
                         className={`relative z-10 ${
                           enemy.tag.frontSprite.includes('/sprites-3d/')
                             ? enemy.isBoss
@@ -1151,6 +1158,8 @@ export const BattleStage: React.FC<BattleStageProps> = ({
                         src={unit.tag.backSprite}
                         alt={unit.tag.name}
                         draggable={false}
+                        decoding="async"
+                        onError={(e) => handlePokemonImgError(e, unit.tag.speciesId, 'back')}
                         className={`relative z-10 ${
                           unit.tag.backSprite.includes('/sprites-3d/')
                             ? 'sprite-3d h-18 sm:h-20'
@@ -1223,6 +1232,8 @@ export const BattleStage: React.FC<BattleStageProps> = ({
                 <img
                   src={BALL_CATALOG[selectedBall].icon}
                   alt={BALL_CATALOG[selectedBall].name}
+                  decoding="async"
+                  onError={(e) => handlePokemonImgError(e, 0, 'ball')}
                   className={`w-16 h-16 pixel-art ${ballShaking ? 'animate-ball-wobble' : 'scale-115'}`}
                 />
               </div>

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Orbit, Play, Pause, RotateCcw, Eye } from 'lucide-react';
 import { TYPE_STYLES } from '../data/typeChart';
-import { assetUrl } from '../utils/assetUrl';
+import { handlePokemonImgError } from '../utils/imageFallback';
 import type { TagDef } from '../types/game';
 import {
   MechanicMedal,
@@ -92,19 +92,6 @@ function getShellSpec(tag: TagDef) {
     isDarkShell: false,
     energyColor: '#e11d48',
   };
-}
-
-/** 卡片图片多级容错回退，彻底杜绝任何环境下卡面破图或空白 */
-function handleCardImgError(e: React.SyntheticEvent<HTMLImageElement>, speciesId: number) {
-  const img = e.currentTarget;
-  const step = Number(img.dataset.fbStep || '0');
-  if (step === 0) {
-    img.dataset.fbStep = '1';
-    img.src = assetUrl(`/assets/artwork/${speciesId}.png`);
-  } else if (step === 1) {
-    img.dataset.fbStep = '2';
-    img.src = `https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/${speciesId}.png`;
-  }
 }
 
 /** 提取实拍侧边橙色圆形编号（如 1-1-007 SC -> 07, LEG-001 -> 01） */
@@ -398,7 +385,7 @@ export const MezaTagCard: React.FC<MezaTagCardProps> = ({
                         alt={tag.name}
                         draggable={false}
                         decoding="async"
-                        onError={(e) => handleCardImgError(e, tag.speciesId)}
+                        onError={(e) => handlePokemonImgError(e, tag.speciesId, 'illustration')}
                         style={{ objectPosition: tag.illustrationFocus ?? '50% 42%' }}
                         className="pointer-events-none absolute inset-x-0 top-0 h-[70%] w-full object-cover"
                       />
@@ -449,7 +436,7 @@ export const MezaTagCard: React.FC<MezaTagCardProps> = ({
                         alt={tag.name}
                         draggable={false}
                         decoding="async"
-                        onError={(e) => handleCardImgError(e, tag.speciesId)}
+                        onError={(e) => handlePokemonImgError(e, tag.speciesId, 'artwork')}
                         className="w-42 h-42 object-contain meza-sticker-outline scale-105"
                       />
                     )}
@@ -764,7 +751,7 @@ export const MezaTagCard: React.FC<MezaTagCardProps> = ({
                 alt={tag.name}
                 draggable={false}
                 decoding="async"
-                onError={(e) => handleCardImgError(e, tag.speciesId)}
+                onError={(e) => handlePokemonImgError(e, tag.speciesId, 'illustration')}
                 style={{ objectPosition: tag.illustrationFocus ?? '50% 42%' }}
                 className="pointer-events-none absolute inset-x-0 top-0 h-[70%] w-full object-cover"
               />
@@ -815,7 +802,7 @@ export const MezaTagCard: React.FC<MezaTagCardProps> = ({
                 alt={tag.name}
                 draggable={false}
                 decoding="async"
-                onError={(e) => handleCardImgError(e, tag.speciesId)}
+                onError={(e) => handlePokemonImgError(e, tag.speciesId, 'artwork')}
                 className={`${
                   mode === 'compact' ? 'max-h-[46px] sm:max-h-[54px]' : 'max-h-[82px]'
                 } w-auto object-contain meza-sticker-outline-sm`}

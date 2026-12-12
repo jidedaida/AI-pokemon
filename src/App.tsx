@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { BookOpen, Coins, Star, Swords, Terminal, Trees } from 'lucide-react';
 import { AREA_CATALOG, MEZASTAR_SUPERSTAR_TAGS, TAG_BY_ID, TAG_CATALOG } from './data/tags';
 import { assetUrl } from './utils/assetUrl';
+import { handlePokemonImgError } from './utils/imageFallback';
 import { subscribeArcadeButton } from './engine/arcadeBus';
 import { soundEngine } from './engine/sound';
 import { createInitialSave, createOwnedTag, loadSave, saveTrainer } from './engine/storage';
@@ -374,6 +375,8 @@ export function App() {
               src={assetUrl('/assets/artwork-3d/25.png')}
               alt="皮卡丘"
               draggable={false}
+              decoding="async"
+              onError={(e) => handlePokemonImgError(e, 25, 'artwork')}
               className="w-14 h-14 object-contain drop-shadow-[0_6px_12px_rgba(250,204,21,0.35)] shrink-0"
             />
           </div>
@@ -390,6 +393,8 @@ export function App() {
                   src={tag.frontSprite}
                   alt={tag.name}
                   draggable={false}
+                  decoding="async"
+                  onError={(e) => handlePokemonImgError(e, tag.speciesId, 'front')}
                   className={`${
                     tag.frontSprite.includes('/sprites-3d/')
                       ? 'h-20 sprite-3d'

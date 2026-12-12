@@ -5,6 +5,7 @@ import { subscribeArcadeButton } from '../engine/arcadeBus';
 import { computeOfficialCatchProbability, rollCatchOutcome } from '../engine/battleMath';
 import { soundEngine } from '../engine/sound';
 import { createOwnedTag } from '../engine/storage';
+import { handlePokemonImgError } from '../utils/imageFallback';
 import type { BallType, OwnedTag, TagDef } from '../types/game';
 import { BallRoulette } from './BallRoulette';
 import { DispenseModal } from './DispenseModal';
@@ -266,6 +267,8 @@ export const GrassExploreStage: React.FC<GrassExploreStageProps> = ({
             <img
               src={wildTag.frontSprite}
               alt={wildTag.name}
+              decoding="async"
+              onError={(e) => handlePokemonImgError(e, wildTag.speciesId, 'front')}
               className={`h-28 ${
                 wildTag.frontSprite.includes('/sprites-3d/') ? 'sprite-3d' : 'pixel-art'
               } object-contain drop-shadow-[0_12px_16px_rgba(0,0,0,0.65)] scale-115`}
@@ -285,6 +288,8 @@ export const GrassExploreStage: React.FC<GrassExploreStageProps> = ({
               <img
                 src={wildTag.frontSprite}
                 alt={wildTag.name}
+                decoding="async"
+                onError={(e) => handlePokemonImgError(e, wildTag.speciesId, 'front')}
                 className={`h-24 ${
                   wildTag.frontSprite.includes('/sprites-3d/') ? 'sprite-3d' : 'pixel-art'
                 } object-contain drop-shadow-[0_10px_14px_rgba(0,0,0,0.65)]`}
@@ -310,6 +315,8 @@ export const GrassExploreStage: React.FC<GrassExploreStageProps> = ({
               <img
                 src={BALL_CATALOG[selectedBall].icon}
                 alt={BALL_CATALOG[selectedBall].name}
+                decoding="async"
+                onError={(e) => handlePokemonImgError(e, 0, 'ball')}
                 className={`w-16 h-16 pixel-art ${ballShaking ? 'animate-ball-wobble' : 'scale-115'}`}
               />
             </div>
