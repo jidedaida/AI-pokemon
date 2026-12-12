@@ -93,13 +93,13 @@ export const ArcadeCabinetShell: React.FC<ArcadeCabinetShellProps> = ({
   };
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-[#060913]">
-      {/* 背景柔和电玩厅环境暗角 */}
+    <div className="relative h-full w-full overflow-hidden bg-[#0d0818]">
+      {/* 背景暖调电玩厅霓虹暗角（取代冰冷科技蓝） */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(circle at 50% 35%, rgba(14, 165, 233, 0.16), rgba(15, 23, 42, 0.65) 48%, rgba(4, 7, 16, 0.98) 85%)',
+            'radial-gradient(circle at 50% 30%, rgba(236, 72, 153, 0.16), rgba(30, 16, 51, 0.72) 48%, rgba(10, 6, 20, 0.98) 88%)',
         }}
       />
 

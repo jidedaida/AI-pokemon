@@ -511,8 +511,8 @@ const UprightClassicCabinet: React.FC<{
         <meshPhysicalMaterial color={spec.bodyColor} roughness={0.34} clearcoat={0.55} />
       </RoundedBox>
 
-      {/* 上机身显示舱 */}
-      <RoundedBox args={[2.12, 2.32, 1.38]} radius={0.05} smoothness={3} position={[0, 3.85, -0.18]} castShadow receiveShadow>
+      {/* 上机身显示舱（后缩留出真实凹陷 CRT 屏幕空间，避免斜屏穿模） */}
+      <RoundedBox args={[2.12, 2.32, 1.12]} radius={0.05} smoothness={3} position={[0, 3.85, -0.32]} castShadow receiveShadow>
         <meshPhysicalMaterial color={spec.bodyColor} roughness={0.34} clearcoat={0.55} />
       </RoundedBox>
 
@@ -556,16 +556,16 @@ const UprightClassicCabinet: React.FC<{
       </mesh>
 
       {/* 凹陷式 4:3 CRT 玻璃显示器 + 经典黑框 */}
-      <group position={[0, 3.74, 0.42]} rotation={[-0.22, 0, 0]}>
-        <RoundedBox args={[1.96, 1.54, 0.12]} radius={0.03} smoothness={3}>
+      <group position={[0, 3.74, 0.44]} rotation={[-0.18, 0, 0]}>
+        <RoundedBox args={[1.96, 1.54, 0.14]} radius={0.03} smoothness={3}>
           <meshStandardMaterial color="#09090b" roughness={0.4} metalness={0.3} />
         </RoundedBox>
-        <mesh position={[0, 0, 0.066]}>
+        <mesh position={[0, 0, 0.076]}>
           <planeGeometry args={[1.68, 1.26]} />
           <meshBasicMaterial ref={screenMatRef} map={screenTex} toneMapped={false} />
         </mesh>
         {/* 弧面 CRT 反光玻璃膜 */}
-        <mesh position={[0, 0, 0.075]}>
+        <mesh position={[0, 0, 0.085]}>
           <planeGeometry args={[1.7, 1.28]} />
           <meshPhysicalMaterial color="#ffffff" transparent opacity={0.09} roughness={0.06} clearcoat={1} />
         </mesh>
@@ -665,8 +665,8 @@ const AstroCandyCabinet: React.FC<{
         <meshPhysicalMaterial color="#f1f5f9" roughness={0.18} clearcoat={0.9} clearcoatRoughness={0.08} />
       </RoundedBox>
 
-      {/* 上半后倾白色显示器一体壳 */}
-      <RoundedBox args={[2.22, 2.28, 1.46]} radius={0.16} smoothness={4} position={[0, 3.45, -0.18]} castShadow receiveShadow>
+      {/* 上半后倾白色显示器一体壳（后缩留出 29 寸 CRT 显示空间） */}
+      <RoundedBox args={[2.22, 2.28, 1.16]} radius={0.16} smoothness={4} position={[0, 3.45, -0.34]} castShadow receiveShadow>
         <meshPhysicalMaterial color="#f8fafc" roughness={0.16} clearcoat={0.92} clearcoatRoughness={0.08} />
       </RoundedBox>
 
@@ -707,15 +707,15 @@ const AstroCandyCabinet: React.FC<{
       </group>
 
       {/* 29 寸大曲率 CRT 屏幕（经典深灰内衬 + 亮屏） */}
-      <group position={[0, 3.42, 0.48]} rotation={[-0.26, 0, 0]}>
-        <RoundedBox args={[2.0, 1.58, 0.14]} radius={0.08} smoothness={3}>
+      <group position={[0, 3.44, 0.46]} rotation={[-0.2, 0, 0]}>
+        <RoundedBox args={[2.0, 1.58, 0.16]} radius={0.08} smoothness={3}>
           <meshStandardMaterial color="#1e293b" roughness={0.38} />
         </RoundedBox>
-        <mesh position={[0, 0, 0.078]}>
+        <mesh position={[0, 0, 0.088]}>
           <planeGeometry args={[1.74, 1.3]} />
           <meshBasicMaterial ref={screenMatRef} map={screenTex} toneMapped={false} />
         </mesh>
-        <mesh position={[0, 0, 0.088]}>
+        <mesh position={[0, 0, 0.098]}>
           <planeGeometry args={[1.76, 1.32]} />
           <meshPhysicalMaterial color="#ffffff" transparent opacity={0.1} roughness={0.05} clearcoat={1} />
         </mesh>

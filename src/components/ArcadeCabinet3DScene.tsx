@@ -3,6 +3,7 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { ContactShadows, Environment, Lightformer, OrbitControls, RoundedBox } from '@react-three/drei';
 import * as THREE from 'three';
 import type { ArcadeButtonId } from '../engine/arcadeBus';
+import { ArcadeHallEnvironment } from './ArcadeHallEnvironment';
 import { ClassicArcadeHallDecor } from './ClassicArcadeHallDecor';
 
 export type CabinetCameraMode = 'front' | 'angled' | 'orbit';
@@ -1325,38 +1326,36 @@ export const ArcadeCabinet3DScene: React.FC<ArcadeCabinet3DSceneProps> = (props)
       className="w-full h-full"
     >
       <CameraRig cameraMode={props.cameraMode} />
+      <color attach="background" args={['#0d0818']} />
+      <fog attach="fog" args={['#0e091a', 15, 34]} />
 
-      {/* 纯离线程序化演播室环境贴图（为清漆车漆与拉丝铬金属提供真实高光反射） */}
+      {/* 纯离线程序化电玩城演播室环境贴图（暖粉 + 琥珀金 + 霓虹青反射，告别单一科技蓝） */}
       <Environment resolution={256}>
         <group rotation={[-Math.PI / 3, 0, 0]}>
-          <Lightformer form="rect" intensity={3.2} position={[0, 5, 2]} scale={[10, 4, 1]} color="#f0f9ff" />
-          <Lightformer form="rect" intensity={2.0} position={[-6, 2, 4]} rotation={[0, Math.PI / 3, 0]} scale={[6, 6, 1]} color="#38bdf8" />
-          <Lightformer form="rect" intensity={2.2} position={[6, 2, 4]} rotation={[0, -Math.PI / 3, 0]} scale={[6, 6, 1]} color="#fef08a" />
-          <Lightformer form="ring" intensity={1.4} position={[0, -4, 3]} scale={8} color="#fb7185" />
+          <Lightformer form="rect" intensity={3.0} position={[0, 5, 2]} scale={[10, 4, 1]} color="#fff7ed" />
+          <Lightformer form="rect" intensity={2.2} position={[-6, 2, 4]} rotation={[0, Math.PI / 3, 0]} scale={[6, 6, 1]} color="#f472b6" />
+          <Lightformer form="rect" intensity={2.4} position={[6, 2, 4]} rotation={[0, -Math.PI / 3, 0]} scale={[6, 6, 1]} color="#fde047" />
+          <Lightformer form="ring" intensity={1.5} position={[0, -4, 3]} scale={8} color="#fb7185" />
         </group>
       </Environment>
 
-      {/* 精细三点棚拍光 + 霓虹电玩厅氛围补光 */}
-      <ambientLight intensity={0.42} />
-      <hemisphereLight args={['#e0f2fe', '#0f172a', 0.65]} />
-      <directionalLight position={[4.5, 7.5, 6.5]} intensity={1.55} castShadow shadow-mapSize={[1024, 1024]} />
-      <directionalLight position={[-5.5, 3, -4]} intensity={0.75} color="#38bdf8" />
-      <pointLight position={[0, 3.3, 2.4]} intensity={1.2} color="#fde047" distance={9} />
-      <pointLight position={[0, -1.6, 2.8]} intensity={0.95} color="#38bdf8" distance={7} />
-      <pointLight position={[0.5, -2.1, -2.5]} intensity={1.15} color="#fef08a" distance={6.5} />
+      {/* 精细三点棚拍光 + 暖调电玩厅霓虹氛围补光 */}
+      <ambientLight intensity={0.48} color="#f5e9ff" />
+      <hemisphereLight args={['#fde7f3', '#160d24', 0.72]} />
+      <directionalLight position={[4.5, 7.5, 6.5]} intensity={1.55} color="#fff7ed" castShadow shadow-mapSize={[1024, 1024]} />
+      <directionalLight position={[-5.5, 3, -4]} intensity={0.75} color="#f472b6" />
+      <pointLight position={[0, 3.3, 2.4]} intensity={1.25} color="#fde047" distance={9} />
+      <pointLight position={[0, -1.6, 2.8]} intensity={0.9} color="#fbbf24" distance={7} />
+      <pointLight position={[0.5, -2.1, -2.5]} intensity={1.2} color="#fef08a" distance={6.5} />
 
       <MezastarCabinetMesh {...props} />
 
       {/* 两侧经典街机厅纯装饰框体（拳皇 '97 / 三国志Ⅱ / 街头霸王 II / 合金弹头，无需交互） */}
       <ClassicArcadeHallDecor />
 
-      {/* 暗色反光电玩厅地板 + 柔影 + 霓虹网格 */}
-      <mesh position={[0, -3.45, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-        <circleGeometry args={[22, 56]} />
-        <meshStandardMaterial color="#070b14" roughness={0.28} metalness={0.55} />
-      </mesh>
-      <ContactShadows position={[0, -3.44, 0]} opacity={0.72} scale={20} blur={2.2} far={6} />
-      <gridHelper args={[32, 36, '#1d4ed8', '#0f172a']} position={[0, -3.43, 0]} />
+      {/* 完整 3D 电玩城室内背景环境（复古几何地毯、文化砖墙、欢乐电玩城霓虹招牌、娃娃机、兑币机、贩卖机、扭蛋机、吊顶灯牌） */}
+      <ArcadeHallEnvironment />
+      <ContactShadows position={[0, -3.435, 0]} opacity={0.74} scale={22} blur={2.1} far={6} />
 
       {props.cameraMode === 'orbit' && (
         <OrbitControls
