@@ -1,8 +1,9 @@
-// Auto-generated & enriched with Mezastar Vol 1-3 3D assets
+// Auto-generated & enriched with 3D models and Superstar illustrations
 export interface PokemonAssetEntry {
   front: string;
   back: string;
   artwork: string;
+  illustration?: string;
   model3d?: string;
   cry: string;
 }
@@ -25,7 +26,8 @@ export const ASSET_MANIFEST: Record<number, PokemonAssetEntry> = {
     "back": "/assets/sprites/back/3.gif",
     "artwork": "/assets/artwork-3d/3.png",
     "cry": "/assets/cries/3.ogg",
-    "model3d": "/assets/models-3d/3.glb"
+    "model3d": "/assets/models-3d/3.glb",
+    "illustration": "/assets/illustrations/3.jpg"
   },
   "4": {
     "front": "/assets/sprites/front/4.gif",
@@ -44,7 +46,8 @@ export const ASSET_MANIFEST: Record<number, PokemonAssetEntry> = {
     "back": "/assets/sprites-3d/back/6.gif",
     "artwork": "/assets/artwork-3d/6.png",
     "model3d": "/assets/models-3d/6.glb",
-    "cry": "/assets/cries/6.ogg"
+    "cry": "/assets/cries/6.ogg",
+    "illustration": "/assets/illustrations/6.jpg"
   },
   "7": {
     "front": "/assets/sprites/front/7.gif",
@@ -63,7 +66,8 @@ export const ASSET_MANIFEST: Record<number, PokemonAssetEntry> = {
     "back": "/assets/sprites/back/9.gif",
     "artwork": "/assets/artwork-3d/9.png",
     "cry": "/assets/cries/9.ogg",
-    "model3d": "/assets/models-3d/9.glb"
+    "model3d": "/assets/models-3d/9.glb",
+    "illustration": "/assets/illustrations/9.jpg"
   },
   "12": {
     "front": "/assets/sprites/front/12.gif",
@@ -82,7 +86,8 @@ export const ASSET_MANIFEST: Record<number, PokemonAssetEntry> = {
     "back": "/assets/sprites/back/25.gif",
     "artwork": "/assets/artwork-3d/25.png",
     "cry": "/assets/cries/25.ogg",
-    "model3d": "/assets/models-3d/25.glb"
+    "model3d": "/assets/models-3d/25.glb",
+    "illustration": "/assets/illustrations/25.jpg"
   },
   "26": {
     "front": "/assets/sprites/front/26.gif",
@@ -263,7 +268,8 @@ export const ASSET_MANIFEST: Record<number, PokemonAssetEntry> = {
     "back": "/assets/sprites/back/143.gif",
     "artwork": "/assets/artwork-3d/143.png",
     "cry": "/assets/cries/143.ogg",
-    "model3d": "/assets/models-3d/143.glb"
+    "model3d": "/assets/models-3d/143.glb",
+    "illustration": "/assets/illustrations/143.jpg"
   },
   "144": {
     "front": "/assets/sprites/front/144.gif",
@@ -305,14 +311,16 @@ export const ASSET_MANIFEST: Record<number, PokemonAssetEntry> = {
     "front": "/assets/sprites/front/150.gif",
     "back": "/assets/sprites/back/150.gif",
     "artwork": "/assets/artwork-3d/150.png",
-    "cry": "/assets/cries/150.ogg"
+    "cry": "/assets/cries/150.ogg",
+    "illustration": "/assets/illustrations/150.jpg"
   },
   "151": {
     "front": "/assets/sprites/front/151.gif",
     "back": "/assets/sprites/back/151.gif",
     "artwork": "/assets/artwork-3d/151.png",
     "cry": "/assets/cries/151.ogg",
-    "model3d": "/assets/models-3d/151.glb"
+    "model3d": "/assets/models-3d/151.glb",
+    "illustration": "/assets/illustrations/151.jpg"
   },
   "152": {
     "front": "/assets/sprites/front/152.gif",
@@ -457,20 +465,23 @@ export const ASSET_MANIFEST: Record<number, PokemonAssetEntry> = {
     "back": "/assets/sprites/back/248.gif",
     "artwork": "/assets/artwork-3d/248.png",
     "cry": "/assets/cries/248.ogg",
-    "model3d": "/assets/models-3d/248.glb"
+    "model3d": "/assets/models-3d/248.glb",
+    "illustration": "/assets/illustrations/248.jpg"
   },
   "249": {
     "front": "/assets/sprites/front/249.gif",
     "back": "/assets/sprites/back/249.gif",
     "artwork": "/assets/artwork-3d/249.png",
-    "cry": "/assets/cries/249.ogg"
+    "cry": "/assets/cries/249.ogg",
+    "illustration": "/assets/illustrations/249.jpg"
   },
   "250": {
     "front": "/assets/sprites/front/250.gif",
     "back": "/assets/sprites/back/250.gif",
     "artwork": "/assets/artwork-3d/250.png",
     "cry": "/assets/cries/250.ogg",
-    "model3d": "/assets/models-3d/250.glb"
+    "model3d": "/assets/models-3d/250.glb",
+    "illustration": "/assets/illustrations/250.jpg"
   },
   "251": {
     "front": "/assets/sprites/front/251.gif",
@@ -531,7 +542,8 @@ export const ASSET_MANIFEST: Record<number, PokemonAssetEntry> = {
     "back": "/assets/sprites/back/282.gif",
     "artwork": "/assets/artwork-3d/282.png",
     "cry": "/assets/cries/282.ogg",
-    "model3d": "/assets/models-3d/282.glb"
+    "model3d": "/assets/models-3d/282.glb",
+    "illustration": "/assets/illustrations/282.jpg"
   },
   "302": {
     "front": "/assets/sprites/front/302.gif",
@@ -598,7 +610,8 @@ export const ASSET_MANIFEST: Record<number, PokemonAssetEntry> = {
     "back": "/assets/sprites/back/376.gif",
     "artwork": "/assets/artwork-3d/376.png",
     "cry": "/assets/cries/376.ogg",
-    "model3d": "/assets/models-3d/376.glb"
+    "model3d": "/assets/models-3d/376.glb",
+    "illustration": "/assets/illustrations/376.jpg"
   },
   "377": {
     "front": "/assets/sprites/front/377.gif",
@@ -635,14 +648,16 @@ export const ASSET_MANIFEST: Record<number, PokemonAssetEntry> = {
     "back": "/assets/sprites/back/382.gif",
     "artwork": "/assets/artwork-3d/382.png",
     "cry": "/assets/cries/382.ogg",
-    "model3d": "/assets/models-3d/382.glb"
+    "model3d": "/assets/models-3d/382.glb",
+    "illustration": "/assets/illustrations/382.jpg"
   },
   "383": {
     "front": "/assets/sprites/front/383.gif",
     "back": "/assets/sprites/back/383.gif",
     "artwork": "/assets/artwork-3d/383.png",
     "cry": "/assets/cries/383.ogg",
-    "model3d": "/assets/models-3d/383.glb"
+    "model3d": "/assets/models-3d/383.glb",
+    "illustration": "/assets/illustrations/383.jpg"
   },
   "384": {
     "front": "/assets/sprites/front/384.gif",
@@ -937,28 +952,32 @@ export const ASSET_MANIFEST: Record<number, PokemonAssetEntry> = {
     "back": "/assets/sprites/back/643.gif",
     "artwork": "/assets/artwork-3d/643.png",
     "cry": "/assets/cries/643.ogg",
-    "model3d": "/assets/models-3d/643.glb"
+    "model3d": "/assets/models-3d/643.glb",
+    "illustration": "/assets/illustrations/643.jpg"
   },
   "644": {
     "front": "/assets/sprites/front/644.gif",
     "back": "/assets/sprites/back/644.gif",
     "artwork": "/assets/artwork-3d/644.png",
     "cry": "/assets/cries/644.ogg",
-    "model3d": "/assets/models-3d/644.glb"
+    "model3d": "/assets/models-3d/644.glb",
+    "illustration": "/assets/illustrations/644.jpg"
   },
   "646": {
     "front": "/assets/sprites/front/646.gif",
     "back": "/assets/sprites/back/646.gif",
     "artwork": "/assets/artwork-3d/646.png",
     "cry": "/assets/cries/646.ogg",
-    "model3d": "/assets/models-3d/646.glb"
+    "model3d": "/assets/models-3d/646.glb",
+    "illustration": "/assets/illustrations/646.jpg"
   },
   "647": {
     "front": "/assets/sprites/front/647.gif",
     "back": "/assets/sprites/back/647.gif",
     "artwork": "/assets/artwork-3d/647.png",
     "cry": "/assets/cries/647.ogg",
-    "model3d": "/assets/models-3d/647.glb"
+    "model3d": "/assets/models-3d/647.glb",
+    "illustration": "/assets/illustrations/647.jpg"
   },
   "649": {
     "front": "/assets/sprites/front/649.gif",
@@ -1007,7 +1026,8 @@ export const ASSET_MANIFEST: Record<number, PokemonAssetEntry> = {
     "back": "/assets/sprites/back/658.gif",
     "artwork": "/assets/artwork-3d/658.png",
     "cry": "/assets/cries/658.ogg",
-    "model3d": "/assets/models-3d/658.glb"
+    "model3d": "/assets/models-3d/658.glb",
+    "illustration": "/assets/illustrations/658.jpg"
   },
   "663": {
     "front": "/assets/sprites/front/663.gif",
@@ -1056,7 +1076,8 @@ export const ASSET_MANIFEST: Record<number, PokemonAssetEntry> = {
     "back": "/assets/sprites/back/718.gif",
     "artwork": "/assets/artwork-3d/718.png",
     "cry": "/assets/cries/718.ogg",
-    "model3d": "/assets/models-3d/718.glb"
+    "model3d": "/assets/models-3d/718.glb",
+    "illustration": "/assets/illustrations/718.jpg"
   },
   "722": {
     "front": "/assets/sprites/front/722.gif",
@@ -1099,7 +1120,8 @@ export const ASSET_MANIFEST: Record<number, PokemonAssetEntry> = {
     "back": "/assets/sprites/back/784.gif",
     "artwork": "/assets/artwork-3d/784.png",
     "cry": "/assets/cries/784.ogg",
-    "model3d": "/assets/models-3d/784.glb"
+    "model3d": "/assets/models-3d/784.glb",
+    "illustration": "/assets/illustrations/784.jpg"
   },
   "785": {
     "front": "/assets/sprites/front/785.gif",
@@ -1112,14 +1134,16 @@ export const ASSET_MANIFEST: Record<number, PokemonAssetEntry> = {
     "back": "/assets/sprites/back/791.gif",
     "artwork": "/assets/artwork-3d/791.png",
     "cry": "/assets/cries/791.ogg",
-    "model3d": "/assets/models-3d/791.glb"
+    "model3d": "/assets/models-3d/791.glb",
+    "illustration": "/assets/illustrations/791.jpg"
   },
   "792": {
     "front": "/assets/sprites/front/792.gif",
     "back": "/assets/sprites/back/792.gif",
     "artwork": "/assets/artwork-3d/792.png",
     "cry": "/assets/cries/792.ogg",
-    "model3d": "/assets/models-3d/792.glb"
+    "model3d": "/assets/models-3d/792.glb",
+    "illustration": "/assets/illustrations/792.jpg"
   },
   "800": {
     "front": "/assets/sprites/front/800.gif",
@@ -1132,7 +1156,8 @@ export const ASSET_MANIFEST: Record<number, PokemonAssetEntry> = {
     "back": "/assets/sprites/back/807.gif",
     "artwork": "/assets/artwork-3d/807.png",
     "cry": "/assets/cries/807.ogg",
-    "model3d": "/assets/models-3d/807.glb"
+    "model3d": "/assets/models-3d/807.glb",
+    "illustration": "/assets/illustrations/807.jpg"
   },
   "812": {
     "front": "/assets/sprites/front/812.gif",
@@ -1168,7 +1193,8 @@ export const ASSET_MANIFEST: Record<number, PokemonAssetEntry> = {
     "front": "/assets/sprites/front/861.gif",
     "back": "/assets/sprites/back/861.gif",
     "artwork": "/assets/artwork-3d/861.png",
-    "cry": "/assets/cries/861.ogg"
+    "cry": "/assets/cries/861.ogg",
+    "illustration": "/assets/illustrations/861.jpg"
   },
   "887": {
     "front": "/assets/sprites/front/887.gif",
@@ -1181,21 +1207,24 @@ export const ASSET_MANIFEST: Record<number, PokemonAssetEntry> = {
     "back": "/assets/sprites/back/888.gif",
     "artwork": "/assets/artwork-3d/888.png",
     "cry": "/assets/cries/888.ogg",
-    "model3d": "/assets/models-3d/888.glb"
+    "model3d": "/assets/models-3d/888.glb",
+    "illustration": "/assets/illustrations/888.jpg"
   },
   "889": {
     "front": "/assets/sprites/front/889.gif",
     "back": "/assets/sprites/back/889.gif",
     "artwork": "/assets/artwork-3d/889.png",
     "cry": "/assets/cries/889.ogg",
-    "model3d": "/assets/models-3d/889.glb"
+    "model3d": "/assets/models-3d/889.glb",
+    "illustration": "/assets/illustrations/889.jpg"
   },
   "890": {
     "front": "/assets/sprites/front/890.gif",
     "back": "/assets/sprites/back/890.gif",
     "artwork": "/assets/artwork-3d/890.png",
     "cry": "/assets/cries/890.ogg",
-    "model3d": "/assets/models-3d/890.glb"
+    "model3d": "/assets/models-3d/890.glb",
+    "illustration": "/assets/illustrations/890.jpg"
   },
   "906": {
     "front": "/assets/sprites/front/906.gif",
@@ -1244,13 +1273,15 @@ export const ASSET_MANIFEST: Record<number, PokemonAssetEntry> = {
     "back": "/assets/sprites/back/1007.gif",
     "artwork": "/assets/artwork-3d/1007.png",
     "cry": "/assets/cries/1007.ogg",
-    "model3d": "/assets/models-3d/1007.glb"
+    "model3d": "/assets/models-3d/1007.glb",
+    "illustration": "/assets/illustrations/1007.jpg"
   },
   "1008": {
     "front": "/assets/sprites/front/1008.gif",
     "back": "/assets/sprites/back/1008.png",
     "artwork": "/assets/artwork-3d/1008.png",
     "cry": "/assets/cries/1008.ogg",
-    "model3d": "/assets/models-3d/1008.glb"
+    "model3d": "/assets/models-3d/1008.glb",
+    "illustration": "/assets/illustrations/1008.jpg"
   }
 };

@@ -70,6 +70,8 @@ export interface TagDef {
   frontSprite: string;
   backSprite: string;
   artwork: string;
+  /** 明星宝可梦专属卡面插画（全幅渲染） */
+  illustration?: string;
   model3d?: string;
   cry: string;
   description: string;

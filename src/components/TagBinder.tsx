@@ -282,24 +282,48 @@ export const TagBinder: React.FC<TagBinderProps> = ({
                     setInspectItem({ tag });
                   }}
                   title="未收服（点击仍可预览图鉴星盘）"
-                  className="h-[206px] w-full max-w-[132px] mx-auto rounded-full border-2 border-dashed border-slate-700/85 hover:border-slate-500 bg-slate-900/65 py-4 px-2 flex flex-col items-center justify-between text-center cursor-pointer transition-colors"
+                  className="relative h-[206px] w-full max-w-[132px] mx-auto rounded-full border-2 border-dashed border-slate-600/85 hover:border-amber-300/70 bg-slate-900/80 py-4 px-2 flex flex-col items-center justify-between text-center cursor-pointer transition-colors overflow-hidden"
                 >
-                  <div className="flex items-center gap-0.5">
+                  {tag.illustration && (
+                    <img
+                      src={tag.illustration}
+                      alt={tag.name}
+                      decoding="async"
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none';
+                      }}
+                      className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-35 grayscale-[55%]"
+                    />
+                  )}
+                  <div className="relative z-10 flex items-center gap-0.5">
                     {Array.from({ length: tag.rarity }).map((_, i) => (
-                      <Star key={i} className="w-2.5 h-2.5 text-slate-600" />
+                      <Star key={i} className="w-2.5 h-2.5 text-slate-400" />
                     ))}
                   </div>
-                  <img
-                    src={tag.artwork}
-                    alt={tag.name}
-                    loading="lazy"
-                    className="w-16 h-16 object-contain brightness-0 opacity-40"
-                  />
-                  <div>
-                    <div className="text-[11px] font-black text-slate-400 truncate max-w-[92px]">
+                  {!tag.illustration ? (
+                    <img
+                      src={tag.artwork}
+                      alt={tag.name}
+                      decoding="async"
+                      onError={(e) => {
+                        const img = e.currentTarget;
+                        if (!img.dataset.fb) {
+                          img.dataset.fb = '1';
+                          img.src = `https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/${tag.speciesId}.png`;
+                        }
+                      }}
+                      className="relative z-10 w-18 h-18 object-contain opacity-65 grayscale-[65%] brightness-90"
+                    />
+                  ) : (
+                    <div className="relative z-10 px-2 py-0.5 rounded-full bg-slate-950/75 border border-amber-300/40 text-[9px] font-black text-amber-200">
+                      星光第{tag.officialSeriesVol}弹
+                    </div>
+                  )}
+                  <div className="relative z-10 bg-slate-950/75 px-2 py-0.5 rounded-xl">
+                    <div className="text-[11px] font-black text-slate-100 truncate max-w-[92px]">
                       {tag.name}
                     </div>
-                    <div className="text-[9px] font-mono text-slate-500">
+                    <div className="text-[9px] font-mono text-slate-300">
                       #{String(tag.speciesId).padStart(3, '0')} · 未收服
                     </div>
                   </div>

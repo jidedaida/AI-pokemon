@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Orbit, Play, Pause, RotateCcw, Eye } from 'lucide-react';
 import { TYPE_STYLES } from '../data/typeChart';
+import { assetUrl } from '../utils/assetUrl';
 import type { TagDef } from '../types/game';
 import {
   MechanicMedal,
@@ -91,6 +92,19 @@ function getShellSpec(tag: TagDef) {
     isDarkShell: false,
     energyColor: '#e11d48',
   };
+}
+
+/** 卡片图片多级容错回退，彻底杜绝任何环境下卡面破图或空白 */
+function handleCardImgError(e: React.SyntheticEvent<HTMLImageElement>, speciesId: number) {
+  const img = e.currentTarget;
+  const step = Number(img.dataset.fbStep || '0');
+  if (step === 0) {
+    img.dataset.fbStep = '1';
+    img.src = assetUrl(`/assets/artwork/${speciesId}.png`);
+  } else if (step === 1) {
+    img.dataset.fbStep = '2';
+    img.src = `https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/${speciesId}.png`;
+  }
 }
 
 /** 提取实拍侧边橙色圆形编号（如 1-1-007 SC -> 07, LEG-001 -> 01） */
@@ -375,10 +389,29 @@ export const MezaTagCard: React.FC<MezaTagCardProps> = ({
 
                 {/* 贴纸画面容器 */}
                 <div className="relative w-full h-full rounded-t-[999px] rounded-b-[42px] overflow-hidden flex flex-col justify-between">
-                  <MezaPopStarburstBg rarity={tag.rarity} shellType={tag.shellType} />
+                  {tag.illustration ? (
+                    <>
+                      {/* 明星宝可梦专属全幅手绘插画卡面 */}
+                      <img
+                        src={tag.illustration}
+                        alt={tag.name}
+                        draggable={false}
+                        decoding="async"
+                        onError={(e) => handleCardImgError(e, tag.speciesId)}
+                        className="pointer-events-none absolute inset-x-0 top-0 h-[76%] w-full object-cover object-center"
+                      />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/15 via-transparent 55% to-neutral-950/90" />
+                    </>
+                  ) : (
+                    <MezaPopStarburstBg rarity={tag.rarity} shellType={tag.shellType} />
+                  )}
 
                   {spec.foilClass && (
-                    <div className={`pointer-events-none absolute inset-0 opacity-75 mix-blend-screen ${spec.foilClass}`} />
+                    <div
+                      className={`pointer-events-none absolute inset-0 mix-blend-screen ${
+                        tag.illustration ? 'opacity-45' : 'opacity-75'
+                      } ${spec.foilClass}`}
+                    />
                   )}
 
                   {/* 随 360° 角度实时移动的塑料镜面高光 */}
@@ -414,14 +447,18 @@ export const MezaTagCard: React.FC<MezaTagCardProps> = ({
                     </div>
                   )}
 
-                  {/* 中央带实拍白色贴纸描边的宝可梦立绘 */}
+                  {/* 普通星盘：中央带白边立绘；插画明星卡面：留出通透视野展示完整插画 */}
                   <div className="relative z-10 flex-1 flex items-center justify-center pt-5 pb-1 px-2">
-                    <img
-                      src={tag.artwork}
-                      alt={tag.name}
-                      draggable={false}
-                      className="w-42 h-42 object-contain meza-sticker-outline scale-105"
-                    />
+                    {!tag.illustration && (
+                      <img
+                        src={tag.artwork}
+                        alt={tag.name}
+                        draggable={false}
+                        decoding="async"
+                        onError={(e) => handleCardImgError(e, tag.speciesId)}
+                        className="w-42 h-42 object-contain meza-sticker-outline scale-105"
+                      />
+                    )}
                   </div>
 
                   {/* 下半部实拍 1:1 闪电斜切铭牌 + 宝可能量区 */}
@@ -725,10 +762,28 @@ export const MezaTagCard: React.FC<MezaTagCardProps> = ({
     >
       <div className="absolute top-[5%] bottom-[9.5%] left-[7.5%] right-[6.5%] rounded-t-[999px] rounded-b-[28px] bg-neutral-950 p-[2.5px] overflow-hidden">
         <div className="relative w-full h-full rounded-t-[999px] rounded-b-[26px] overflow-hidden flex flex-col justify-between">
-          <MezaPopStarburstBg rarity={tag.rarity} shellType={tag.shellType} />
+          {tag.illustration ? (
+            <>
+              <img
+                src={tag.illustration}
+                alt={tag.name}
+                draggable={false}
+                decoding="async"
+                onError={(e) => handleCardImgError(e, tag.speciesId)}
+                className="pointer-events-none absolute inset-x-0 top-0 h-[76%] w-full object-cover object-center"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/15 via-transparent 58% to-neutral-950/90" />
+            </>
+          ) : (
+            <MezaPopStarburstBg rarity={tag.rarity} shellType={tag.shellType} />
+          )}
 
           {spec.foilClass && (
-            <div className={`pointer-events-none absolute inset-0 opacity-65 mix-blend-screen ${spec.foilClass}`} />
+            <div
+              className={`pointer-events-none absolute inset-0 mix-blend-screen ${
+                tag.illustration ? 'opacity-40' : 'opacity-65'
+              } ${spec.foilClass}`}
+            />
           )}
 
           {tag.isOfficialSuperstar && tag.officialSeriesVol && (
@@ -764,14 +819,18 @@ export const MezaTagCard: React.FC<MezaTagCardProps> = ({
           )}
 
           <div className="relative z-10 flex-1 min-h-0 flex items-center justify-center pt-1.5 px-1">
-            <img
-              src={tag.artwork}
-              alt={tag.name}
-              draggable={false}
-              className={`${
-                mode === 'compact' ? 'max-h-[46px] sm:max-h-[54px]' : 'max-h-[82px]'
-              } w-auto object-contain meza-sticker-outline-sm`}
-            />
+            {!tag.illustration && (
+              <img
+                src={tag.artwork}
+                alt={tag.name}
+                draggable={false}
+                decoding="async"
+                onError={(e) => handleCardImgError(e, tag.speciesId)}
+                className={`${
+                  mode === 'compact' ? 'max-h-[46px] sm:max-h-[54px]' : 'max-h-[82px]'
+                } w-auto object-contain meza-sticker-outline-sm`}
+              />
+            )}
           </div>
 
           <div className="relative z-20 h-[48px] sm:h-[52px] shrink-0">
