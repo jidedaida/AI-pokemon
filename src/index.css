@@ -20,6 +20,10 @@
   image-rendering: crisp-edges;
 }
 
+.sprite-3d {
+  image-rendering: auto;
+}
+
 /* 街机受击屏幕震动 */
 @keyframes screen-shake {
   0%, 100% { transform: translate3d(0, 0, 0); }

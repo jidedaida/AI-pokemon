@@ -266,7 +266,9 @@ export const GrassExploreStage: React.FC<GrassExploreStageProps> = ({
             <img
               src={wildTag.frontSprite}
               alt={wildTag.name}
-              className="h-28 pixel-art object-contain drop-shadow-[0_12px_16px_rgba(0,0,0,0.65)] scale-115"
+              className={`h-28 ${
+                wildTag.frontSprite.includes('/sprites-3d/') ? 'sprite-3d' : 'pixel-art'
+              } object-contain drop-shadow-[0_12px_16px_rgba(0,0,0,0.65)] scale-115`}
             />
             <div className="mt-2 flex items-center gap-0.5">
               {Array.from({ length: wildTag.rarity }).map((_, i) => (
@@ -283,7 +285,9 @@ export const GrassExploreStage: React.FC<GrassExploreStageProps> = ({
               <img
                 src={wildTag.frontSprite}
                 alt={wildTag.name}
-                className="h-24 pixel-art object-contain drop-shadow-[0_10px_14px_rgba(0,0,0,0.65)]"
+                className={`h-24 ${
+                  wildTag.frontSprite.includes('/sprites-3d/') ? 'sprite-3d' : 'pixel-art'
+                } object-contain drop-shadow-[0_10px_14px_rgba(0,0,0,0.65)]`}
               />
               <span className="mt-1 px-2.5 py-0.5 rounded-full bg-slate-950/85 border border-amber-300/70 text-[10px] font-black text-amber-200">
                 {wildTag.name} ({wildTag.rarity}★)

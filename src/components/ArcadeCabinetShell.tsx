@@ -3,6 +3,7 @@ import { Coins, QrCode, Volume2, VolumeX } from 'lucide-react';
 import { emitArcadeButton, type ArcadeButtonId } from '../engine/arcadeBus';
 import { soundEngine } from '../engine/sound';
 import { TAG_CATALOG } from '../data/tags';
+import { assetUrl } from '../utils/assetUrl';
 import type { GameScreen, TrainerSave } from '../types/game';
 
 interface ArcadeCabinetShellProps {
@@ -131,21 +132,21 @@ export const ArcadeCabinetShell: React.FC<ArcadeCabinetShellProps> = ({
 
             {/* 左：伊布（避开上方双星与中间牌匾） */}
             <img
-              src="/assets/artwork/133.png"
+              src={assetUrl('/assets/artwork/133.png')}
               alt="伊布"
               draggable={false}
               className="pointer-events-none absolute left-1.5 bottom-0 w-10 h-10 object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.35)]"
             />
             {/* 左中：皮卡丘（独立占位不压牌匾） */}
             <img
-              src="/assets/artwork/25.png"
+              src={assetUrl('/assets/artwork/25.png')}
               alt="皮卡丘"
               draggable={false}
               className="pointer-events-none absolute left-[64px] bottom-0 w-12 h-12 object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.3)]"
             />
             {/* 右：可达鸭（避开最右静音按钮与中央牌匾） */}
             <img
-              src="/assets/artwork/54.png"
+              src={assetUrl('/assets/artwork/54.png')}
               alt="可达鸭"
               draggable={false}
               className="pointer-events-none absolute right-[46px] bottom-0 w-13 h-13 object-contain drop-shadow-[0_3px_5px_rgba(0,0,0,0.3)]"

@@ -38,9 +38,9 @@ export const ASSET_MANIFEST: Record<number, PokemonAssetEntry> = {
     "cry": "/assets/cries/5.ogg"
   },
   "6": {
-    "front": "/assets/sprites/front/6.gif",
-    "back": "/assets/sprites/back/6.gif",
-    "artwork": "/assets/artwork/6.png",
+    "front": "/assets/sprites-3d/front/6.gif",
+    "back": "/assets/sprites-3d/back/6.gif",
+    "artwork": "/assets/artwork-3d/6.png",
     "cry": "/assets/cries/6.ogg"
   },
   "7": {

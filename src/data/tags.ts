@@ -1,4 +1,5 @@
 import type { AreaDef, BallDef, BallType, MoveDef, PokemonType, SpecialMechanic, TagDef, TagRarity, TagShellType } from '../types/game';
+import { assetUrl } from '../utils/assetUrl';
 import rawPokemon200 from './pokemon200.json';
 import { ASSET_MANIFEST } from './assetManifest';
 
@@ -102,10 +103,10 @@ export const TAG_CATALOG: TagDef[] = (rawPokemon200 as RawPokemonEntry[]).map((r
     mechanic: (raw.mech as SpecialMechanic) ?? null,
     mechanicLabel: raw.mechLabel,
     rouletteSlots: getRouletteSlots(rarity),
-    frontSprite: asset?.front ?? `/assets/sprites/front/${raw.id}.gif`,
-    backSprite: asset?.back ?? `/assets/sprites/back/${raw.id}.gif`,
-    artwork: asset?.artwork ?? `/assets/artwork/${raw.id}.png`,
-    cry: asset?.cry ?? `/assets/cries/${raw.id}.ogg`,
+    frontSprite: assetUrl(asset?.front ?? `/assets/sprites/front/${raw.id}.gif`),
+    backSprite: assetUrl(asset?.back ?? `/assets/sprites/back/${raw.id}.gif`),
+    artwork: assetUrl(asset?.artwork ?? `/assets/artwork/${raw.id}.png`),
+    cry: assetUrl(asset?.cry ?? `/assets/cries/${raw.id}.ogg`),
     description: `${raw.name}（全国图鉴 #${String(raw.id).padStart(3, '0')}），擅长招式「${raw.move[0]}」。`,
   };
 });
@@ -128,7 +129,7 @@ export const BALL_CATALOG: Record<BallType, BallDef> = {
     multiplier: 1.0,
     color: '#ef4444',
     glow: 'rgba(239, 68, 68, 0.55)',
-    icon: '/assets/balls/poke-ball.png',
+    icon: assetUrl('/assets/balls/poke-ball.png'),
     weight: 42,
   },
   'great-ball': {
@@ -137,7 +138,7 @@ export const BALL_CATALOG: Record<BallType, BallDef> = {
     multiplier: 1.5,
     color: '#3b82f6',
     glow: 'rgba(59, 130, 246, 0.65)',
-    icon: '/assets/balls/great-ball.png',
+    icon: assetUrl('/assets/balls/great-ball.png'),
     weight: 30,
   },
   'ultra-ball': {
@@ -146,7 +147,7 @@ export const BALL_CATALOG: Record<BallType, BallDef> = {
     multiplier: 2.0,
     color: '#eab308',
     glow: 'rgba(234, 179, 8, 0.7)',
-    icon: '/assets/balls/ultra-ball.png',
+    icon: assetUrl('/assets/balls/ultra-ball.png'),
     weight: 22,
   },
   'master-ball': {
@@ -155,7 +156,7 @@ export const BALL_CATALOG: Record<BallType, BallDef> = {
     multiplier: 255,
     color: '#a855f7',
     glow: 'rgba(168, 85, 247, 0.85)',
-    icon: '/assets/balls/master-ball.png',
+    icon: assetUrl('/assets/balls/master-ball.png'),
     weight: 6,
   },
 };

@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { BookOpen, Coins, Star, Swords, Trees } from 'lucide-react';
+import { createPortal } from 'react-dom';
+import { BookOpen, Coins, Flame, Sparkles, Star, Swords, Trees, X } from 'lucide-react';
 import { AREA_CATALOG, SIX_STAR_TAGS, TAG_BY_ID, TAG_CATALOG } from './data/tags';
+import { assetUrl } from './utils/assetUrl';
 import { subscribeArcadeButton } from './engine/arcadeBus';
 import { soundEngine } from './engine/sound';
 import { createInitialSave, createOwnedTag, loadSave, saveTrainer } from './engine/storage';
@@ -9,14 +11,19 @@ import { ArcadeCabinetShell } from './components/ArcadeCabinetShell';
 import { AreaSelectAndTeam } from './components/AreaSelectAndTeam';
 import { BattleStage, type CabinetBattleSignal } from './components/BattleStage';
 import { GRASS_EXPLORE_COST, GrassExploreStage } from './components/GrassExploreStage';
+import { MezaTagCard } from './components/MezaTagCard';
 import { StarterPackModal } from './components/StarterPackModal';
 import { TagBinder } from './components/TagBinder';
+
+const CHARIZARD_TAG_ID = 'PK-006';
 
 export function App() {
   const [screen, setScreen] = useState<GameScreen>('title');
   const [save, setSave] = useState<TrainerSave>(() => loadSave());
   const [activeArea, setActiveArea] = useState<AreaDef>(AREA_CATALOG[0]);
   const [activeTeam, setActiveTeam] = useState<TagDef[]>([]);
+  const [forcedBossTagId, setForcedBossTagId] = useState<string | undefined>(undefined);
+  const [previewCardTag, setPreviewCardTag] = useState<TagDef | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [cabinetSignal, setCabinetSignal] = useState<CabinetBattleSignal | {
     ledMode: 'idle' | 'battle' | 'fever';
@@ -134,6 +141,31 @@ export function App() {
     setScreen(screen === 'binder' ? 'title' : 'binder');
   };
 
+  /** 方案 2：一键进入喷火龙 3D 预览实战（我方 1 号位喷火龙 3D 背面 + 敌方 Boss 喷火龙 3D 正面） */
+  const handleStartCharizard3dBattle = () => {
+    const charizard = TAG_BY_ID[CHARIZARD_TAG_ID];
+    if (!charizard) return;
+    const teammates = previewTop3.filter((t) => t.tagId !== CHARIZARD_TAG_ID).slice(0, 2);
+    const fallbacks = [TAG_BY_ID['PK-003'], TAG_BY_ID['PK-009'], TAG_BY_ID['PK-012']].filter(
+      (t): t is TagDef => Boolean(t) && t.tagId !== CHARIZARD_TAG_ID
+    );
+    const fullTeam = [charizard, ...teammates, ...fallbacks].slice(0, 3);
+    soundEngine.playCoinInsert();
+    setActiveArea(AREA_CATALOG[0]);
+    setActiveTeam(fullTeam);
+    setForcedBossTagId(CHARIZARD_TAG_ID);
+    setScreen('battle');
+    showToast('已进入喷火龙 3D 方案实战预览（3D 正/背面动图 + HOME 3D 卡面）');
+  };
+
+  /** 方案 2：一键打开喷火龙 3D HOME 高清立绘 360° 星盘预览 */
+  const handlePreviewCharizard3dCard = () => {
+    const charizard = TAG_BY_ID[CHARIZARD_TAG_ID];
+    if (!charizard) return;
+    soundEngine.playClick();
+    setPreviewCardTag(charizard);
+  };
+
   const previewTop3 = useMemo(() => {
     return [...save.ownedTags]
       .sort((a, b) => (TAG_BY_ID[b.tagId]?.energy ?? 0) - (TAG_BY_ID[a.tagId]?.energy ?? 0))
@@ -182,6 +214,7 @@ export function App() {
           onStartBattle={(area, team) => {
             setActiveArea(area);
             setActiveTeam(team);
+            setForcedBossTagId(undefined);
             setScreen('battle');
           }}
         />
@@ -193,10 +226,14 @@ export function App() {
           teamTags={activeTeam}
           pityCounter={save.pityCounter}
           discoveredTagIds={save.discoveredTagIds}
+          forcedBossTagId={forcedBossTagId}
           onRecordCatch={handleRecordCatch}
           onRecordEscape={handleRecordBattleEscape}
           onCabinetSignal={setCabinetSignal}
-          onExit={() => setScreen('title')}
+          onExit={() => {
+            setForcedBossTagId(undefined);
+            setScreen('title');
+          }}
         />
       )}
 
@@ -253,7 +290,7 @@ export function App() {
               </div>
             </div>
             <img
-              src="/assets/artwork/25.png"
+              src={assetUrl('/assets/artwork/25.png')}
               alt="皮卡丘"
               draggable={false}
               className="relative z-10 w-14 h-14 object-contain meza-sticker-outline-sm shrink-0"
@@ -271,7 +308,11 @@ export function App() {
                   src={tag.frontSprite}
                   alt={tag.name}
                   draggable={false}
-                  className="h-16 sm:h-18 pixel-art object-contain drop-shadow-[0_6px_8px_rgba(0,0,0,0.45)]"
+                  className={`${
+                    tag.frontSprite.includes('/sprites-3d/')
+                      ? 'h-20 sm:h-22 sprite-3d'
+                      : 'h-16 sm:h-18 pixel-art'
+                  } object-contain drop-shadow-[0_6px_8px_rgba(0,0,0,0.45)]`}
                 />
                 <span className="mt-0.5 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-slate-950/85 border border-amber-300/70 text-[9px] font-black text-amber-200">
                   {tag.name}
@@ -319,6 +360,26 @@ export function App() {
               </button>
             </div>
 
+            {/* 方案 2 实机预览快捷入口：喷火龙 3D 动图实战 & HOME 3D 星盘 */}
+            <div className="grid grid-cols-2 gap-1.5">
+              <button
+                type="button"
+                onClick={handleStartCharizard3dBattle}
+                className="arcade-btn py-1.5 px-2 rounded-xl font-black text-[11px] text-white bg-gradient-to-r from-orange-600 via-red-500 to-amber-500 border border-amber-200/80 shadow-[0_3px_10px_rgba(249,115,22,0.5)] flex items-center justify-center gap-1 cursor-pointer"
+              >
+                <Flame className="w-3.5 h-3.5 text-yellow-200 shrink-0" />
+                喷火龙 3D 实战预览
+              </button>
+              <button
+                type="button"
+                onClick={handlePreviewCharizard3dCard}
+                className="arcade-btn py-1.5 px-2 rounded-xl font-black text-[11px] text-amber-100 bg-gradient-to-r from-slate-900 via-zinc-800 to-slate-900 border border-amber-300/70 shadow-[0_3px_10px_rgba(15,23,42,0.5)] flex items-center justify-center gap-1 cursor-pointer"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+                喷火龙 3D 星盘
+              </button>
+            </div>
+
             <button
               type="button"
               onClick={() => {
@@ -338,6 +399,51 @@ export function App() {
       {isStarterOpen && (
         <StarterPackModal starterOwned={save.ownedTags} onClaim={handleClaimStarter} />
       )}
+
+      {/* 喷火龙方案 2：HOME 3D 高清立绘 360° 实体星盘预览弹窗 */}
+      {previewCardTag &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[999] flex flex-col items-center justify-center bg-slate-950/92 backdrop-blur-md p-4"
+            onClick={() => setPreviewCardTag(null)}
+          >
+            <div
+              className="relative flex flex-col items-center gap-3 max-w-md w-full"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="w-full flex items-center justify-between px-2">
+                <div className="flex items-center gap-1.5">
+                  <span className="px-2 py-0.5 rounded-full bg-orange-500/20 border border-orange-400/60 text-[11px] font-black text-orange-200">
+                    方案 2 · HOME 3D 高清星盘
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setPreviewCardTag(null)}
+                  className="p-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-white cursor-pointer"
+                  aria-label="关闭预览"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <MezaTagCard tag={previewCardTag} mode="showcase" serialNo="3D-PREVIEW" />
+
+              <button
+                type="button"
+                onClick={() => {
+                  setPreviewCardTag(null);
+                  handleStartCharizard3dBattle();
+                }}
+                className="arcade-btn px-5 py-2 rounded-2xl bg-gradient-to-r from-orange-500 via-red-500 to-amber-500 border-2 border-white text-xs font-black text-white shadow-xl flex items-center gap-1.5 cursor-pointer"
+              >
+                <Flame className="w-4 h-4" />
+                立刻进入喷火龙 3D 实战舞台 →
+              </button>
+            </div>
+          </div>,
+          document.body
+        )}
 
       {/* 顶部 Toast 提示 */}
       {toast && (

@@ -1,5 +1,7 @@
 # Pokémon Arcade H5 (同人非盈利学习复刻)
 
+🎮 **在线试玩（手机/电脑即开即玩）**：https://jidedaida.github.io/AI-pokemon/
+
 一款面向手机与桌面浏览器的 Web H5 仿真宝可梦游艺机同人复刻项目（React + TypeScript + Vite + Tailwind CSS）。
 
 > **免责声明**：本项目仅用于个人技术学习与同人交流，严禁任何形式的商业用途或盈利分发。宝可梦相关角色、立绘、像素精灵与音频素材版权归 The Pokémon Company / Nintendo / Creatures Inc. / GAME FREAK inc. 所有。

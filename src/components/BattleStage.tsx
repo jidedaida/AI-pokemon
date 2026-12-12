@@ -51,6 +51,7 @@ interface BattleStageProps {
   teamTags: TagDef[];
   pityCounter: number;
   discoveredTagIds: string[];
+  forcedBossTagId?: string;
   onRecordCatch: (owned: OwnedTag, tag: TagDef) => void;
   onRecordEscape: (targetRarity: number) => void;
   onCabinetSignal?: (signal: CabinetBattleSignal) => void;
@@ -78,8 +79,11 @@ function pickRandom<T>(arr: T[]): T {
   return arr[Math.floor(Math.random() * arr.length)];
 }
 
-function generateEnemyWave(area: AreaDef): BattleUnit[] {
-  const bossId = pickRandom(area.bossPool);
+function generateEnemyWave(area: AreaDef, forcedBossTagId?: string): BattleUnit[] {
+  const bossId =
+    forcedBossTagId && TAG_BY_ID[forcedBossTagId]
+      ? forcedBossTagId
+      : pickRandom(area.bossPool);
   const bossTag = TAG_BY_ID[bossId];
 
   const minionCandidates = area.minionPool.filter((id) => id !== bossId);
@@ -126,6 +130,7 @@ export const BattleStage: React.FC<BattleStageProps> = ({
   teamTags,
   pityCounter,
   discoveredTagIds,
+  forcedBossTagId,
   onRecordCatch,
   onRecordEscape,
   onCabinetSignal,
@@ -136,7 +141,9 @@ export const BattleStage: React.FC<BattleStageProps> = ({
   const MAX_TURNS = 4;
 
   const [players, setPlayers] = useState<BattleUnit[]>(() => createPlayerUnits(teamTags));
-  const [enemies, setEnemies] = useState<BattleUnit[]>(() => generateEnemyWave(area));
+  const [enemies, setEnemies] = useState<BattleUnit[]>(() =>
+    generateEnemyWave(area, forcedBossTagId)
+  );
 
   const [phase, setPhase] = useState<BattlePhase>('intro');
   const [selectedAttackerIdx, setSelectedAttackerIdx] = useState<number>(0);
@@ -842,11 +849,19 @@ export const BattleStage: React.FC<BattleStageProps> = ({
                     src={enemy.tag.frontSprite}
                     alt={enemy.tag.name}
                     draggable={false}
-                    className={`relative z-10 pixel-art object-contain drop-shadow-[0_6px_8px_rgba(0,0,0,0.8)] transition-all ${
-                      enemy.isBoss ? 'h-15 sm:h-17' : 'h-12 sm:h-14'
-                    } ${hitEnemyIdx === idx ? 'animate-hit-flash' : ''} ${
-                      lungeEnemyIdx === idx ? 'animate-lunge-down' : ''
-                    } ${enemy.fainted ? 'opacity-40 grayscale-[45%]' : ''}`}
+                    className={`relative z-10 ${
+                      enemy.tag.frontSprite.includes('/sprites-3d/')
+                        ? enemy.isBoss
+                          ? 'sprite-3d h-20 sm:h-24'
+                          : 'sprite-3d h-16 sm:h-18'
+                        : enemy.isBoss
+                        ? 'pixel-art h-15 sm:h-17'
+                        : 'pixel-art h-12 sm:h-14'
+                    } object-contain drop-shadow-[0_6px_8px_rgba(0,0,0,0.8)] transition-all ${
+                      hitEnemyIdx === idx ? 'animate-hit-flash' : ''
+                    } ${lungeEnemyIdx === idx ? 'animate-lunge-down' : ''} ${
+                      enemy.fainted ? 'opacity-40 grayscale-[45%]' : ''
+                    }`}
                   />
                 </div>
               </div>
@@ -854,13 +869,13 @@ export const BattleStage: React.FC<BattleStageProps> = ({
           })}
         </div>
 
-        {/* 我方 3 只宝可梦（背面动态像素精灵，稳居下半绝不与敌方重叠） */}
-        <div className="relative z-10 grid grid-cols-3 items-end px-4 pb-1 gap-2 w-full mx-auto">
+        {/* 我方 3 只宝可梦（背面动态精灵，底部对齐防裁切，稳居下半绝不与敌方重叠） */}
+        <div className="relative z-10 grid grid-cols-3 items-end px-4 pb-2 gap-2 w-full mx-auto">
           {players.map((unit, idx) => {
             const isActing = idx === selectedAttackerIdx && phase !== 'select_attacker';
             return (
               <div key={unit.uid} className="relative flex flex-col items-center">
-                <div className="relative h-12 sm:h-14 flex items-center justify-center">
+                <div className="relative h-14 sm:h-16 flex items-end justify-center">
                   <div
                     className={`absolute bottom-0 w-12 h-2.5 rounded-full blur-sm ${
                       isActing ? 'bg-cyan-400/50' : 'bg-slate-400/20'
@@ -870,7 +885,11 @@ export const BattleStage: React.FC<BattleStageProps> = ({
                     src={unit.tag.backSprite}
                     alt={unit.tag.name}
                     draggable={false}
-                    className={`relative z-10 pixel-art object-contain h-12 sm:h-14 drop-shadow-[0_5px_8px_rgba(0,0,0,0.85)] transition-all ${
+                    className={`relative z-10 ${
+                      unit.tag.backSprite.includes('/sprites-3d/')
+                        ? 'sprite-3d h-20 sm:h-24'
+                        : 'pixel-art h-12 sm:h-14'
+                    } object-contain object-bottom drop-shadow-[0_5px_8px_rgba(0,0,0,0.85)] transition-all ${
                       isActing ? 'scale-110' : 'scale-95 opacity-90'
                     } ${lungePlayerIdx === idx ? 'animate-lunge-up' : ''} ${
                       hitPlayerIdx === idx ? 'animate-hit-flash' : ''
