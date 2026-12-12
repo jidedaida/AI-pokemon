@@ -392,7 +392,7 @@ export const MezaTagCard: React.FC<MezaTagCardProps> = ({
                   {tag.isOfficialSuperstar && tag.officialSeriesVol && (
                     <div className="absolute top-2.5 left-1/2 -translate-x-1/2 z-20 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-neutral-950 via-amber-950 to-neutral-950 border border-amber-300/90 shadow-[0_2px_8px_rgba(251,191,36,0.55)] flex items-center gap-1 whitespace-nowrap">
                       <span className="text-[8.5px] font-black tracking-wider text-amber-300">
-                        ★ 明耀之星 · 第{tag.officialSeriesVol}弹
+                        ★ 星光第{tag.officialSeriesVol}弹
                       </span>
                     </div>
                   )}
@@ -511,7 +511,7 @@ export const MezaTagCard: React.FC<MezaTagCardProps> = ({
                     style={{ writingMode: 'vertical-rl' }}
                   >
                     <span>©Pokémon</span>
-                    <span>{tag.isOfficialSuperstar ? `明耀之星 第${tag.officialSeriesVol}弹` : 'MEZASTAR H5'}</span>
+                    <span>{tag.isOfficialSuperstar ? `星光第${tag.officialSeriesVol}弹` : 'ARCADE H5'}</span>
                     <span>{tag.isOfficialSuperstar ? 'SUPERSTAR 6★' : 'FAN-MADE'}</span>
                   </div>
                   <MezaRealQrCode seed={`${tag.tagId}-${serialNo ?? tag.arcadeCode}`} size={54} />
@@ -733,7 +733,7 @@ export const MezaTagCard: React.FC<MezaTagCardProps> = ({
 
           {tag.isOfficialSuperstar && tag.officialSeriesVol && (
             <div className="absolute top-1 left-1/2 -translate-x-1/2 z-20 px-1.5 py-[1px] rounded-full bg-neutral-950/90 border border-amber-300/80 text-[6.5px] font-black text-amber-300 whitespace-nowrap shadow">
-              明耀第{tag.officialSeriesVol}弹
+              星光第{tag.officialSeriesVol}弹
             </div>
           )}
 

@@ -112,7 +112,7 @@ export const TagBinder: React.FC<TagBinderProps> = ({
         </button>
 
         <div className="text-center min-w-0">
-          <div className="text-xs font-black text-white truncate">明耀之星图鉴</div>
+          <div className="text-xs font-black text-white truncate">宝可梦星盘图鉴</div>
           <div className="text-[10px] text-amber-300 font-mono tabular-nums leading-none mt-0.5">
             {save.discoveredTagIds.length}/{TAG_CATALOG.length} · 库存 {save.ownedTags.length}
           </div>
@@ -196,7 +196,7 @@ export const TagBinder: React.FC<TagBinderProps> = ({
           <div className="flex items-center gap-1 overflow-x-auto pb-0.5">
             {(
               [
-                { id: 'superstar' as const, label: `★明耀1-3弹(${MEZASTAR_SUPERSTAR_TAGS.length})` },
+                { id: 'superstar' as const, label: `★前三弹明星(${MEZASTAR_SUPERSTAR_TAGS.length})` },
                 { id: 'vol1' as const, label: '第1弹(10)' },
                 { id: 'vol2' as const, label: '第2弹(10)' },
                 { id: 'vol3' as const, label: '第3弹(10)' },

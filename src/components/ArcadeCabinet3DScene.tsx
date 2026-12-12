@@ -469,7 +469,7 @@ const LuckyCoin3D: React.FC<{
   );
 };
 
-/** 重建模的高真实度 3D《宝可梦明耀之星》游艺机（PBR 车漆清漆 + 拉丝铝边 + 侧身彩绘 + 实时屏幕投影） */
+/** 重建模的高真实度 3D 宝可梦游艺机（PBR 车漆清漆 + 拉丝铝边 + 侧身彩绘 + 实时屏幕投影） */
 const MezastarCabinetMesh: React.FC<ArcadeCabinet3DSceneProps> = ({
   cameraMode,
   ledMode,
@@ -545,11 +545,11 @@ const MezastarCabinetMesh: React.FC<ArcadeCabinet3DSceneProps> = ({
       ctx.font = '900 50px sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('宝可梦 · 明耀之星', w / 2, h * 0.44);
+      ctx.fillText('宝可梦 · 游艺机', w / 2, h * 0.44);
 
       ctx.fillStyle = '#fde047';
       ctx.font = '800 18px monospace';
-      ctx.fillText('POKÉMON MEZASTAR · ARCADE', w / 2, h * 0.78);
+      ctx.fillText('POKÉMON · 3D ARCADE', w / 2, h * 0.78);
     },
     512,
     144,

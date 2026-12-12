@@ -1,7 +1,7 @@
 import type { PokemonType, SpecialMechanic } from '../types/game';
 
 export interface OfficialMezastarSuperstar {
-  /** 官方明耀之星盘编号（1-1-001 ~ 1-3-010） */
+  /** 官方星盘编号（1-1-001 ~ 1-3-010） */
   arcadeCode: string;
   /** 所属弹次（1 / 2 / 3） */
   vol: 1 | 2 | 3;
@@ -22,7 +22,7 @@ export interface OfficialMezastarSuperstar {
 }
 
 /**
- * 《宝可梦明耀之星》（Pokémon MEZASTAR）星光/星尘 前三弹 30 只官方 6★ 明星宝可梦（黑盘）
+ * 游艺机星光系列前三弹 30 只 6★ 明星宝可梦（黑盘）
  * - 第 1 弹：1-1-001 ~ 1-1-010
  * - 第 2 弹：1-2-001 ~ 1-2-010
  * - 第 3 弹：1-3-001 ~ 1-3-010
@@ -32,7 +32,7 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
   {
     arcadeCode: '1-1-001',
     vol: 1,
-    series: '明耀之星 · 星光第1弹',
+    series: '星光第1弹',
     speciesId: 150,
     slug: 'mewtwo',
     name: '超梦',
@@ -47,7 +47,7 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
   {
     arcadeCode: '1-1-002',
     vol: 1,
-    series: '明耀之星 · 星光第1弹',
+    series: '星光第1弹',
     speciesId: 151,
     slug: 'mew',
     name: '梦幻',
@@ -62,7 +62,7 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
   {
     arcadeCode: '1-1-003',
     vol: 1,
-    series: '明耀之星 · 星光第1弹',
+    series: '星光第1弹',
     speciesId: 888,
     slug: 'zacian',
     name: '苍响',
@@ -77,7 +77,7 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
   {
     arcadeCode: '1-1-004',
     vol: 1,
-    series: '明耀之星 · 星光第1弹',
+    series: '星光第1弹',
     speciesId: 889,
     slug: 'zamazenta',
     name: '藏玛然特',
@@ -92,7 +92,7 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
   {
     arcadeCode: '1-1-005',
     vol: 1,
-    series: '明耀之星 · 星光第1弹',
+    series: '星光第1弹',
     speciesId: 248,
     slug: 'tyranitar',
     name: '班基拉斯',
@@ -107,7 +107,7 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
   {
     arcadeCode: '1-1-006',
     vol: 1,
-    series: '明耀之星 · 星光第1弹',
+    series: '星光第1弹',
     speciesId: 376,
     slug: 'metagross',
     name: '巨金怪',
@@ -122,7 +122,7 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
   {
     arcadeCode: '1-1-007',
     vol: 1,
-    series: '明耀之星 · 星光第1弹',
+    series: '星光第1弹',
     speciesId: 1008,
     slug: 'miraidon',
     name: '密勒顿',
@@ -136,7 +136,7 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
   {
     arcadeCode: '1-1-008',
     vol: 1,
-    series: '明耀之星 · 星光第1弹',
+    series: '星光第1弹',
     speciesId: 3,
     slug: 'venusaur',
     name: '妙蛙花',
@@ -151,7 +151,7 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
   {
     arcadeCode: '1-1-009',
     vol: 1,
-    series: '明耀之星 · 星光第1弹',
+    series: '星光第1弹',
     speciesId: 6,
     slug: 'charizard',
     name: '喷火龙',
@@ -166,7 +166,7 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
   {
     arcadeCode: '1-1-010',
     vol: 1,
-    series: '明耀之星 · 星光第1弹',
+    series: '星光第1弹',
     speciesId: 9,
     slug: 'blastoise',
     name: '水箭龟',
@@ -183,7 +183,7 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
   {
     arcadeCode: '1-2-001',
     vol: 2,
-    series: '明耀之星 · 星光第2弹',
+    series: '星光第2弹',
     speciesId: 382,
     slug: 'kyogre',
     name: '盖欧卡',
@@ -197,7 +197,7 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
   {
     arcadeCode: '1-2-002',
     vol: 2,
-    series: '明耀之星 · 星光第2弹',
+    series: '星光第2弹',
     speciesId: 383,
     slug: 'groudon',
     name: '固拉多',
@@ -211,7 +211,7 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
   {
     arcadeCode: '1-2-003',
     vol: 2,
-    series: '明耀之星 · 星光第2弹',
+    series: '星光第2弹',
     speciesId: 1007,
     slug: 'koraidon',
     name: '故勒顿',
@@ -225,7 +225,7 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
   {
     arcadeCode: '1-2-004',
     vol: 2,
-    series: '明耀之星 · 星光第2弹',
+    series: '星光第2弹',
     speciesId: 25,
     slug: 'pikachu',
     name: '皮卡丘',
@@ -240,7 +240,7 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
   {
     arcadeCode: '1-2-005',
     vol: 2,
-    series: '明耀之星 · 星光第2弹',
+    series: '星光第2弹',
     speciesId: 143,
     slug: 'snorlax',
     name: '卡比兽',
@@ -255,7 +255,7 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
   {
     arcadeCode: '1-2-006',
     vol: 2,
-    series: '明耀之星 · 星光第2弹',
+    series: '星光第2弹',
     speciesId: 784,
     slug: 'kommo-o',
     name: '杖尾鳞甲龙',
@@ -270,7 +270,7 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
   {
     arcadeCode: '1-2-007',
     vol: 2,
-    series: '明耀之星 · 星光第2弹',
+    series: '星光第2弹',
     speciesId: 282,
     slug: 'gardevoir',
     name: '沙奈朵',
@@ -285,7 +285,7 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
   {
     arcadeCode: '1-2-008',
     vol: 2,
-    series: '明耀之星 · 星光第2弹',
+    series: '星光第2弹',
     speciesId: 643,
     slug: 'reshiram',
     name: '莱希拉姆',
@@ -299,7 +299,7 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
   {
     arcadeCode: '1-2-009',
     vol: 2,
-    series: '明耀之星 · 星光第2弹',
+    series: '星光第2弹',
     speciesId: 644,
     slug: 'zekrom',
     name: '捷克罗姆',
@@ -313,7 +313,7 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
   {
     arcadeCode: '1-2-010',
     vol: 2,
-    series: '明耀之星 · 星光第2弹',
+    series: '星光第2弹',
     speciesId: 646,
     slug: 'kyurem',
     name: '酋雷姆',
@@ -329,7 +329,7 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
   {
     arcadeCode: '1-3-001',
     vol: 3,
-    series: '明耀之星 · 星光第3弹',
+    series: '星光第3弹',
     speciesId: 249,
     slug: 'lugia',
     name: '洛奇亚',
@@ -344,7 +344,7 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
   {
     arcadeCode: '1-3-002',
     vol: 3,
-    series: '明耀之星 · 星光第3弹',
+    series: '星光第3弹',
     speciesId: 250,
     slug: 'ho-oh',
     name: '凤王',
@@ -359,7 +359,7 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
   {
     arcadeCode: '1-3-003',
     vol: 3,
-    series: '明耀之星 · 星光第3弹',
+    series: '星光第3弹',
     speciesId: 791,
     slug: 'solgaleo',
     name: '索尔迦雷欧',
@@ -374,7 +374,7 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
   {
     arcadeCode: '1-3-004',
     vol: 3,
-    series: '明耀之星 · 星光第3弹',
+    series: '星光第3弹',
     speciesId: 792,
     slug: 'lunala',
     name: '露奈雅拉',
@@ -389,7 +389,7 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
   {
     arcadeCode: '1-3-005',
     vol: 3,
-    series: '明耀之星 · 星光第3弹',
+    series: '星光第3弹',
     speciesId: 658,
     slug: 'greninja',
     name: '甲贺忍蛙',
@@ -404,7 +404,7 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
   {
     arcadeCode: '1-3-006',
     vol: 3,
-    series: '明耀之星 · 星光第3弹',
+    series: '星光第3弹',
     speciesId: 807,
     slug: 'zeraora',
     name: '捷拉奥拉',
@@ -419,7 +419,7 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
   {
     arcadeCode: '1-3-007',
     vol: 3,
-    series: '明耀之星 · 星光第3弹',
+    series: '星光第3弹',
     speciesId: 890,
     slug: 'eternatus',
     name: '无极汰那',
@@ -434,7 +434,7 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
   {
     arcadeCode: '1-3-008',
     vol: 3,
-    series: '明耀之星 · 星光第3弹',
+    series: '星光第3弹',
     speciesId: 647,
     slug: 'keldeo',
     name: '凯路迪欧',
@@ -449,7 +449,7 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
   {
     arcadeCode: '1-3-009',
     vol: 3,
-    series: '明耀之星 · 星光第3弹',
+    series: '星光第3弹',
     speciesId: 861,
     slug: 'grimmsnarl',
     name: '长毛巨魔',
@@ -464,7 +464,7 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
   {
     arcadeCode: '1-3-010',
     vol: 3,
-    series: '明耀之星 · 星光第3弹',
+    series: '星光第3弹',
     speciesId: 718,
     slug: 'zygarde',
     name: '基格尔德',

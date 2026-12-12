@@ -107,18 +107,18 @@ function buildSuperstarTag(tagId: string, official: OfficialMezastarSuperstar): 
     artwork: assetUrl(asset?.artwork ?? `/assets/artwork-3d/${official.speciesId}.png`),
     model3d: asset?.model3d ? assetUrl(asset.model3d) : undefined,
     cry: assetUrl(asset?.cry ?? `/assets/cries/${official.speciesId}.ogg`),
-    description: `《宝可梦明耀之星》${official.series} 官方 6★ 明星宝可梦（${official.arcadeCode}），专属招式「${official.move[0]}」。`,
+    description: `${official.series} 6★ 明星宝可梦（${official.arcadeCode}），专属招式「${official.move[0]}」。`,
     isOfficialSuperstar: true,
     officialSeriesVol: official.vol,
   };
 }
 
-/** 203 只热门宝可梦全图鉴（完整收录《宝可梦明耀之星》星光第1-3弹 30 只官方 6★ 明星宝可梦） */
+/** 203 只热门宝可梦全图鉴（完整收录星光第1-3弹 30 只 6★ 明星宝可梦） */
 const baseMappedCatalog: TagDef[] = (rawPokemon200 as RawPokemonEntry[]).map((raw, index) => {
   const numStr = String(index + 1).padStart(3, '0');
   const tagId = `PK-${numStr}`;
 
-  // 若属于《宝可梦明耀之星》前三弹官方明星宝可梦，直接采用官方黑盘 6★ 设定
+  // 若属于前三弹明星宝可梦，直接采用黑盘 6★ 设定
   const official = SUPERSTAR_BY_SPECIES.get(raw.id);
   if (official) {
     return buildSuperstarTag(tagId, official);

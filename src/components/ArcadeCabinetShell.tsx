@@ -30,7 +30,7 @@ interface ArcadeCabinetShellProps {
 
 /**
  * 统一 React Three Fiber 真 3D 可直接游玩游艺机外壳：
- * - 底层全屏渲染高真实度 PBR 3D《宝可梦明耀之星》街机机台（清漆外壳、拉丝铝边、立体扬声器、彩绘侧板、3D 实体按键/卡槽/投币门/翻盖出卡口）
+ * - 底层全屏渲染高真实度 PBR 3D 宝可梦街机机台（清漆外壳、拉丝铝边、立体扬声器、彩绘侧板、3D 实体按键/卡槽/投币门/翻盖出卡口）
  * - 实时可游玩游戏画面通过 60FPS 闭式 4 点单应性 matrix3d 严丝合缝投射在 3D 显示器玻璃框内
  * - 无论正视游玩、3D 斜角游玩还是 360° 自由旋转视角，屏幕内容与下方 3D 实体按键均直接可点击游玩
  */
@@ -155,7 +155,7 @@ export const ArcadeCabinetShell: React.FC<ArcadeCabinetShellProps> = ({
       {/* ==================== 3. 左上角 React Bits 金属扫光机台标识（简洁克制） ==================== */}
       <div className="pointer-events-none fixed top-3 left-3.5 z-30 hidden sm:flex flex-col gap-0.5">
         <ShinyText
-          text="宝可梦明耀之星 3D 实机"
+          text="宝可梦游艺机 3D 实机"
           className="text-sm font-black tracking-wide"
           speedSeconds={3.4}
         />

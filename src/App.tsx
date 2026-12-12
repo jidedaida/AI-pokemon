@@ -201,7 +201,7 @@ export function App() {
     }, 4500);
   };
 
-  /** 点击正面投币口：若正手持幸运硬币则直接从出卡机掉落一张 6★ 明耀之星明星卡带！ */
+  /** 点击正面投币口：若正手持幸运硬币则直接从出卡机掉落一张 6★ 明星卡带！ */
   const handleInsertCoin = () => {
     if (luckyCoinState === 'holding') {
       setLuckyCoinState('used');
@@ -332,7 +332,7 @@ export function App() {
         />
       )}
 
-      {/* ==================== 游艺机主屏：统一明耀之星视觉系统的双模式主界面 ==================== */}
+      {/* ==================== 游艺机主屏：统一视觉系统的双模式主界面 ==================== */}
       {screen === 'title' && (
         <div
           className="relative h-full w-full flex flex-col items-center justify-between overflow-hidden px-3 py-3"
@@ -342,7 +342,7 @@ export function App() {
           }}
         >
           <div className="pointer-events-none absolute inset-0 crt-scanlines opacity-55" />
-          {/* 底部明耀竞技场发光舞台圆台 */}
+          {/* 底部竞技场发光舞台圆台 */}
           <div
             className="pointer-events-none absolute inset-x-[-18%] bottom-[-6%] h-[46%] rounded-t-[50%] border-t border-cyan-300/30"
             style={{
@@ -364,7 +364,7 @@ export function App() {
                 </span>
               </div>
               <h1 className="text-[15px] font-black text-white leading-snug mt-1.5 tracking-tight">
-                选择模式，开启明耀对战
+                选择模式，开启冒险对战
               </h1>
               <p className="text-[11px] text-slate-300 leading-tight mt-0.5">
                 战败抓宠 +1 币，探草 {GRASS_EXPLORE_COST} 币直接捕获
@@ -452,7 +452,7 @@ export function App() {
               className="arcade-btn w-full min-h-[40px] py-2 px-3 rounded-xl font-bold text-xs text-slate-100 bg-slate-950/90 hover:bg-slate-900 border border-white/20 flex items-center justify-center gap-2 cursor-pointer tabular-nums"
             >
               <BookOpen className="w-4 h-4 text-cyan-300" />
-              <span>明耀之星 1-3弹图鉴 & 星盘册</span>
+              <span>前三弹明星图鉴 & 星盘册</span>
               <span className="px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-200 text-[10px] font-black">
                 {save.discoveredTagIds.length}/{TAG_CATALOG.length}
               </span>
@@ -466,7 +466,7 @@ export function App() {
         <StarterPackModal starterOwned={save.ownedTags} onClaim={handleClaimStarter} />
       )}
 
-      {/* 幸运硬币彩蛋：出卡机掉落 6★ 明耀之星明星卡带演出弹窗 */}
+      {/* 幸运硬币彩蛋：出卡机掉落 6★ 明星卡带演出弹窗 */}
       {luckyDispense && (
         <DispenseModal
           tag={luckyDispense.tag}

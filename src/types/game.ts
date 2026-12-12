@@ -73,9 +73,9 @@ export interface TagDef {
   model3d?: string;
   cry: string;
   description: string;
-  /** 是否为《宝可梦明耀之星》官方前三弹 6★ 明星宝可梦 */
+  /** 是否为星光前三弹 6★ 明星宝可梦 */
   isOfficialSuperstar?: boolean;
-  /** 明耀之星官方弹次（1/2/3） */
+  /** 星光系列弹次（1/2/3） */
   officialSeriesVol?: 1 | 2 | 3;
 }
 
