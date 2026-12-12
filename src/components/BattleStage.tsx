@@ -38,6 +38,7 @@ import { DispenseModal } from './DispenseModal';
 import { MashGauge } from './MashGauge';
 import { MezaTagCard } from './MezaTagCard';
 import { ParticleCanvas, type VfxBurst } from './ParticleCanvas';
+import { Pokemon3DViewer } from './Pokemon3DViewer';
 
 export interface CabinetBattleSignal {
   ledMode: 'battle' | 'fever';
@@ -52,6 +53,7 @@ interface BattleStageProps {
   pityCounter: number;
   discoveredTagIds: string[];
   forcedBossTagId?: string;
+  initialUse3dModel?: boolean;
   onRecordCatch: (owned: OwnedTag, tag: TagDef) => void;
   onRecordEscape: (targetRarity: number) => void;
   onCabinetSignal?: (signal: CabinetBattleSignal) => void;
@@ -77,6 +79,45 @@ interface PendingQteState {
 
 function pickRandom<T>(arr: T[]): T {
   return arr[Math.floor(Math.random() * arr.length)];
+}
+
+/**
+ * 战斗默认选敌规则：先打低星普通宠，最后打 BOSS（玩家可手动点击或按 ◀/▶ 更改顺序）
+ */
+function pickDefaultEnemyIndex(enemies: BattleUnit[]): number {
+  const ranked = enemies
+    .map((e, idx) => ({ e, idx }))
+    .filter(({ e }) => !e.fainted)
+    .sort((a, b) => {
+      if (Boolean(a.e.isBoss) !== Boolean(b.e.isBoss)) {
+        return a.e.isBoss ? 1 : -1;
+      }
+      if (a.e.tag.rarity !== b.e.tag.rarity) {
+        return a.e.tag.rarity - b.e.tag.rarity;
+      }
+      return a.e.tag.energy - b.e.tag.energy;
+    });
+  return ranked.length > 0 ? ranked[0].idx : 0;
+}
+
+/** 返回每个敌方单位在「先打低星、最后打 BOSS」规则下的推荐顺位（1/2/3） */
+function getEnemyPriorityMap(enemies: BattleUnit[]): Record<number, number> {
+  const ranked = enemies
+    .map((e, idx) => ({ e, idx }))
+    .sort((a, b) => {
+      if (Boolean(a.e.isBoss) !== Boolean(b.e.isBoss)) {
+        return a.e.isBoss ? 1 : -1;
+      }
+      if (a.e.tag.rarity !== b.e.tag.rarity) {
+        return a.e.tag.rarity - b.e.tag.rarity;
+      }
+      return a.e.tag.energy - b.e.tag.energy;
+    });
+  const map: Record<number, number> = {};
+  ranked.forEach((item, rank) => {
+    map[item.idx] = rank + 1;
+  });
+  return map;
 }
 
 function generateEnemyWave(area: AreaDef, forcedBossTagId?: string): BattleUnit[] {
@@ -131,6 +172,7 @@ export const BattleStage: React.FC<BattleStageProps> = ({
   pityCounter,
   discoveredTagIds,
   forcedBossTagId,
+  initialUse3dModel = true,
   onRecordCatch,
   onRecordEscape,
   onCabinetSignal,
@@ -138,6 +180,7 @@ export const BattleStage: React.FC<BattleStageProps> = ({
 }) => {
   const [wave, setWave] = useState(1);
   const [turn, setTurn] = useState(1);
+  const [use3dModel, setUse3dModel] = useState(initialUse3dModel);
   const MAX_TURNS = 4;
 
   const [players, setPlayers] = useState<BattleUnit[]>(() => createPlayerUnits(teamTags));
@@ -147,7 +190,9 @@ export const BattleStage: React.FC<BattleStageProps> = ({
 
   const [phase, setPhase] = useState<BattlePhase>('intro');
   const [selectedAttackerIdx, setSelectedAttackerIdx] = useState<number>(0);
-  const [targetEnemyIdx, setTargetEnemyIdx] = useState<number>(1);
+  const [targetEnemyIdx, setTargetEnemyIdx] = useState<number>(() =>
+    pickDefaultEnemyIndex(enemies)
+  );
 
   // 轮换出战机制状态：记录本轮换周期内已出战的宝可梦 UID 与上一回合出战者
   const [usedInCycleUids, setUsedInCycleUids] = useState<string[]>([]);
@@ -181,6 +226,12 @@ export const BattleStage: React.FC<BattleStageProps> = ({
 
   const vfxIdRef = useRef(1);
   const bossUnit = enemies[1];
+  const hasAny3dModel = useMemo(
+    () =>
+      enemies.some((e) => Boolean(e.tag.model3d)) ||
+      players.some((p) => Boolean(p.tag.model3d)),
+    [enemies, players]
+  );
 
   /**
    * 轮换出战可用性判定：
@@ -304,7 +355,7 @@ export const BattleStage: React.FC<BattleStageProps> = ({
 
   useEffect(() => {
     if (enemies[targetEnemyIdx]?.fainted && aliveEnemyIndices.length > 0) {
-      setTargetEnemyIdx(aliveEnemyIndices[0]);
+      setTargetEnemyIdx(pickDefaultEnemyIndex(enemies));
     }
   }, [enemies, targetEnemyIdx, aliveEnemyIndices]);
 
@@ -722,12 +773,20 @@ export const BattleStage: React.FC<BattleStageProps> = ({
         fainted: false,
       }))
     );
-    setEnemies(generateEnemyWave(area));
-    setTargetEnemyIdx(1);
+    const nextWaveEnemies = generateEnemyWave(area, forcedBossTagId);
+    setEnemies(nextWaveEnemies);
+    setTargetEnemyIdx(pickDefaultEnemyIndex(nextWaveEnemies));
     setPhase('intro');
   };
 
   const currentLockedEnemy = enemies[targetEnemyIdx];
+  const currentActivePlayer = players[selectedAttackerIdx] ?? players[0];
+  const enemyPriorityMap = useMemo(() => getEnemyPriorityMap(enemies), [enemies]);
+  const isCombatDuel =
+    phase === 'attack_roulette' ||
+    phase === 'mash_attack' ||
+    phase === 'player_anim' ||
+    phase === 'enemy_attack';
   const aliveCount = players.filter((p) => !p.fainted).length;
   const faintedCount = players.length - aliveCount;
 
@@ -744,162 +803,362 @@ export const BattleStage: React.FC<BattleStageProps> = ({
       >
         <ParticleCanvas burst={vfxBurst} />
 
-        {/* 顶部 HUD（固定高度 32px，下方所有元素均在其下，永不重叠） */}
-        <div className="relative z-20 h-[32px] shrink-0 flex items-center justify-between px-2.5 bg-slate-950/80 backdrop-blur-sm border-b border-white/10">
+        {/* 顶部 HUD（统一玻璃栏 + tabular-nums） */}
+        <div className="meza-screen-topbar relative z-20 !h-[36px] shrink-0 flex items-center justify-between px-2.5">
           <div className="flex items-center gap-1.5 min-w-0">
-            <span className="px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 font-black text-[10px] shrink-0">
+            <span className="px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 font-black text-[10px] shrink-0 tabular-nums">
               第{wave}波
             </span>
             <span className="text-[11px] font-black text-white truncate">{area.name}</span>
-            <span className="text-[10px] font-mono text-cyan-300 bg-cyan-950/80 px-1.5 py-0.5 rounded border border-cyan-400/30 shrink-0">
+            <span className="text-[10px] font-mono text-cyan-200 bg-cyan-950/90 px-1.5 py-0.5 rounded border border-cyan-400/35 shrink-0 tabular-nums">
               回合 {turn}/{MAX_TURNS}
             </span>
           </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              soundEngine.playClick();
-              onExit();
-            }}
-            className="flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-800/90 hover:bg-rose-600/80 text-[10px] font-bold text-slate-200 cursor-pointer shrink-0"
-          >
-            <LogOut className="w-3 h-3" />
-            返回
-          </button>
+          <div className="flex items-center gap-1.5 shrink-0">
+            {hasAny3dModel && (
+              <button
+                type="button"
+                onClick={() => {
+                  soundEngine.playClick();
+                  setUse3dModel((prev) => !prev);
+                }}
+                className={`px-2 py-0.5 rounded-lg text-[10px] font-black border cursor-pointer transition-all ${
+                  use3dModel
+                    ? 'bg-cyan-500/25 border-cyan-300/80 text-cyan-200 shadow-[0_0_8px_rgba(34,211,238,0.4)]'
+                    : 'bg-orange-500/25 border-orange-300/80 text-orange-200'
+                }`}
+                title="一键实时对比方案 1（真 3D .glb）与方案 2（3D 动图）"
+              >
+                {use3dModel ? '方案1 · 真3D(.glb)' : '方案2 · 3D动图'}
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => {
+                soundEngine.playClick();
+                onExit();
+              }}
+              className="flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-800/90 hover:bg-rose-600/80 text-[10px] font-bold text-slate-200 cursor-pointer shrink-0"
+            >
+              <LogOut className="w-3 h-3" />
+              返回
+            </button>
+          </div>
         </div>
 
-        {/* 敌方 3 只野生宝可梦阵列 */}
-        <div className="relative z-10 grid grid-cols-3 items-start px-2 pt-3 gap-1.5 w-full mx-auto">
-          {enemies.map((enemy, idx) => {
-            const isTarget = idx === targetEnemyIdx && !enemy.fainted;
-            const isCatchFocus = phase === 'catch_prompt' && idx === catchTargetIdx;
-            const hpPct = (enemy.currentHp / enemy.maxHp) * 100;
-            const isGetChance = enemy.catchGauge >= 100;
-
-            return (
-              <div
-                key={enemy.uid}
-                onClick={() => {
-                  if (phase === 'select_attacker' && !enemy.fainted) {
-                    soundEngine.playClick();
-                    setTargetEnemyIdx(idx);
-                  } else if (phase === 'catch_prompt') {
-                    soundEngine.playClick();
-                    setCatchTargetIdx(idx);
-                  }
-                }}
-                className="relative flex flex-col items-center cursor-pointer"
-              >
-                {/* 信息面板（独立顶部对齐，锁定标签嵌在右上角不突出裁切） */}
-                <div
-                  className={`w-full rounded-lg px-1.5 py-1 backdrop-blur-md border transition-all ${
-                    isGetChance
-                      ? 'bg-amber-950/90 border-amber-300 shadow-[0_0_12px_rgba(251,191,36,0.65)]'
-                      : isTarget || isCatchFocus
-                      ? 'bg-slate-950/90 border-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.55)]'
-                      : 'bg-slate-950/75 border-white/15'
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-0.5">
-                    <span className="text-[10px] font-black text-white truncate">{enemy.tag.name}</span>
-                    <span className="flex items-center text-[9px] font-black text-amber-300 shrink-0">
-                      {enemy.tag.rarity}
-                      <Star className="w-2.5 h-2.5 fill-amber-300 ml-0.5" />
-                    </span>
-                  </div>
-
-                  {/* HP 血条 */}
-                  <div className="mt-0.5 h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
+        {/* ==================== 战斗舞台主视觉：选战前展示三只宠，进入战斗后 1v1 聚焦选中敌怪与出场宝可梦 ==================== */}
+        {isCombatDuel && currentLockedEnemy && currentActivePlayer ? (
+          <div
+            className={`relative z-10 flex-1 min-h-0 flex flex-col justify-between px-3 pt-2 pb-2 transition-all duration-300 ${
+              phase === 'attack_roulette' || phase === 'enemy_attack' ? 'pl-[34%]' : ''
+            }`}
+          >
+            {/* 1v1 对决顶右：当前选中的敌方目标（正面真 3D .glb 或 3D 精灵） */}
+            <div className="flex items-start justify-between gap-2">
+              <div className="w-[48%] rounded-xl px-2.5 py-1.5 backdrop-blur-md bg-slate-950/85 border border-cyan-400/70 shadow-[0_0_16px_rgba(34,211,238,0.3)]">
+                <div className="flex items-center justify-between gap-1">
+                  <span className="px-1.5 py-0.5 rounded bg-rose-500/25 border border-rose-400/60 text-[8.5px] font-black text-rose-200">
+                    {currentLockedEnemy.isBoss ? 'BOSS 决战' : `目标 · 顺位${enemyPriorityMap[targetEnemyIdx]}`}
+                  </span>
+                  <span className="flex items-center text-[10px] font-black text-amber-300">
+                    {currentLockedEnemy.tag.rarity}
+                    <Star className="w-2.5 h-2.5 fill-amber-300 ml-0.5" />
+                  </span>
+                </div>
+                <div className="text-xs font-black text-white mt-0.5 truncate">
+                  {currentLockedEnemy.tag.name}
+                </div>
+                <div className="mt-1 h-2 w-full bg-slate-800 rounded-full overflow-hidden">
+                  <div
+                    className={`h-full transition-all duration-300 ${
+                      currentLockedEnemy.currentHp / currentLockedEnemy.maxHp > 0.45
+                        ? 'bg-emerald-400'
+                        : currentLockedEnemy.currentHp / currentLockedEnemy.maxHp > 0.2
+                        ? 'bg-amber-400'
+                        : 'bg-rose-500'
+                    }`}
+                    style={{ width: `${(currentLockedEnemy.currentHp / currentLockedEnemy.maxHp) * 100}%` }}
+                  />
+                </div>
+                <div className="mt-1 flex items-center gap-1.5">
+                  <span className="text-[8.5px] font-black text-amber-300 shrink-0">
+                    {currentLockedEnemy.catchGauge >= 100 ? 'GET!' : '捕获槽'}
+                  </span>
+                  <div className="flex-1 h-1.5 bg-slate-900 rounded-full overflow-hidden">
                     <div
-                      className={`h-full transition-all duration-300 ${
-                        hpPct > 45 ? 'bg-emerald-400' : hpPct > 20 ? 'bg-amber-400' : 'bg-rose-500'
-                      }`}
-                      style={{ width: `${hpPct}%` }}
+                      className="h-full bg-gradient-to-r from-orange-400 to-amber-300 transition-all duration-300"
+                      style={{ width: `${currentLockedEnemy.catchGauge}%` }}
                     />
                   </div>
+                </div>
+              </div>
 
-                  {/* 捕获条 + 锁定标识 */}
-                  <div className="mt-0.5 flex items-center justify-between gap-1">
-                    <div className="flex-1 flex items-center gap-1">
-                      <span className="text-[7.5px] font-black text-amber-300 shrink-0">
-                        {isGetChance ? 'GET!' : '捕获'}
-                      </span>
-                      <div className="flex-1 h-1 bg-slate-900 rounded-full overflow-hidden">
+              {/* 敌方正面 3D 展示台 */}
+              <div className="relative flex-1 h-28 sm:h-32 flex items-center justify-center">
+                <div
+                  className={`absolute bottom-1 w-28 h-5 rounded-full blur-md ${
+                    currentLockedEnemy.isBoss ? 'bg-amber-400/45' : 'bg-cyan-400/30'
+                  }`}
+                />
+                {use3dModel && currentLockedEnemy.tag.model3d ? (
+                  <div
+                    className={`relative z-10 w-36 h-28 sm:w-44 sm:h-34 flex items-center justify-center transition-all ${
+                      hitEnemyIdx === targetEnemyIdx ? 'animate-hit-flash' : ''
+                    } ${lungeEnemyIdx === targetEnemyIdx ? 'animate-lunge-down' : ''} ${
+                      currentLockedEnemy.fainted ? 'opacity-40 grayscale-[45%]' : ''
+                    }`}
+                  >
+                    <Pokemon3DViewer
+                      key={`enemy-3d-${currentLockedEnemy.uid}`}
+                      modelUrl={currentLockedEnemy.tag.model3d}
+                      preset="front"
+                      className="w-full h-full drop-shadow-[0_10px_14px_rgba(0,0,0,0.85)]"
+                    />
+                  </div>
+                ) : (
+                  <img
+                    src={currentLockedEnemy.tag.frontSprite}
+                    alt={currentLockedEnemy.tag.name}
+                    draggable={false}
+                    className={`relative z-10 ${
+                      currentLockedEnemy.tag.frontSprite.includes('/sprites-3d/')
+                        ? 'sprite-3d h-26 sm:h-30'
+                        : 'pixel-art h-22 sm:h-26'
+                    } object-contain drop-shadow-[0_10px_14px_rgba(0,0,0,0.85)] transition-all ${
+                      hitEnemyIdx === targetEnemyIdx ? 'animate-hit-flash' : ''
+                    } ${lungeEnemyIdx === targetEnemyIdx ? 'animate-lunge-down' : ''} ${
+                      currentLockedEnemy.fainted ? 'opacity-40 grayscale-[45%]' : ''
+                    }`}
+                  />
+                )}
+              </div>
+            </div>
+
+            {/* 1v1 对决底左：我方当前出战宝可梦（背面 3/4 真 3D .glb 或 3D 精灵） */}
+            <div className="flex items-end justify-between gap-2">
+              <div className="relative flex-1 h-28 sm:h-32 flex items-end justify-center">
+                <div className="absolute bottom-0 w-28 h-4 rounded-full bg-cyan-400/40 blur-md" />
+                {use3dModel && currentActivePlayer.tag.model3d ? (
+                  <div
+                    className={`relative z-10 w-36 h-28 sm:w-42 sm:h-32 flex items-end justify-center transition-all ${
+                      lungePlayerIdx === selectedAttackerIdx ? 'animate-lunge-up' : ''
+                    } ${hitPlayerIdx === selectedAttackerIdx ? 'animate-hit-flash' : ''} ${
+                      currentActivePlayer.fainted ? 'opacity-25 grayscale' : ''
+                    }`}
+                  >
+                    <Pokemon3DViewer
+                      key={`player-3d-${currentActivePlayer.uid}`}
+                      modelUrl={currentActivePlayer.tag.model3d}
+                      preset="back"
+                      className="w-full h-full drop-shadow-[0_8px_14px_rgba(0,0,0,0.9)]"
+                    />
+                  </div>
+                ) : (
+                  <img
+                    src={currentActivePlayer.tag.backSprite}
+                    alt={currentActivePlayer.tag.name}
+                    draggable={false}
+                    className={`relative z-10 ${
+                      currentActivePlayer.tag.backSprite.includes('/sprites-3d/')
+                        ? 'sprite-3d h-26 sm:h-30'
+                        : 'pixel-art h-20 sm:h-24'
+                    } object-contain object-bottom drop-shadow-[0_8px_12px_rgba(0,0,0,0.85)] transition-all ${
+                      lungePlayerIdx === selectedAttackerIdx ? 'animate-lunge-up' : ''
+                    } ${hitPlayerIdx === selectedAttackerIdx ? 'animate-hit-flash' : ''} ${
+                      currentActivePlayer.fainted ? 'opacity-25 grayscale' : ''
+                    }`}
+                  />
+                )}
+              </div>
+
+              {/* 我方出战状态卡 */}
+              <div className="w-[46%] rounded-xl px-2.5 py-1.5 backdrop-blur-md bg-slate-950/85 border border-amber-300/60 shadow-lg mb-1">
+                <div className="flex items-center justify-between gap-1">
+                  <span className="text-[9px] font-black text-cyan-300">我方出战</span>
+                  <span className="text-[9px] font-mono font-black text-amber-300">
+                    {currentActivePlayer.currentHp}/{currentActivePlayer.maxHp}
+                  </span>
+                </div>
+                <div className="text-xs font-black text-white truncate mt-0.5">
+                  {currentActivePlayer.tag.name}
+                </div>
+                <div className="mt-1 h-2 w-full bg-slate-800 rounded-full overflow-hidden">
+                  <div
+                    className="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-300"
+                    style={{
+                      width: `${Math.max(0, (currentActivePlayer.currentHp / currentActivePlayer.maxHp) * 100)}%`,
+                    }}
+                  />
+                </div>
+                <div className="mt-1 text-[9px] font-bold text-amber-200 truncate">
+                  招式：{currentActivePlayer.tag.move.name}
+                </div>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <>
+            {/* 选战前：展示全部 3 只野生宝可梦（默认先打低星宠、最后打 BOSS，点击可自由切换顺序） */}
+            <div className="relative z-10 grid grid-cols-3 items-start px-2 pt-2.5 gap-1.5 w-full mx-auto">
+              {enemies.map((enemy, idx) => {
+                const isTarget = idx === targetEnemyIdx && !enemy.fainted;
+                const isCatchFocus = phase === 'catch_prompt' && idx === catchTargetIdx;
+                const hpPct = (enemy.currentHp / enemy.maxHp) * 100;
+                const isGetChance = enemy.catchGauge >= 100;
+                const priorityRank = enemyPriorityMap[idx];
+
+                return (
+                  <div
+                    key={enemy.uid}
+                    onClick={() => {
+                      if (phase === 'select_attacker' && !enemy.fainted) {
+                        soundEngine.playClick();
+                        setTargetEnemyIdx(idx);
+                      } else if (phase === 'catch_prompt') {
+                        soundEngine.playClick();
+                        setCatchTargetIdx(idx);
+                      }
+                    }}
+                    className="relative flex flex-col items-center cursor-pointer"
+                  >
+                    {/* 信息面板（含推荐攻打顺序与手动点击切换提示） */}
+                    <div
+                      className={`w-full rounded-lg px-1.5 py-1 backdrop-blur-md border transition-all ${
+                        isGetChance
+                          ? 'bg-amber-950/90 border-amber-300 shadow-[0_0_12px_rgba(251,191,36,0.65)]'
+                          : isTarget || isCatchFocus
+                          ? 'bg-slate-950/95 border-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.6)] scale-[1.03]'
+                          : 'bg-slate-950/75 border-white/15 hover:border-white/35'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-0.5 mb-0.5">
+                        <span
+                          className={`px-1 py-[0.5px] rounded text-[7.5px] font-black leading-none ${
+                            enemy.fainted
+                              ? 'bg-slate-800 text-slate-400'
+                              : enemy.isBoss
+                              ? 'bg-amber-500/30 text-amber-200 border border-amber-400/50'
+                              : 'bg-cyan-500/25 text-cyan-200 border border-cyan-400/40'
+                          }`}
+                        >
+                          {enemy.fainted
+                            ? '已击倒'
+                            : enemy.isBoss
+                            ? '最终BOSS'
+                            : `优先${priorityRank}`}
+                        </span>
+                        <span className="flex items-center text-[9px] font-black text-amber-300 shrink-0">
+                          {enemy.tag.rarity}
+                          <Star className="w-2.5 h-2.5 fill-amber-300 ml-0.5" />
+                        </span>
+                      </div>
+
+                      <div className="flex items-center justify-between gap-0.5">
+                        <span className="text-[10px] font-black text-white truncate">{enemy.tag.name}</span>
+                        {(isTarget || isCatchFocus) && (
+                          <Crosshair className="w-3 h-3 text-cyan-300 shrink-0" />
+                        )}
+                      </div>
+
+                      {/* HP 血条 */}
+                      <div className="mt-0.5 h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
                         <div
-                          className="h-full bg-gradient-to-r from-orange-400 to-amber-300 transition-all duration-300"
-                          style={{ width: `${enemy.catchGauge}%` }}
+                          className={`h-full transition-all duration-300 ${
+                            hpPct > 45 ? 'bg-emerald-400' : hpPct > 20 ? 'bg-amber-400' : 'bg-rose-500'
+                          }`}
+                          style={{ width: `${hpPct}%` }}
                         />
                       </div>
+
+                      {/* 捕获条 */}
+                      <div className="mt-0.5 flex items-center gap-1">
+                        <span className="text-[7.5px] font-black text-amber-300 shrink-0">
+                          {isGetChance ? 'GET!' : '捕获'}
+                        </span>
+                        <div className="flex-1 h-1 bg-slate-900 rounded-full overflow-hidden">
+                          <div
+                            className="h-full bg-gradient-to-r from-orange-400 to-amber-300 transition-all duration-300"
+                            style={{ width: `${enemy.catchGauge}%` }}
+                          />
+                        </div>
+                      </div>
                     </div>
-                    {(isTarget || isCatchFocus) && (
-                      <Crosshair className="w-3 h-3 text-cyan-300 shrink-0" />
-                    )}
+
+                    {/* 选战前阵型精灵展示（锁定目标高亮，支持 3D 标签提示） */}
+                    <div className="relative h-14 sm:h-16 flex items-center justify-center mt-0.5">
+                      <div
+                        className={`absolute bottom-0 w-14 h-3 rounded-full blur-sm ${
+                          isTarget
+                            ? 'bg-cyan-400/55'
+                            : enemy.isBoss
+                            ? 'bg-amber-400/35'
+                            : 'bg-cyan-400/20'
+                        }`}
+                      />
+                      <img
+                        src={enemy.tag.frontSprite}
+                        alt={enemy.tag.name}
+                        draggable={false}
+                        className={`relative z-10 ${
+                          enemy.tag.frontSprite.includes('/sprites-3d/')
+                            ? enemy.isBoss
+                              ? 'sprite-3d h-18 sm:h-20'
+                              : 'sprite-3d h-14 sm:h-16'
+                            : enemy.isBoss
+                            ? 'pixel-art h-14 sm:h-16'
+                            : 'pixel-art h-12 sm:h-14'
+                        } object-contain drop-shadow-[0_6px_8px_rgba(0,0,0,0.8)] transition-all ${
+                          isTarget ? 'scale-110' : 'opacity-85'
+                        } ${enemy.fainted ? 'opacity-35 grayscale-[60%]' : ''}`}
+                      />
+                      {enemy.tag.model3d && !enemy.fainted && (
+                        <span className="absolute -bottom-1 right-0 z-20 px-1 py-[0.5px] rounded bg-cyan-500/90 text-[7px] font-black text-slate-950 shadow">
+                          3D
+                        </span>
+                      )}
+                    </div>
                   </div>
-                </div>
+                );
+              })}
+            </div>
 
-                {/* 野生宝可梦动态像素精灵 */}
-                <div className="relative h-14 sm:h-16 flex items-center justify-center mt-0.5">
-                  <div
-                    className={`absolute bottom-0 w-14 h-3 rounded-full blur-sm ${
-                      enemy.isBoss ? 'bg-amber-400/35' : 'bg-cyan-400/20'
-                    }`}
-                  />
-                  <img
-                    src={enemy.tag.frontSprite}
-                    alt={enemy.tag.name}
-                    draggable={false}
-                    className={`relative z-10 ${
-                      enemy.tag.frontSprite.includes('/sprites-3d/')
-                        ? enemy.isBoss
-                          ? 'sprite-3d h-20 sm:h-24'
-                          : 'sprite-3d h-16 sm:h-18'
-                        : enemy.isBoss
-                        ? 'pixel-art h-15 sm:h-17'
-                        : 'pixel-art h-12 sm:h-14'
-                    } object-contain drop-shadow-[0_6px_8px_rgba(0,0,0,0.8)] transition-all ${
-                      hitEnemyIdx === idx ? 'animate-hit-flash' : ''
-                    } ${lungeEnemyIdx === idx ? 'animate-lunge-down' : ''} ${
-                      enemy.fainted ? 'opacity-40 grayscale-[45%]' : ''
-                    }`}
-                  />
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* 我方 3 只宝可梦（背面动态精灵，底部对齐防裁切，稳居下半绝不与敌方重叠） */}
-        <div className="relative z-10 grid grid-cols-3 items-end px-4 pb-2 gap-2 w-full mx-auto">
-          {players.map((unit, idx) => {
-            const isActing = idx === selectedAttackerIdx && phase !== 'select_attacker';
-            return (
-              <div key={unit.uid} className="relative flex flex-col items-center">
-                <div className="relative h-14 sm:h-16 flex items-end justify-center">
-                  <div
-                    className={`absolute bottom-0 w-12 h-2.5 rounded-full blur-sm ${
-                      isActing ? 'bg-cyan-400/50' : 'bg-slate-400/20'
-                    }`}
-                  />
-                  <img
-                    src={unit.tag.backSprite}
-                    alt={unit.tag.name}
-                    draggable={false}
-                    className={`relative z-10 ${
-                      unit.tag.backSprite.includes('/sprites-3d/')
-                        ? 'sprite-3d h-20 sm:h-24'
-                        : 'pixel-art h-12 sm:h-14'
-                    } object-contain object-bottom drop-shadow-[0_5px_8px_rgba(0,0,0,0.85)] transition-all ${
-                      isActing ? 'scale-110' : 'scale-95 opacity-90'
-                    } ${lungePlayerIdx === idx ? 'animate-lunge-up' : ''} ${
-                      hitPlayerIdx === idx ? 'animate-hit-flash' : ''
-                    } ${unit.fainted ? 'opacity-25 grayscale' : ''}`}
-                  />
-                </div>
-              </div>
-            );
-          })}
-        </div>
+            {/* 选战前：我方 3 只待命宝可梦阵型 */}
+            <div className="relative z-10 grid grid-cols-3 items-end px-4 pb-2 gap-2 w-full mx-auto">
+              {players.map((unit, idx) => {
+                const isEligible = eligiblePlayerUids.has(unit.uid) && !unit.fainted;
+                return (
+                  <div key={unit.uid} className="relative flex flex-col items-center">
+                    <div className="relative h-14 sm:h-16 flex items-end justify-center">
+                      <div
+                        className={`absolute bottom-0 w-12 h-2.5 rounded-full blur-sm ${
+                          isEligible ? 'bg-cyan-400/45' : 'bg-slate-400/20'
+                        }`}
+                      />
+                      <img
+                        src={unit.tag.backSprite}
+                        alt={unit.tag.name}
+                        draggable={false}
+                        className={`relative z-10 ${
+                          unit.tag.backSprite.includes('/sprites-3d/')
+                            ? 'sprite-3d h-18 sm:h-20'
+                            : 'pixel-art h-12 sm:h-14'
+                        } object-contain object-bottom drop-shadow-[0_5px_8px_rgba(0,0,0,0.85)] transition-all ${
+                          isEligible ? 'scale-100' : 'scale-90 opacity-65'
+                        } ${unit.fainted ? 'opacity-25 grayscale' : ''}`}
+                      />
+                      {unit.tag.model3d && !unit.fainted && (
+                        <span className="absolute bottom-0 right-0 z-20 px-1 py-[0.5px] rounded bg-cyan-500/90 text-[7px] font-black text-slate-950 shadow">
+                          3D
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </>
+        )}
 
         {/* 伤害浮动大字 */}
         {floatText && (

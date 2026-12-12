@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowLeft, Radar, Sparkles, Star, Swords } from 'lucide-react';
+import { ArrowLeft, Radar, Sparkles, Swords } from 'lucide-react';
 import { AREA_CATALOG, TAG_BY_ID } from '../data/tags';
 import { soundEngine } from '../engine/sound';
 import type { AreaDef, TagDef, TrainerSave } from '../types/game';
@@ -63,40 +63,45 @@ export const AreaSelectAndTeam: React.FC<AreaSelectAndTeamProps> = ({
 
   return (
     <div className="h-full w-full flex flex-col bg-gradient-to-b from-slate-900 via-slate-950 to-black overflow-hidden">
-      {/* 顶部 */}
-      <div className="flex items-center justify-between px-4 py-3 bg-slate-950/85 border-b border-white/10">
+      {/* 统一多屏顶部导航栏（ScreenBench 规范） */}
+      <div className="meza-screen-topbar shrink-0 flex items-center justify-between px-2.5 gap-2">
         <button
           type="button"
           onClick={() => {
             soundEngine.playClick();
             onBack();
           }}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs sm:text-sm font-bold text-white cursor-pointer"
+          className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-white/10 text-xs font-bold text-slate-100 cursor-pointer shrink-0 transition-colors"
         >
-          <ArrowLeft className="w-4 h-4" />
+          <ArrowLeft className="w-3.5 h-3.5" />
           返回
         </button>
-        <div className="text-sm sm:text-base font-black text-white flex items-center gap-1.5">
-          <Radar className="w-4 h-4 text-cyan-400 animate-spin" />
-          选择探索区域 & 放置出战星盘
+        <div className="text-xs font-black text-white flex items-center gap-1.5 truncate">
+          <Radar className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+          <span>区域与编队</span>
         </div>
         <button
           type="button"
           onClick={handleAutoBestTeam}
-          className="px-2.5 py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-400/50 text-xs font-black text-cyan-200 hover:bg-cyan-500/30 cursor-pointer"
+          className="px-2.5 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/50 text-[11px] font-bold text-cyan-200 hover:bg-cyan-500/25 cursor-pointer shrink-0 transition-colors"
         >
-          一键最强编队
+          一键最强
         </button>
       </div>
 
       {/* 中间滚动区 */}
-      <div className="flex-1 overflow-y-auto px-4 py-3 space-y-5 max-w-4xl w-full mx-auto">
-        {/* 1. 区域雷达选择 */}
+      <div className="flex-1 overflow-y-auto px-3 py-2.5 space-y-4 w-full">
+        {/* 1. 紧凑 2 列区域选择（一屏尽览 6 大区域） */}
         <section>
-          <div className="text-xs font-black tracking-widest text-cyan-300 uppercase mb-2">
-            STEP 1 · 雷达扫描选择冒险区域
+          <div className="flex items-center justify-between mb-2">
+            <span className="text-xs font-bold text-cyan-300">
+              1. 选择探索区域
+            </span>
+            <span className="text-[11px] text-slate-400 truncate max-w-[180px]">
+              {selectedArea.name}
+            </span>
           </div>
-          <div className="grid grid-cols-1 gap-2">
+          <div className="grid grid-cols-2 gap-1.5">
             {AREA_CATALOG.map((area) => {
               const active = area.id === selectedAreaId;
               return (
@@ -107,26 +112,26 @@ export const AreaSelectAndTeam: React.FC<AreaSelectAndTeamProps> = ({
                     soundEngine.playClick();
                     setSelectedAreaId(area.id);
                   }}
-                  className={`relative overflow-hidden text-left p-3 rounded-2xl border-2 bg-gradient-to-r ${area.themeGradient} transition-all cursor-pointer ${
+                  className={`relative overflow-hidden text-left p-2 rounded-xl border bg-gradient-to-br ${area.themeGradient} cursor-pointer transition-transform ${
                     active
-                      ? 'border-amber-400 shadow-[0_0_24px_rgba(251,191,36,0.32)] scale-[1.01]'
+                      ? 'border-amber-400 ring-1 ring-amber-300/70 shadow-[0_4px_14px_rgba(251,191,36,0.28)] scale-[1.01]'
                       : 'border-white/10 opacity-80 hover:opacity-100'
                   }`}
                 >
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <div className="text-base font-black text-white">{area.name}</div>
-                      <div className="text-[11px] text-slate-300 mt-0.5">{area.subtitle}</div>
-                    </div>
-                    <div className="flex -space-x-3">
-                      {area.bossPool.slice(0, 3).map((bossId) => {
+                  <div className="text-xs font-black text-white truncate">{area.name}</div>
+                  <div className="flex items-center justify-between mt-1.5">
+                    <span className="text-[9.5px] text-slate-300 truncate max-w-[82px]">
+                      {area.subtitle.split('·')[0].trim()}
+                    </span>
+                    <div className="flex -space-x-2 shrink-0">
+                      {area.bossPool.slice(0, 2).map((bossId) => {
                         const t = TAG_BY_ID[bossId];
                         return (
                           <img
                             key={bossId}
                             src={t.artwork}
                             alt={t.name}
-                            className="w-11 h-11 object-contain drop-shadow-[0_4px_6px_rgba(0,0,0,0.8)]"
+                            className="w-7 h-7 object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)]"
                           />
                         );
                       })}
@@ -140,16 +145,16 @@ export const AreaSelectAndTeam: React.FC<AreaSelectAndTeamProps> = ({
 
         {/* 2. 放置 3 张星盘编队 */}
         <section>
-          <div className="flex items-center justify-between mb-3.5">
-            <div className="text-xs font-black tracking-widest text-amber-300 uppercase">
-              STEP 2 · 将最多 3 张星盘放入机台卡槽 ({selectedTags.length}/3)
-            </div>
-            <div className="text-xs font-mono text-slate-400">
-              总战力: <span className="text-amber-300 font-black">{selectedTags.reduce((s, t) => s + t.energy, 0)}</span>
-            </div>
+          <div className="flex items-center justify-between mb-2.5">
+            <span className="text-xs font-bold text-amber-300">
+              2. 出战星盘 ({selectedTags.length}/3)
+            </span>
+            <span className="text-[11px] font-mono text-slate-300 tabular-nums">
+              总能量 <strong className="text-amber-300 font-black">{selectedTags.reduce((s, t) => s + t.energy, 0)}</strong>
+            </span>
           </div>
 
-          <div className="grid grid-cols-3 gap-2.5 pt-2">
+          <div className="grid grid-cols-3 gap-2 pt-1">
             {sortedOwned.map((owned) => {
               const tag = TAG_BY_ID[owned.tagId];
               if (!tag) return null;
@@ -168,23 +173,17 @@ export const AreaSelectAndTeam: React.FC<AreaSelectAndTeamProps> = ({
         </section>
       </div>
 
-      {/* 底部确认开战条 */}
-      <div className="p-3 sm:p-4 bg-slate-950/95 border-t border-white/15">
-        <div className="max-w-4xl mx-auto flex items-center justify-between gap-3">
-          <div className="hidden sm:flex items-center gap-2">
+      {/* 底部确认开战条（含当前编队缩略头像 + 醒目开战 CTA） */}
+      <div className="px-3 py-2.5 bg-slate-950/95 border-t border-white/15 shrink-0">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center -space-x-1.5 shrink-0">
             {selectedTags.map((t, i) => (
               <div
                 key={`${t.tagId}_${i}`}
-                className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-900 border border-white/15"
+                title={`${t.name} (${t.rarity}★)`}
+                className="w-9 h-9 rounded-full bg-slate-900 border border-amber-300/60 flex items-center justify-center shadow"
               >
                 <img src={t.artwork} alt={t.name} className="w-7 h-7 object-contain" />
-                <div>
-                  <div className="text-xs font-black text-white leading-none">{t.name}</div>
-                  <div className="text-[10px] text-amber-300 flex items-center mt-0.5">
-                    {t.rarity}
-                    <Star className="w-2.5 h-2.5 fill-amber-300 ml-0.5" />
-                  </div>
-                </div>
               </div>
             ))}
           </div>
@@ -196,11 +195,11 @@ export const AreaSelectAndTeam: React.FC<AreaSelectAndTeamProps> = ({
               onStartBattle(selectedArea, selectedTags);
             }}
             disabled={selectedTags.length === 0}
-            className="arcade-btn flex-1 sm:flex-none sm:px-10 py-3.5 rounded-xl font-black text-base sm:text-lg tracking-wider text-slate-950 bg-gradient-to-r from-amber-300 via-yellow-400 to-orange-400 border-2 border-yellow-100 flex items-center justify-center gap-2 cursor-pointer"
+            className="arcade-btn flex-1 min-h-[42px] py-2 px-4 rounded-xl font-black text-sm tracking-wide text-slate-950 bg-gradient-to-r from-amber-300 via-yellow-400 to-orange-400 border border-yellow-100 flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-40"
           >
-            <Swords className="w-5 h-5" />
-            <span>投入硬币 · 战斗收服！</span>
-            <Sparkles className="w-4 h-4" />
+            <Swords className="w-4 h-4" />
+            <span>立即出战</span>
+            <Sparkles className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>

@@ -1,7 +1,7 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { BookOpen, Coins, Flame, Sparkles, Star, Swords, Trees, X } from 'lucide-react';
-import { AREA_CATALOG, SIX_STAR_TAGS, TAG_BY_ID, TAG_CATALOG } from './data/tags';
+import { BookOpen, Coins, Star, Swords, Terminal, Trees } from 'lucide-react';
+import { AREA_CATALOG, MEZASTAR_SUPERSTAR_TAGS, TAG_BY_ID, TAG_CATALOG } from './data/tags';
 import { assetUrl } from './utils/assetUrl';
 import { subscribeArcadeButton } from './engine/arcadeBus';
 import { soundEngine } from './engine/sound';
@@ -10,21 +10,34 @@ import type { AreaDef, GameScreen, OwnedTag, TagDef, TrainerSave } from './types
 import { ArcadeCabinetShell } from './components/ArcadeCabinetShell';
 import { AreaSelectAndTeam } from './components/AreaSelectAndTeam';
 import { BattleStage, type CabinetBattleSignal } from './components/BattleStage';
+import { DispenseModal } from './components/DispenseModal';
 import { GRASS_EXPLORE_COST, GrassExploreStage } from './components/GrassExploreStage';
-import { MezaTagCard } from './components/MezaTagCard';
 import { StarterPackModal } from './components/StarterPackModal';
 import { TagBinder } from './components/TagBinder';
-
-const CHARIZARD_TAG_ID = 'PK-006';
 
 export function App() {
   const [screen, setScreen] = useState<GameScreen>('title');
   const [save, setSave] = useState<TrainerSave>(() => loadSave());
   const [activeArea, setActiveArea] = useState<AreaDef>(AREA_CATALOG[0]);
   const [activeTeam, setActiveTeam] = useState<TagDef[]>([]);
-  const [forcedBossTagId, setForcedBossTagId] = useState<string | undefined>(undefined);
-  const [previewCardTag, setPreviewCardTag] = useState<TagDef | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+
+  // 彩蛋：机台后背地面可交互幸运硬币（on_back -> holding -> used）
+  const [luckyCoinState, setLuckyCoinState] = useState<'on_back' | 'holding' | 'used'>('on_back');
+  const [luckySubtitle, setLuckySubtitle] = useState<string | null>(null);
+  const [luckyDispense, setLuckyDispense] = useState<{
+    tag: TagDef;
+    owned: OwnedTag;
+    isNew: boolean;
+  } | null>(null);
+  const subtitleTimerRef = useRef<number | null>(null);
+
+  // 开发者后门指令台（按 Tab 呼出，输入 give me all 解锁全部图鉴与星盘）
+  const [cheatOpen, setCheatOpen] = useState(false);
+  const [cheatInput, setCheatInput] = useState('');
+  const [cheatFeedback, setCheatFeedback] = useState<string | null>(null);
+  const cheatInputRef = useRef<HTMLInputElement | null>(null);
+
   const [cabinetSignal, setCabinetSignal] = useState<CabinetBattleSignal | {
     ledMode: 'idle' | 'battle' | 'fever';
     buttonsHot: boolean;
@@ -63,6 +76,61 @@ export function App() {
       }
     });
   }, [screen, save.starterClaimed]);
+
+  useEffect(() => {
+    return () => {
+      if (subtitleTimerRef.current !== null) {
+        window.clearTimeout(subtitleTimerRef.current);
+      }
+    };
+  }, []);
+
+  // 全局 Tab 键呼出 / 关闭后门指令台，Esc 关闭
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        setCheatOpen((prev) => {
+          const next = !prev;
+          if (next) {
+            setCheatFeedback(null);
+            window.setTimeout(() => cheatInputRef.current?.focus(), 20);
+          }
+          return next;
+        });
+      } else if (e.key === 'Escape') {
+        setCheatOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const handleCheatSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const cmd = cheatInput.trim().toLowerCase();
+    if (cmd === 'give me all') {
+      updateSave((prev) => {
+        const ownedSet = new Set(prev.ownedTags.map((o) => o.tagId));
+        const missingOwned = TAG_CATALOG.filter((t) => !ownedSet.has(t.tagId)).map((t) =>
+          createOwnedTag(t.tagId, t.rarity, 'master-ball')
+        );
+        return {
+          ...prev,
+          starterClaimed: true,
+          ownedTags: [...prev.ownedTags, ...missingOwned],
+          discoveredTagIds: TAG_CATALOG.map((t) => t.tagId),
+        };
+      });
+      soundEngine.playCatchSuccess(true);
+      setCheatInput('');
+      setCheatFeedback(null);
+      setCheatOpen(false);
+      showToast(`后门已开启！全部 ${TAG_CATALOG.length}/${TAG_CATALOG.length} 图鉴与星盘已解锁！`);
+    } else if (cmd) {
+      setCheatFeedback(`未知指令：${cheatInput.trim()}`);
+    }
+  };
 
   const handleRecordCatch = (owned: OwnedTag, tag: TagDef) => {
     updateSave((prev) => {
@@ -103,25 +171,13 @@ export function App() {
     }));
   };
 
-  const handleGrantTrialPack = () => {
-    const shuffled = [...SIX_STAR_TAGS].sort(() => Math.random() - 0.5).slice(0, 3);
-    updateSave((prev) => {
-      const newOwned = shuffled.map((t) => createOwnedTag(t.tagId, t.rarity, 'master-ball'));
-      const discovered = Array.from(new Set([...prev.discoveredTagIds, ...shuffled.map((t) => t.tagId)]));
-      return {
-        ...prev,
-        ownedTags: [...prev.ownedTags, ...newOwned],
-        discoveredTagIds: discovered,
-      };
-    });
-    soundEngine.playCatchSuccess(true);
-    showToast(`已发放体验 6★ 黑盘：${shuffled.map((t) => t.name).join(' / ')}`);
-  };
-
   const handleResetSave = () => {
     const fresh = createInitialSave();
     saveTrainer(fresh);
     setSave(fresh);
+    setLuckyCoinState('on_back');
+    setLuckySubtitle(null);
+    setLuckyDispense(null);
     setScreen('title');
     showToast('已重置！重新随机发放 4★ + 3★ + 2★ 初始星盘与 8 游戏币');
   };
@@ -131,7 +187,48 @@ export function App() {
     showToast('初始 4★/3★/2★ 星盘与 8 游戏币已入袋！');
   };
 
+  /** 拾起藏在机台后背的 3D 幸运硬币 */
+  const handlePickupLuckyCoin = () => {
+    if (luckyCoinState !== 'on_back') return;
+    soundEngine.playCoinInsert();
+    setLuckyCoinState('holding');
+    setLuckySubtitle('难道今天是幸运日');
+    if (subtitleTimerRef.current !== null) {
+      window.clearTimeout(subtitleTimerRef.current);
+    }
+    subtitleTimerRef.current = window.setTimeout(() => {
+      setLuckySubtitle(null);
+    }, 4500);
+  };
+
+  /** 点击正面投币口：若正手持幸运硬币则直接从出卡机掉落一张 6★ 明耀之星明星卡带！ */
   const handleInsertCoin = () => {
+    if (luckyCoinState === 'holding') {
+      setLuckyCoinState('used');
+      setLuckySubtitle(null);
+
+      const undiscovered = MEZASTAR_SUPERSTAR_TAGS.filter(
+        (t) => !save.discoveredTagIds.includes(t.tagId)
+      );
+      const pool = undiscovered.length > 0 ? undiscovered : MEZASTAR_SUPERSTAR_TAGS;
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      if (!chosen) return;
+
+      const owned = createOwnedTag(chosen.tagId, chosen.rarity, 'master-ball');
+      const isNew = !save.discoveredTagIds.includes(chosen.tagId);
+      updateSave((prev) => ({
+        ...prev,
+        totalCatches: prev.totalCatches + 1,
+        ownedTags: [...prev.ownedTags, owned],
+        discoveredTagIds: prev.discoveredTagIds.includes(chosen.tagId)
+          ? prev.discoveredTagIds
+          : [...prev.discoveredTagIds, chosen.tagId],
+      }));
+      soundEngine.playCatchSuccess(true);
+      setLuckyDispense({ tag: chosen, owned, isNew });
+      return;
+    }
+
     if (screen === 'battle' || screen === 'grass_explore') return;
     setScreen('area_select');
   };
@@ -139,31 +236,6 @@ export function App() {
   const handleOpenBinder = () => {
     if (screen === 'battle' || screen === 'grass_explore') return;
     setScreen(screen === 'binder' ? 'title' : 'binder');
-  };
-
-  /** 方案 2：一键进入喷火龙 3D 预览实战（我方 1 号位喷火龙 3D 背面 + 敌方 Boss 喷火龙 3D 正面） */
-  const handleStartCharizard3dBattle = () => {
-    const charizard = TAG_BY_ID[CHARIZARD_TAG_ID];
-    if (!charizard) return;
-    const teammates = previewTop3.filter((t) => t.tagId !== CHARIZARD_TAG_ID).slice(0, 2);
-    const fallbacks = [TAG_BY_ID['PK-003'], TAG_BY_ID['PK-009'], TAG_BY_ID['PK-012']].filter(
-      (t): t is TagDef => Boolean(t) && t.tagId !== CHARIZARD_TAG_ID
-    );
-    const fullTeam = [charizard, ...teammates, ...fallbacks].slice(0, 3);
-    soundEngine.playCoinInsert();
-    setActiveArea(AREA_CATALOG[0]);
-    setActiveTeam(fullTeam);
-    setForcedBossTagId(CHARIZARD_TAG_ID);
-    setScreen('battle');
-    showToast('已进入喷火龙 3D 方案实战预览（3D 正/背面动图 + HOME 3D 卡面）');
-  };
-
-  /** 方案 2：一键打开喷火龙 3D HOME 高清立绘 360° 星盘预览 */
-  const handlePreviewCharizard3dCard = () => {
-    const charizard = TAG_BY_ID[CHARIZARD_TAG_ID];
-    if (!charizard) return;
-    soundEngine.playClick();
-    setPreviewCardTag(charizard);
   };
 
   const previewTop3 = useMemo(() => {
@@ -177,16 +249,20 @@ export function App() {
   const isStarterOpen = save.starterClaimed === false;
   const isActionMode = screen === 'battle' || screen === 'grass_explore';
 
-  const shellLedMode: 'idle' | 'battle' | 'fever' = isStarterOpen
-    ? 'fever'
-    : isActionMode
-    ? cabinetSignal.ledMode
-    : 'idle';
+  const shellLedMode: 'idle' | 'battle' | 'fever' =
+    isStarterOpen || Boolean(luckyDispense) || luckyCoinState === 'holding'
+      ? 'fever'
+      : isActionMode
+      ? cabinetSignal.ledMode
+      : 'idle';
 
   const shellButtonsHot = isActionMode ? cabinetSignal.buttonsHot : screen === 'title' && !isStarterOpen;
-  const shellDispenserGlowing = isStarterOpen || (isActionMode && cabinetSignal.dispenserGlowing);
+  const shellDispenserGlowing =
+    isStarterOpen || Boolean(luckyDispense) || (isActionMode && cabinetSignal.dispenserGlowing);
 
-  const shellDeckPrompt = isStarterOpen
+  const shellDeckPrompt = luckyCoinState === 'holding'
+    ? '★ 投入幸运硬币领取明星卡带 ★'
+    : isStarterOpen
     ? '★ 出卡口赠送初始 4★/3★/2★ ★'
     : isActionMode
     ? cabinetSignal.deckPrompt
@@ -204,6 +280,10 @@ export function App() {
       buttonsHot={shellButtonsHot}
       dispenserGlowing={shellDispenserGlowing}
       deckPrompt={shellDeckPrompt}
+      luckyCoinVisible={luckyCoinState === 'on_back'}
+      hasLuckyCoin={luckyCoinState === 'holding'}
+      luckySubtitle={luckySubtitle}
+      onPickupLuckyCoin={handlePickupLuckyCoin}
       onInsertCoin={handleInsertCoin}
       onOpenBinder={handleOpenBinder}
     >
@@ -214,7 +294,6 @@ export function App() {
           onStartBattle={(area, team) => {
             setActiveArea(area);
             setActiveTeam(team);
-            setForcedBossTagId(undefined);
             setScreen('battle');
           }}
         />
@@ -226,14 +305,11 @@ export function App() {
           teamTags={activeTeam}
           pityCounter={save.pityCounter}
           discoveredTagIds={save.discoveredTagIds}
-          forcedBossTagId={forcedBossTagId}
+          initialUse3dModel
           onRecordCatch={handleRecordCatch}
           onRecordEscape={handleRecordBattleEscape}
           onCabinetSignal={setCabinetSignal}
-          onExit={() => {
-            setForcedBossTagId(undefined);
-            setScreen('title');
-          }}
+          onExit={() => setScreen('title')}
         />
       )}
 
@@ -252,57 +328,63 @@ export function App() {
         <TagBinder
           save={save}
           onBack={() => setScreen('title')}
-          onGrantTrialPack={handleGrantTrialPack}
           onResetSave={handleResetSave}
         />
       )}
 
-      {/* ==================== 游艺机主屏：晴空绿地双模式选择主界面 ==================== */}
+      {/* ==================== 游艺机主屏：统一明耀之星视觉系统的双模式主界面 ==================== */}
       {screen === 'title' && (
         <div
-          className="relative h-full w-full flex flex-col items-center justify-between overflow-y-auto overflow-x-hidden px-3 py-2.5"
+          className="relative h-full w-full flex flex-col items-center justify-between overflow-hidden px-3 py-3"
           style={{
-            background: 'linear-gradient(180deg, #0284c7 0%, #38bdf8 46%, #7dd3fc 66%, #22c55e 100%)',
+            background:
+              'radial-gradient(circle at 50% 24%, rgba(56, 189, 248, 0.42), rgba(14, 116, 144, 0.28) 38%, rgba(9, 14, 28, 0.98) 78%)',
           }}
         >
-          <div className="pointer-events-none absolute inset-0 crt-scanlines" />
-          {/* 碧绿弧形草地舞台 */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[48%] bg-gradient-to-b from-lime-400 via-emerald-500 to-green-700 rounded-t-[45%] scale-x-125 shadow-[0_-6px_20px_rgba(255,255,255,0.35)]" />
+          <div className="pointer-events-none absolute inset-0 crt-scanlines opacity-55" />
+          {/* 底部明耀竞技场发光舞台圆台 */}
+          <div
+            className="pointer-events-none absolute inset-x-[-18%] bottom-[-6%] h-[46%] rounded-t-[50%] border-t border-cyan-300/30"
+            style={{
+              background:
+                'radial-gradient(ellipse at 50% 18%, rgba(34, 197, 94, 0.48), rgba(6, 78, 59, 0.72) 55%, rgba(2, 6, 23, 0.98) 100%)',
+            }}
+          />
 
-          {/* 上半实拍同款：晴空蓝卡 + 游戏币余额 */}
-          <div className="relative z-10 w-full rounded-2xl bg-gradient-to-br from-sky-300 via-cyan-200 to-sky-400 border-[2.5px] border-neutral-900 shadow-[0_4px_0_rgba(15,23,42,0.35)] px-3 py-2 flex items-center justify-between overflow-hidden">
-            <div className="pointer-events-none absolute inset-0 meza-halftone opacity-40" />
-            <div className="relative z-10 text-left">
-              <div className="flex items-center gap-1.5">
-                <span className="px-1.5 py-0.5 rounded bg-yellow-300 border border-neutral-900 text-[9px] font-black text-neutral-950">
+          {/* 顶部训练家状态卡片（统一黑曜石玻璃语言 + tabular-nums） */}
+          <div className="relative z-10 w-full rounded-2xl meza-glass-card px-3 py-2.5 flex items-center justify-between gap-2">
+            <div className="min-w-0 text-left">
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <span className="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black tabular-nums">
                   图鉴 {save.discoveredTagIds.length}/{TAG_CATALOG.length}
                 </span>
-                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-slate-900 text-amber-300 text-[9px] font-black">
-                  <Coins className="w-2.5 h-2.5" />
-                  游戏币 {save.coins}
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-800/95 border border-amber-300/40 text-amber-200 text-[10px] font-black tabular-nums">
+                  <Coins className="w-3 h-3 text-amber-300" />
+                  {save.coins} 币
                 </span>
               </div>
-              <div className="text-sm font-black text-neutral-950 leading-tight mt-1 drop-shadow-[0_1px_0_#ffffff]">
-                选择模式 · 开始冒险！
-              </div>
-              <div className="text-[9px] font-bold text-slate-900/80">
-                战斗失败抓宠 +1 币 · 探草 {GRASS_EXPLORE_COST} 币直接抓
-              </div>
+              <h1 className="text-[15px] font-black text-white leading-snug mt-1.5 tracking-tight">
+                选择模式，开启明耀对战
+              </h1>
+              <p className="text-[11px] text-slate-300 leading-tight mt-0.5">
+                战败抓宠 +1 币，探草 {GRASS_EXPLORE_COST} 币直接捕获
+              </p>
             </div>
             <img
-              src={assetUrl('/assets/artwork/25.png')}
+              src={assetUrl('/assets/artwork-3d/25.png')}
               alt="皮卡丘"
               draggable={false}
-              className="relative z-10 w-14 h-14 object-contain meza-sticker-outline-sm shrink-0"
+              className="w-14 h-14 object-contain drop-shadow-[0_6px_12px_rgba(250,204,21,0.35)] shrink-0"
             />
           </div>
 
-          {/* 中央：当前 3 只主力动态像素精灵站台 */}
-          <div className="relative z-10 flex items-end justify-center gap-3 my-auto py-1">
+          {/* 中央：当前 3 只主力宝可梦竞技台 */}
+          <div className="relative z-10 flex items-end justify-center gap-3 my-auto py-2">
+            <div className="pointer-events-none absolute bottom-1 w-56 h-7 rounded-full bg-cyan-400/20 blur-lg" />
             {previewTop3.map((tag, idx) => (
               <div
                 key={`${tag.tagId}_${idx}`}
-                className={`flex flex-col items-center ${idx === 0 ? 'scale-110 z-10' : 'scale-95 opacity-95'}`}
+                className={`relative flex flex-col items-center ${idx === 0 ? 'scale-110 z-10' : 'scale-95 opacity-95'}`}
               >
                 <img
                   src={tag.frontSprite}
@@ -310,20 +392,21 @@ export function App() {
                   draggable={false}
                   className={`${
                     tag.frontSprite.includes('/sprites-3d/')
-                      ? 'h-20 sm:h-22 sprite-3d'
-                      : 'h-16 sm:h-18 pixel-art'
-                  } object-contain drop-shadow-[0_6px_8px_rgba(0,0,0,0.45)]`}
+                      ? 'h-20 sprite-3d'
+                      : 'h-16 pixel-art'
+                  } object-contain drop-shadow-[0_8px_10px_rgba(0,0,0,0.65)]`}
                 />
-                <span className="mt-0.5 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-slate-950/85 border border-amber-300/70 text-[9px] font-black text-amber-200">
-                  {tag.name}
+                <span className="mt-1 inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-slate-950/90 border border-white/20 text-[10px] font-bold text-slate-100 shadow">
+                  <span className="max-w-[66px] truncate">{tag.name}</span>
+                  <span className="text-amber-300 tabular-nums ml-0.5">{tag.rarity}</span>
                   <Star className="w-2.5 h-2.5 fill-amber-300 text-amber-300" />
                 </span>
               </div>
             ))}
           </div>
 
-          {/* 底部两大核心模式选择：野外战斗 & 野外探草（8游戏币）+ 图鉴 */}
-          <div className="relative z-10 w-full space-y-1.5">
+          {/* 底部核心操作区（清晰主次层级 + 触控友好高度） */}
+          <div className="relative z-10 w-full space-y-2">
             <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
@@ -331,13 +414,13 @@ export function App() {
                   soundEngine.playCoinInsert();
                   setScreen('area_select');
                 }}
-                className="arcade-btn py-2.5 px-2 rounded-2xl bg-gradient-to-b from-rose-400 via-pink-500 to-rose-600 border-2 border-white text-white shadow-[0_5px_14px_rgba(244,63,94,0.55)] flex flex-col items-center justify-center cursor-pointer"
+                className="arcade-btn min-h-[58px] py-2.5 px-2.5 rounded-2xl bg-gradient-to-b from-rose-500 to-red-600 border border-rose-200/70 text-white shadow-[0_6px_18px_rgba(225,29,72,0.45)] flex flex-col items-center justify-center cursor-pointer"
               >
-                <span className="flex items-center gap-1 text-sm font-black tracking-wide">
+                <span className="flex items-center gap-1.5 text-sm font-black tracking-wide">
                   <Swords className="w-4 h-4" />
                   野外战斗
                 </span>
-                <span className="text-[9px] font-bold text-pink-100 mt-0.5">
+                <span className="text-[10px] font-medium text-rose-100 mt-0.5">
                   胜后抓宠 · 失败 +1 币
                 </span>
               </button>
@@ -348,35 +431,15 @@ export function App() {
                   soundEngine.playClick();
                   setScreen('grass_explore');
                 }}
-                className="arcade-btn py-2.5 px-2 rounded-2xl bg-gradient-to-b from-amber-300 via-yellow-400 to-orange-500 border-2 border-white text-slate-950 shadow-[0_5px_14px_rgba(245,158,11,0.5)] flex flex-col items-center justify-center cursor-pointer"
+                className="arcade-btn min-h-[58px] py-2.5 px-2.5 rounded-2xl bg-gradient-to-b from-amber-300 to-amber-500 border border-yellow-100/80 text-slate-950 shadow-[0_6px_18px_rgba(245,158,11,0.4)] flex flex-col items-center justify-center cursor-pointer"
               >
-                <span className="flex items-center gap-1 text-sm font-black tracking-wide">
+                <span className="flex items-center gap-1.5 text-sm font-black tracking-wide">
                   <Trees className="w-4 h-4" />
                   野外探草
                 </span>
-                <span className="text-[9px] font-black text-amber-950 mt-0.5">
-                  花 {GRASS_EXPLORE_COST} 游戏币随机抓宠
+                <span className="text-[10px] font-bold text-amber-950/90 mt-0.5">
+                  {GRASS_EXPLORE_COST} 币随机捕获
                 </span>
-              </button>
-            </div>
-
-            {/* 方案 2 实机预览快捷入口：喷火龙 3D 动图实战 & HOME 3D 星盘 */}
-            <div className="grid grid-cols-2 gap-1.5">
-              <button
-                type="button"
-                onClick={handleStartCharizard3dBattle}
-                className="arcade-btn py-1.5 px-2 rounded-xl font-black text-[11px] text-white bg-gradient-to-r from-orange-600 via-red-500 to-amber-500 border border-amber-200/80 shadow-[0_3px_10px_rgba(249,115,22,0.5)] flex items-center justify-center gap-1 cursor-pointer"
-              >
-                <Flame className="w-3.5 h-3.5 text-yellow-200 shrink-0" />
-                喷火龙 3D 实战预览
-              </button>
-              <button
-                type="button"
-                onClick={handlePreviewCharizard3dCard}
-                className="arcade-btn py-1.5 px-2 rounded-xl font-black text-[11px] text-amber-100 bg-gradient-to-r from-slate-900 via-zinc-800 to-slate-900 border border-amber-300/70 shadow-[0_3px_10px_rgba(15,23,42,0.5)] flex items-center justify-center gap-1 cursor-pointer"
-              >
-                <Sparkles className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-                喷火龙 3D 星盘
               </button>
             </div>
 
@@ -386,10 +449,13 @@ export function App() {
                 soundEngine.playClick();
                 setScreen('binder');
               }}
-              className="arcade-btn w-full py-1.5 rounded-xl font-black text-xs text-white bg-slate-950/85 hover:bg-slate-900 border border-white/60 flex items-center justify-center gap-1.5 cursor-pointer"
+              className="arcade-btn w-full min-h-[40px] py-2 px-3 rounded-xl font-bold text-xs text-slate-100 bg-slate-950/90 hover:bg-slate-900 border border-white/20 flex items-center justify-center gap-2 cursor-pointer tabular-nums"
             >
-              <BookOpen className="w-3.5 h-3.5 text-cyan-300" />
-              200 宠正态图鉴 & 实体星盘册 ({save.discoveredTagIds.length}/{TAG_CATALOG.length})
+              <BookOpen className="w-4 h-4 text-cyan-300" />
+              <span>明耀之星 1-3弹图鉴 & 星盘册</span>
+              <span className="px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-200 text-[10px] font-black">
+                {save.discoveredTagIds.length}/{TAG_CATALOG.length}
+              </span>
             </button>
           </div>
         </div>
@@ -400,47 +466,67 @@ export function App() {
         <StarterPackModal starterOwned={save.ownedTags} onClaim={handleClaimStarter} />
       )}
 
-      {/* 喷火龙方案 2：HOME 3D 高清立绘 360° 实体星盘预览弹窗 */}
-      {previewCardTag &&
+      {/* 幸运硬币彩蛋：出卡机掉落 6★ 明耀之星明星卡带演出弹窗 */}
+      {luckyDispense && (
+        <DispenseModal
+          tag={luckyDispense.tag}
+          owned={luckyDispense.owned}
+          isNew={luckyDispense.isNew}
+          discoveredCount={save.discoveredTagIds.length}
+          totalCatalogCount={TAG_CATALOG.length}
+          customDropBanner="★ 幸运硬币生效！出卡口正在掉落明星卡带 ★"
+          onConfirm={() => {
+            const name = luckyDispense.tag.name;
+            setLuckyDispense(null);
+            showToast(`已收下幸运明星卡带【${name} (6★)】！`);
+          }}
+        />
+      )}
+
+      {/* 按 Tab 呼出的隐藏后门指令台（输入 give me all 开启全部图鉴） */}
+      {cheatOpen &&
         createPortal(
           <div
-            className="fixed inset-0 z-[999] flex flex-col items-center justify-center bg-slate-950/92 backdrop-blur-md p-4"
-            onClick={() => setPreviewCardTag(null)}
+            className="fixed inset-0 z-[1000] flex items-start justify-center pt-16 bg-slate-950/60 backdrop-blur-xs px-4"
+            onClick={() => setCheatOpen(false)}
           >
-            <div
-              className="relative flex flex-col items-center gap-3 max-w-md w-full"
+            <form
+              onSubmit={handleCheatSubmit}
               onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-md rounded-2xl bg-slate-950/96 border border-cyan-400/50 shadow-[0_20px_50px_rgba(0,0,0,0.85)] p-3 space-y-2"
             >
-              <div className="w-full flex items-center justify-between px-2">
-                <div className="flex items-center gap-1.5">
-                  <span className="px-2 py-0.5 rounded-full bg-orange-500/20 border border-orange-400/60 text-[11px] font-black text-orange-200">
-                    方案 2 · HOME 3D 高清星盘
-                  </span>
-                </div>
+              <div className="flex items-center justify-between text-[11px] font-mono text-cyan-300">
+                <span className="flex items-center gap-1.5 font-bold">
+                  <Terminal className="w-3.5 h-3.5" />
+                  DEV CONSOLE
+                </span>
+                <span className="text-slate-400">Enter 执行 · Tab / Esc 关闭</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <input
+                  ref={cheatInputRef}
+                  type="text"
+                  value={cheatInput}
+                  onChange={(e) => {
+                    setCheatInput(e.target.value);
+                    if (cheatFeedback) setCheatFeedback(null);
+                  }}
+                  placeholder="输入控制台指令..."
+                  autoComplete="off"
+                  spellCheck={false}
+                  className="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 font-mono text-sm text-emerald-300 placeholder:text-slate-500 focus:outline-none focus:border-cyan-400"
+                />
                 <button
-                  type="button"
-                  onClick={() => setPreviewCardTag(null)}
-                  className="p-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-white cursor-pointer"
-                  aria-label="关闭预览"
+                  type="submit"
+                  className="px-3.5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-black cursor-pointer transition-colors"
                 >
-                  <X className="w-4 h-4" />
+                  执行
                 </button>
               </div>
-
-              <MezaTagCard tag={previewCardTag} mode="showcase" serialNo="3D-PREVIEW" />
-
-              <button
-                type="button"
-                onClick={() => {
-                  setPreviewCardTag(null);
-                  handleStartCharizard3dBattle();
-                }}
-                className="arcade-btn px-5 py-2 rounded-2xl bg-gradient-to-r from-orange-500 via-red-500 to-amber-500 border-2 border-white text-xs font-black text-white shadow-xl flex items-center gap-1.5 cursor-pointer"
-              >
-                <Flame className="w-4 h-4" />
-                立刻进入喷火龙 3D 实战舞台 →
-              </button>
-            </div>
+              {cheatFeedback && (
+                <div className="text-[11px] font-mono text-rose-400 px-1">{cheatFeedback}</div>
+              )}
+            </form>
           </div>,
           document.body
         )}

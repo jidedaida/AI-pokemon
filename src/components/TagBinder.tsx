@@ -1,30 +1,42 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowLeft, BookOpen, Gift, Layers, RotateCcw, Search, Star, X } from 'lucide-react';
-import { TAG_BY_ID, TAG_CATALOG } from '../data/tags';
+import { ArrowLeft, BookOpen, Box, Layers, RotateCcw, Search, Sparkles, Star, X } from 'lucide-react';
+import { MEZASTAR_SUPERSTAR_TAGS, TAG_BY_ID, TAG_CATALOG } from '../data/tags';
 import { soundEngine } from '../engine/sound';
 import type { OwnedTag, TagDef, TagRarity, TrainerSave } from '../types/game';
 import { MezaTagCard } from './MezaTagCard';
+import { Pokemon3DViewer } from './Pokemon3DViewer';
 
 interface TagBinderProps {
   save: TrainerSave;
   onBack: () => void;
-  onGrantTrialPack: () => void;
   onResetSave: () => void;
 }
 
-type RarityFilter = 'all' | 'owned' | TagRarity;
+type RarityFilter = 'all' | 'superstar' | 'vol1' | 'vol2' | 'vol3' | 'owned' | TagRarity;
 
 export const TagBinder: React.FC<TagBinderProps> = ({
   save,
   onBack,
-  onGrantTrialPack,
   onResetSave,
 }) => {
   const [tab, setTab] = useState<'inventory' | 'pokedex'>('pokedex');
   const [query, setQuery] = useState('');
-  const [rarityFilter, setRarityFilter] = useState<RarityFilter>('all');
+  const [rarityFilter, setRarityFilter] = useState<RarityFilter>('superstar');
   const [inspectItem, setInspectItem] = useState<{ tag: TagDef; owned?: OwnedTag } | null>(null);
+  const [inspectMode, setInspectMode] = useState<'card' | 'glb'>('card');
+
+  useEffect(() => {
+    if (!inspectItem) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setInspectItem(null);
+        setInspectMode('card');
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [inspectItem]);
 
   const discoveredSet = useMemo(() => new Set(save.discoveredTagIds), [save.discoveredTagIds]);
 
@@ -34,6 +46,10 @@ export const TagBinder: React.FC<TagBinderProps> = ({
       .filter((o) => {
         const t = TAG_BY_ID[o.tagId];
         if (!t) return false;
+        if (rarityFilter === 'superstar' && !t.isOfficialSuperstar) return false;
+        if (rarityFilter === 'vol1' && t.officialSeriesVol !== 1) return false;
+        if (rarityFilter === 'vol2' && t.officialSeriesVol !== 2) return false;
+        if (rarityFilter === 'vol3' && t.officialSeriesVol !== 3) return false;
         if (typeof rarityFilter === 'number' && t.rarity !== rarityFilter) return false;
         if (q) {
           return (
@@ -57,8 +73,15 @@ export const TagBinder: React.FC<TagBinderProps> = ({
 
   const filteredPokedex = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return TAG_CATALOG.filter((t) => {
+    const source =
+      rarityFilter === 'superstar' || rarityFilter === 'vol1' || rarityFilter === 'vol2' || rarityFilter === 'vol3'
+        ? MEZASTAR_SUPERSTAR_TAGS
+        : TAG_CATALOG;
+    return source.filter((t) => {
       if (rarityFilter === 'owned' && !discoveredSet.has(t.tagId)) return false;
+      if (rarityFilter === 'vol1' && t.officialSeriesVol !== 1) return false;
+      if (rarityFilter === 'vol2' && t.officialSeriesVol !== 2) return false;
+      if (rarityFilter === 'vol3' && t.officialSeriesVol !== 3) return false;
       if (typeof rarityFilter === 'number' && t.rarity !== rarityFilter) return false;
       if (q) {
         return (
@@ -74,26 +97,24 @@ export const TagBinder: React.FC<TagBinderProps> = ({
 
   return (
     <div className="h-full w-full flex flex-col bg-gradient-to-b from-slate-900 via-slate-950 to-black overflow-hidden">
-      {/* 顶部栏 */}
-      <div className="flex items-center justify-between px-3 py-2 bg-slate-950/85 border-b border-white/10 gap-2">
+      {/* 统一多屏顶部导航栏 */}
+      <div className="meza-screen-topbar shrink-0 flex items-center justify-between px-2.5 gap-2">
         <button
           type="button"
           onClick={() => {
             soundEngine.playClick();
             onBack();
           }}
-          className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white cursor-pointer shrink-0"
+          className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-white/10 text-xs font-bold text-slate-100 cursor-pointer shrink-0 transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           返回
         </button>
 
         <div className="text-center min-w-0">
-          <div className="text-xs sm:text-sm font-black text-white truncate">
-            宝可梦星盘图鉴 & 收纳册（共 {TAG_CATALOG.length} 只热门宝可梦）
-          </div>
-          <div className="text-[10px] text-amber-300 font-mono">
-            已收录 {save.discoveredTagIds.length}/{TAG_CATALOG.length} · 库存 {save.ownedTags.length} 枚
+          <div className="text-xs font-black text-white truncate">明耀之星图鉴</div>
+          <div className="text-[10px] text-amber-300 font-mono tabular-nums leading-none mt-0.5">
+            {save.discoveredTagIds.length}/{TAG_CATALOG.length} · 库存 {save.ownedTags.length}
           </div>
         </div>
 
@@ -101,24 +122,13 @@ export const TagBinder: React.FC<TagBinderProps> = ({
           <button
             type="button"
             onClick={() => {
-              soundEngine.playDispenseTag();
-              onGrantTrialPack();
-            }}
-            className="flex items-center gap-1 px-2 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-fuchsia-500 text-slate-950 text-[11px] font-black cursor-pointer"
-            title="领取 6★ 传说黑盘体验包"
-          >
-            <Gift className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">6★体验包</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => {
               if (window.confirm('重置存档并重新随机领取【4★ + 3★ + 2★ 初始星盘与 8 游戏币】吗？')) {
                 onResetSave();
               }
             }}
-            className="p-1.5 rounded-xl bg-slate-800 hover:bg-rose-600/80 text-slate-300 cursor-pointer"
-            title="重置并重新随机领取 4★ + 3★ + 2★ 初始星盘"
+            className="p-1.5 rounded-lg bg-slate-800/90 hover:bg-rose-600/80 border border-white/10 text-slate-200 cursor-pointer transition-colors"
+            title="重置存档"
+            aria-label="重置存档"
           >
             <RotateCcw className="w-3.5 h-3.5" />
           </button>
@@ -163,25 +173,39 @@ export const TagBinder: React.FC<TagBinderProps> = ({
         {/* 搜索框 + 筛选胶囊（修长竖屏上下双行更宽敞） */}
         <div className="flex flex-col gap-1.5">
           <div className="relative w-full">
-            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="搜索宝可梦名称 / 编号（如 喷火龙、庞岩怪、故勒顿）..."
-              className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-400"
+              placeholder="搜索名称或编号（喷火龙、1-1-001）"
+              className="w-full pl-8 pr-8 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder:text-slate-400 focus:outline-none focus:border-cyan-400"
             />
+            {query && (
+              <button
+                type="button"
+                onClick={() => setQuery('')}
+                className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 rounded-full text-slate-400 hover:text-white cursor-pointer"
+                aria-label="清空搜索"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
           </div>
 
           <div className="flex items-center gap-1 overflow-x-auto pb-0.5">
             {(
               [
-                { id: 'all', label: `全部(${TAG_CATALOG.length})` },
-                { id: 6, label: '6★(24)' },
-                { id: 5, label: '5★(48)' },
-                { id: 4, label: '4★(56)' },
-                { id: 3, label: '3★(48)' },
-                { id: 2, label: '2★(24)' },
+                { id: 'superstar' as const, label: `★明耀1-3弹(${MEZASTAR_SUPERSTAR_TAGS.length})` },
+                { id: 'vol1' as const, label: '第1弹(10)' },
+                { id: 'vol2' as const, label: '第2弹(10)' },
+                { id: 'vol3' as const, label: '第3弹(10)' },
+                { id: 'all' as const, label: `全部(${TAG_CATALOG.length})` },
+                { id: 6 as const, label: `6★(${TAG_CATALOG.filter((t) => t.rarity === 6).length})` },
+                { id: 5 as const, label: `5★(${TAG_CATALOG.filter((t) => t.rarity === 5).length})` },
+                { id: 4 as const, label: `4★(${TAG_CATALOG.filter((t) => t.rarity === 4).length})` },
+                { id: 3 as const, label: `3★(${TAG_CATALOG.filter((t) => t.rarity === 3).length})` },
+                { id: 2 as const, label: `2★(${TAG_CATALOG.filter((t) => t.rarity === 2).length})` },
                 ...(tab === 'pokedex' ? [{ id: 'owned' as const, label: '已拥有' }] : []),
               ] as { id: RarityFilter; label: string }[]
             ).map((opt) => (
@@ -286,24 +310,74 @@ export const TagBinder: React.FC<TagBinderProps> = ({
         )}
       </div>
 
-      {/* 3D 全息星盘 360° 自由旋转赏玩弹窗（Portal 渲染至顶层，永不被机身遮挡） */}
+      {/* 3D 全息星盘 & 真 3D (.glb) 自由旋转赏玩弹窗 */}
       {inspectItem &&
         createPortal(
-          <div className="fixed inset-0 z-[999] flex flex-col items-center justify-center bg-slate-950/92 backdrop-blur-md p-4 overflow-y-auto">
+          <div
+            className="fixed inset-0 z-[999] flex flex-col items-center justify-center bg-slate-950/92 backdrop-blur-md p-4 overflow-y-auto"
+            onClick={() => {
+              setInspectItem(null);
+              setInspectMode('card');
+            }}
+          >
             <button
               type="button"
-              onClick={() => setInspectItem(null)}
+              onClick={(e) => {
+                e.stopPropagation();
+                setInspectItem(null);
+                setInspectMode('card');
+              }}
               className="fixed top-4 right-4 z-[1000] flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-slate-800/95 hover:bg-slate-700 border border-white/15 text-xs font-bold text-white cursor-pointer shadow-lg"
             >
               <X className="w-4 h-4" />
               关闭展示
             </button>
-            <div className="relative flex flex-col items-center">
-              <MezaTagCard
-                tag={inspectItem.tag}
-                mode="showcase"
-                serialNo={inspectItem.owned?.serialNo}
-              />
+            <div
+              className="relative flex flex-col items-center gap-3 w-full max-w-md"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {inspectItem.tag.model3d && (
+                <div className="flex items-center gap-1 bg-slate-900/95 p-1 rounded-xl border border-white/15">
+                  <button
+                    type="button"
+                    onClick={() => setInspectMode('card')}
+                    className={`px-3 py-1 rounded-lg text-xs font-black flex items-center gap-1 cursor-pointer ${
+                      inspectMode === 'card' ? 'bg-amber-400 text-slate-950' : 'text-slate-300'
+                    }`}
+                  >
+                    <Sparkles className="w-3.5 h-3.5" />
+                    官方 360° 星盘
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setInspectMode('glb')}
+                    className={`px-3 py-1 rounded-lg text-xs font-black flex items-center gap-1 cursor-pointer ${
+                      inspectMode === 'glb' ? 'bg-cyan-400 text-slate-950' : 'text-slate-300'
+                    }`}
+                  >
+                    <Box className="w-3.5 h-3.5" />
+                    真 3D 模型 (.glb)
+                  </button>
+                </div>
+              )}
+
+              {inspectMode === 'glb' && inspectItem.tag.model3d ? (
+                <div className="w-full h-[340px] rounded-3xl bg-gradient-to-b from-slate-900 to-black border-2 border-cyan-400/50 overflow-hidden p-2">
+                  <Pokemon3DViewer
+                    modelUrl={inspectItem.tag.model3d}
+                    preset="showcase"
+                    interactive
+                    autoRotate
+                    className="w-full h-full cursor-grab active:cursor-grabbing"
+                  />
+                </div>
+              ) : (
+                <MezaTagCard
+                  tag={inspectItem.tag}
+                  mode="showcase"
+                  serialNo={inspectItem.owned?.serialNo}
+                />
+              )}
             </div>
           </div>,
           document.body

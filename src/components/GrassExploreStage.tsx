@@ -175,27 +175,27 @@ export const GrassExploreStage: React.FC<GrassExploreStageProps> = ({
     >
       <ParticleCanvas burst={vfxBurst} />
 
-      {/* 顶部栏 */}
-      <div className="relative z-20 flex items-center justify-between px-3 py-2 bg-slate-950/75 backdrop-blur-sm border-b border-white/15">
+      {/* 统一多屏顶部导航栏 */}
+      <div className="meza-screen-topbar relative z-20 shrink-0 flex items-center justify-between px-2.5 gap-2">
         <button
           type="button"
           onClick={() => {
             soundEngine.playClick();
             onBack();
           }}
-          className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white cursor-pointer"
+          className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-white/10 text-xs font-bold text-slate-100 cursor-pointer transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           返回
         </button>
 
-        <div className="flex items-center gap-1 text-xs sm:text-sm font-black text-emerald-300">
-          <Trees className="w-4 h-4" />
+        <div className="flex items-center gap-1.5 text-xs font-black text-emerald-300">
+          <Trees className="w-3.5 h-3.5" />
           <span>野外探草</span>
         </div>
 
-        <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-xs font-black shadow">
-          <Coins className="w-3.5 h-3.5" />
+        <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black shadow tabular-nums">
+          <Coins className="w-3 h-3" />
           <span>{coins} 币</span>
         </div>
       </div>
@@ -204,12 +204,12 @@ export const GrassExploreStage: React.FC<GrassExploreStageProps> = ({
       <div className="relative z-10 flex-1 min-h-0 flex flex-col items-center justify-center px-3 py-2">
         {phase === 'choose_bush' && (
           <div className="w-full max-w-sm flex flex-col items-center text-center gap-3">
-            <div className="px-3.5 py-1.5 rounded-2xl bg-slate-950/80 border border-emerald-300/60 shadow-lg">
+            <div className="px-3.5 py-2 rounded-2xl meza-glass-card">
               <div className="text-sm font-black text-white">
-                花费 <span className="text-amber-300">{GRASS_EXPLORE_COST} 游戏币</span> 探索神秘草丛！
+                花费 <span className="text-amber-300 tabular-nums">{GRASS_EXPLORE_COST} 游戏币</span> 探索神秘草丛
               </div>
-              <div className="text-[10px] text-emerald-200 mt-0.5">
-                200 只正态分布宝可梦随机现身 · 直接投球判定收服！
+              <div className="text-[11px] text-emerald-200 mt-0.5">
+                {TAG_CATALOG.length} 只宝可梦随机现身（含明耀之星前三弹明星）
               </div>
             </div>
 

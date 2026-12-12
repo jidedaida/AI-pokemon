@@ -2,6 +2,7 @@ import type { AreaDef, BallDef, BallType, MoveDef, PokemonType, SpecialMechanic,
 import { assetUrl } from '../utils/assetUrl';
 import rawPokemon200 from './pokemon200.json';
 import { ASSET_MANIFEST } from './assetManifest';
+import { MEZASTAR_VOL1_TO_3_SUPERSTARS, type OfficialMezastarSuperstar } from './mezastarSuperstars';
 
 interface RawPokemonEntry {
   id: number;
@@ -66,10 +67,64 @@ function getSeriesByIndex(idx: number): { series: string; setPrefix: string } {
   return { series: '第3弹 · 传说篇', setPrefix: '3-1' };
 }
 
-/** 200 只热门宝可梦全图鉴（严格正态分布：2★:24 / 3★:48 / 4★:56 / 5★:48 / 6★:24） */
-export const TAG_CATALOG: TagDef[] = (rawPokemon200 as RawPokemonEntry[]).map((raw, index) => {
-  const rarity = raw.rarity as TagRarity;
+const SUPERSTAR_BY_SPECIES = new Map<number, OfficialMezastarSuperstar>(
+  MEZASTAR_VOL1_TO_3_SUPERSTARS.map((s) => [s.speciesId, s])
+);
+
+function buildSuperstarTag(tagId: string, official: OfficialMezastarSuperstar): TagDef {
+  const asset = ASSET_MANIFEST[official.speciesId];
+  const [hp, atk, spAtk, def, spDef, spd] = official.stats;
+  const moveType = official.move[1];
+  return {
+    tagId,
+    arcadeCode: official.arcadeCode,
+    series: official.series,
+    shellType: 'black',
+    speciesId: official.speciesId,
+    name: official.name,
+    enName: official.enName,
+    rarity: 6,
+    energy: official.energy,
+    types: official.types,
+    hp,
+    atk,
+    spAtk,
+    def,
+    spDef,
+    spd,
+    move: {
+      name: official.move[0],
+      type: moveType,
+      category: official.move[2],
+      power: official.move[3],
+      vfx: typeToVfx(moveType),
+    },
+    mechanic: official.mechanic,
+    mechanicLabel: official.mechanicLabel,
+    rouletteSlots: getRouletteSlots(6),
+    frontSprite: assetUrl(asset?.front ?? `/assets/sprites/front/${official.speciesId}.gif`),
+    backSprite: assetUrl(asset?.back ?? `/assets/sprites/back/${official.speciesId}.gif`),
+    artwork: assetUrl(asset?.artwork ?? `/assets/artwork-3d/${official.speciesId}.png`),
+    model3d: asset?.model3d ? assetUrl(asset.model3d) : undefined,
+    cry: assetUrl(asset?.cry ?? `/assets/cries/${official.speciesId}.ogg`),
+    description: `《宝可梦明耀之星》${official.series} 官方 6★ 明星宝可梦（${official.arcadeCode}），专属招式「${official.move[0]}」。`,
+    isOfficialSuperstar: true,
+    officialSeriesVol: official.vol,
+  };
+}
+
+/** 203 只热门宝可梦全图鉴（完整收录《宝可梦明耀之星》星光第1-3弹 30 只官方 6★ 明星宝可梦） */
+const baseMappedCatalog: TagDef[] = (rawPokemon200 as RawPokemonEntry[]).map((raw, index) => {
   const numStr = String(index + 1).padStart(3, '0');
+  const tagId = `PK-${numStr}`;
+
+  // 若属于《宝可梦明耀之星》前三弹官方明星宝可梦，直接采用官方黑盘 6★ 设定
+  const official = SUPERSTAR_BY_SPECIES.get(raw.id);
+  if (official) {
+    return buildSuperstarTag(tagId, official);
+  }
+
+  const rarity = raw.rarity as TagRarity;
   const { series, setPrefix } = getSeriesByIndex(index);
   const moveType = raw.move[1] as PokemonType;
   const asset = ASSET_MANIFEST[raw.id];
@@ -77,7 +132,7 @@ export const TAG_CATALOG: TagDef[] = (rawPokemon200 as RawPokemonEntry[]).map((r
   const [hp, atk, spAtk, def, spDef, spd] = raw.stats;
 
   return {
-    tagId: `PK-${numStr}`,
+    tagId,
     arcadeCode: `${setPrefix}-${numStr} SC`,
     series,
     shellType: getShellByRarity(rarity),
@@ -106,10 +161,23 @@ export const TAG_CATALOG: TagDef[] = (rawPokemon200 as RawPokemonEntry[]).map((r
     frontSprite: assetUrl(asset?.front ?? `/assets/sprites/front/${raw.id}.gif`),
     backSprite: assetUrl(asset?.back ?? `/assets/sprites/back/${raw.id}.gif`),
     artwork: assetUrl(asset?.artwork ?? `/assets/artwork/${raw.id}.png`),
+    model3d: asset?.model3d ? assetUrl(asset.model3d) : undefined,
     cry: assetUrl(asset?.cry ?? `/assets/cries/${raw.id}.ogg`),
     description: `${raw.name}（全国图鉴 #${String(raw.id).padStart(3, '0')}），擅长招式「${raw.move[0]}」。`,
   };
 });
+
+// 追加原 200 图鉴中缺失的前三弹明星宝可梦（#784 杖尾鳞甲龙 / #647 凯路迪欧 / #861 长毛巨魔）
+const existingSpecies = new Set(baseMappedCatalog.map((t) => t.speciesId));
+const extraSuperstarTags: TagDef[] = MEZASTAR_VOL1_TO_3_SUPERSTARS
+  .filter((s) => !existingSpecies.has(s.speciesId))
+  .map((s, idx) => buildSuperstarTag(`PK-${String(baseMappedCatalog.length + idx + 1).padStart(3, '0')}`, s));
+
+export const TAG_CATALOG: TagDef[] = [...baseMappedCatalog, ...extraSuperstarTags];
+
+export const MEZASTAR_SUPERSTAR_TAGS: TagDef[] = TAG_CATALOG
+  .filter((t) => t.isOfficialSuperstar)
+  .sort((a, b) => a.arcadeCode.localeCompare(b.arcadeCode));
 
 export const TAG_BY_ID: Record<string, TagDef> = Object.fromEntries(
   TAG_CATALOG.map((t) => [t.tagId, t])

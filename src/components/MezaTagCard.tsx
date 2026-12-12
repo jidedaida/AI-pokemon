@@ -389,9 +389,22 @@ export const MezaTagCard: React.FC<MezaTagCardProps> = ({
                     }}
                   />
 
+                  {tag.isOfficialSuperstar && tag.officialSeriesVol && (
+                    <div className="absolute top-2.5 left-1/2 -translate-x-1/2 z-20 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-neutral-950 via-amber-950 to-neutral-950 border border-amber-300/90 shadow-[0_2px_8px_rgba(251,191,36,0.55)] flex items-center gap-1 whitespace-nowrap">
+                      <span className="text-[8.5px] font-black tracking-wider text-amber-300">
+                        ★ 明耀之星 · 第{tag.officialSeriesVol}弹
+                      </span>
+                    </div>
+                  )}
+
                   {tag.mechanic && (
-                    <div className="absolute top-5 right-4 z-20">
+                    <div className="absolute top-8 right-3.5 z-20 flex flex-col items-end gap-0.5">
                       <MechanicMedal mechanic={tag.mechanic} />
+                      {tag.mechanicLabel && (
+                        <span className="px-1.5 py-0.5 rounded bg-neutral-950/90 border border-amber-300/70 text-[8px] font-black text-amber-200 whitespace-nowrap shadow">
+                          {tag.mechanicLabel}
+                        </span>
+                      )}
                     </div>
                   )}
 
@@ -497,9 +510,9 @@ export const MezaTagCard: React.FC<MezaTagCardProps> = ({
                     className="text-[6.5px] leading-[1.25] text-neutral-600 font-semibold select-none flex flex-col gap-0.5"
                     style={{ writingMode: 'vertical-rl' }}
                   >
-                    <span>©Pokémon Fan</span>
-                    <span>MEZASTAR H5</span>
-                    <span>FAN-MADE</span>
+                    <span>©Pokémon</span>
+                    <span>{tag.isOfficialSuperstar ? `明耀之星 第${tag.officialSeriesVol}弹` : 'MEZASTAR H5'}</span>
+                    <span>{tag.isOfficialSuperstar ? 'SUPERSTAR 6★' : 'FAN-MADE'}</span>
                   </div>
                   <MezaRealQrCode seed={`${tag.tagId}-${serialNo ?? tag.arcadeCode}`} size={54} />
                 </div>
@@ -718,8 +731,14 @@ export const MezaTagCard: React.FC<MezaTagCardProps> = ({
             <div className={`pointer-events-none absolute inset-0 opacity-65 mix-blend-screen ${spec.foilClass}`} />
           )}
 
+          {tag.isOfficialSuperstar && tag.officialSeriesVol && (
+            <div className="absolute top-1 left-1/2 -translate-x-1/2 z-20 px-1.5 py-[1px] rounded-full bg-neutral-950/90 border border-amber-300/80 text-[6.5px] font-black text-amber-300 whitespace-nowrap shadow">
+              明耀第{tag.officialSeriesVol}弹
+            </div>
+          )}
+
           {tag.mechanic && (
-            <div className="absolute top-2.5 right-2 z-20">
+            <div className="absolute top-3.5 right-2 z-20">
               <MechanicMedal mechanic={tag.mechanic} compact />
             </div>
           )}

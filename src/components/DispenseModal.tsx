@@ -12,6 +12,7 @@ interface DispenseModalProps {
   isNew: boolean;
   discoveredCount: number;
   totalCatalogCount: number;
+  customDropBanner?: string;
   onConfirm: () => void;
 }
 
@@ -26,6 +27,7 @@ export const DispenseModal: React.FC<DispenseModalProps> = ({
   isNew,
   discoveredCount,
   totalCatalogCount,
+  customDropBanner,
   onConfirm,
 }) => {
   const [stage, setStage] = useState<'dropping' | 'showcase'>('dropping');
@@ -45,6 +47,15 @@ export const DispenseModal: React.FC<DispenseModalProps> = ({
     };
   }, [tag]);
 
+  useEffect(() => {
+    if (stage !== 'showcase') return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onConfirm();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [stage, onConfirm]);
+
   const isSuperstar = tag.rarity >= 6;
   const ballDef = BALL_CATALOG[owned.obtainedBall];
 
@@ -54,7 +65,7 @@ export const DispenseModal: React.FC<DispenseModalProps> = ({
         /* ==================== 阶段 1：出卡口翻盖顶开 + 卡牌掉落动画 ==================== */
         <div className="flex flex-col items-center justify-center w-full max-w-sm">
           <div className="mb-3 px-4 py-1 rounded-full bg-gradient-to-r from-amber-300 via-fuchsia-400 to-cyan-300 text-slate-950 text-xs font-black tracking-widest shadow-[0_0_24px_rgba(250,204,21,0.85)] animate-pulse">
-            ★ 捕获成功！出卡口正在掉落实体星盘 ★
+            {customDropBanner ?? '★ 捕获成功！出卡口正在掉落实体星盘 ★'}
           </div>
 
           {/* 仿真游艺机白色下机身出卡口特写 */}
