@@ -391,16 +391,18 @@ export const MezaTagCard: React.FC<MezaTagCardProps> = ({
                 <div className="relative w-full h-full rounded-t-[999px] rounded-b-[42px] overflow-hidden flex flex-col justify-between">
                   {tag.illustration ? (
                     <>
-                      {/* 明星宝可梦专属全幅手绘插画卡面 */}
+                      {/* 明星宝可梦专属全幅手绘插画卡面（逐卡主视觉焦点防遮挡） */}
+                      <div className="pointer-events-none absolute inset-0 bg-neutral-950" />
                       <img
                         src={tag.illustration}
                         alt={tag.name}
                         draggable={false}
                         decoding="async"
                         onError={(e) => handleCardImgError(e, tag.speciesId)}
-                        className="pointer-events-none absolute inset-x-0 top-0 h-[76%] w-full object-cover object-center"
+                        style={{ objectPosition: tag.illustrationFocus ?? '50% 42%' }}
+                        className="pointer-events-none absolute inset-x-0 top-0 h-[70%] w-full object-cover"
                       />
-                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/15 via-transparent 55% to-neutral-950/90" />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/10 via-transparent 58% to-neutral-950/90" />
                     </>
                   ) : (
                     <MezaPopStarburstBg rarity={tag.rarity} shellType={tag.shellType} />
@@ -409,7 +411,7 @@ export const MezaTagCard: React.FC<MezaTagCardProps> = ({
                   {spec.foilClass && (
                     <div
                       className={`pointer-events-none absolute inset-0 mix-blend-screen ${
-                        tag.illustration ? 'opacity-45' : 'opacity-75'
+                        tag.illustration ? 'opacity-35' : 'opacity-75'
                       } ${spec.foilClass}`}
                     />
                   )}
@@ -422,15 +424,7 @@ export const MezaTagCard: React.FC<MezaTagCardProps> = ({
                     }}
                   />
 
-                  {tag.isOfficialSuperstar && tag.officialSeriesVol && (
-                    <div className="absolute top-2.5 left-1/2 -translate-x-1/2 z-20 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-neutral-950 via-amber-950 to-neutral-950 border border-amber-300/90 shadow-[0_2px_8px_rgba(251,191,36,0.55)] flex items-center gap-1 whitespace-nowrap">
-                      <span className="text-[8.5px] font-black tracking-wider text-amber-300">
-                        ★ 星光第{tag.officialSeriesVol}弹
-                      </span>
-                    </div>
-                  )}
-
-                  {tag.mechanic && (
+                  {!tag.isOfficialSuperstar && tag.mechanic && (
                     <div className="absolute top-8 right-3.5 z-20 flex flex-col items-end gap-0.5">
                       <MechanicMedal mechanic={tag.mechanic} />
                       {tag.mechanicLabel && (
@@ -548,8 +542,8 @@ export const MezaTagCard: React.FC<MezaTagCardProps> = ({
                     style={{ writingMode: 'vertical-rl' }}
                   >
                     <span>©Pokémon</span>
-                    <span>{tag.isOfficialSuperstar ? `星光第${tag.officialSeriesVol}弹` : 'ARCADE H5'}</span>
-                    <span>{tag.isOfficialSuperstar ? 'SUPERSTAR 6★' : 'FAN-MADE'}</span>
+                    <span>{tag.isOfficialSuperstar ? '★ SUPERSTAR' : 'ARCADE H5'}</span>
+                    <span>{tag.isOfficialSuperstar ? 'SPECIAL ART' : 'FAN-MADE'}</span>
                   </div>
                   <MezaRealQrCode seed={`${tag.tagId}-${serialNo ?? tag.arcadeCode}`} size={54} />
                 </div>
@@ -764,15 +758,17 @@ export const MezaTagCard: React.FC<MezaTagCardProps> = ({
         <div className="relative w-full h-full rounded-t-[999px] rounded-b-[26px] overflow-hidden flex flex-col justify-between">
           {tag.illustration ? (
             <>
+              <div className="pointer-events-none absolute inset-0 bg-neutral-950" />
               <img
                 src={tag.illustration}
                 alt={tag.name}
                 draggable={false}
                 decoding="async"
                 onError={(e) => handleCardImgError(e, tag.speciesId)}
-                className="pointer-events-none absolute inset-x-0 top-0 h-[76%] w-full object-cover object-center"
+                style={{ objectPosition: tag.illustrationFocus ?? '50% 42%' }}
+                className="pointer-events-none absolute inset-x-0 top-0 h-[70%] w-full object-cover"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/15 via-transparent 58% to-neutral-950/90" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/10 via-transparent 58% to-neutral-950/90" />
             </>
           ) : (
             <MezaPopStarburstBg rarity={tag.rarity} shellType={tag.shellType} />
@@ -781,18 +777,12 @@ export const MezaTagCard: React.FC<MezaTagCardProps> = ({
           {spec.foilClass && (
             <div
               className={`pointer-events-none absolute inset-0 mix-blend-screen ${
-                tag.illustration ? 'opacity-40' : 'opacity-65'
+                tag.illustration ? 'opacity-30' : 'opacity-65'
               } ${spec.foilClass}`}
             />
           )}
 
-          {tag.isOfficialSuperstar && tag.officialSeriesVol && (
-            <div className="absolute top-1 left-1/2 -translate-x-1/2 z-20 px-1.5 py-[1px] rounded-full bg-neutral-950/90 border border-amber-300/80 text-[6.5px] font-black text-amber-300 whitespace-nowrap shadow">
-              星光第{tag.officialSeriesVol}弹
-            </div>
-          )}
-
-          {tag.mechanic && (
+          {!tag.isOfficialSuperstar && tag.mechanic && (
             <div className="absolute top-3.5 right-2 z-20">
               <MechanicMedal mechanic={tag.mechanic} compact />
             </div>

@@ -452,7 +452,7 @@ export function App() {
               className="arcade-btn w-full min-h-[40px] py-2 px-3 rounded-xl font-bold text-xs text-slate-100 bg-slate-950/90 hover:bg-slate-900 border border-white/20 flex items-center justify-center gap-2 cursor-pointer tabular-nums"
             >
               <BookOpen className="w-4 h-4 text-cyan-300" />
-              <span>前三弹明星图鉴 & 星盘册</span>
+              <span>明星图鉴 & 星盘册</span>
               <span className="px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-200 text-[10px] font-black">
                 {save.discoveredTagIds.length}/{TAG_CATALOG.length}
               </span>

@@ -72,13 +72,13 @@ export interface TagDef {
   artwork: string;
   /** 明星宝可梦专属卡面插画（全幅渲染） */
   illustration?: string;
+  /** 明星宝可梦插画主体焦点坐标（CSS object-position，如 '50% 40%'） */
+  illustrationFocus?: string;
   model3d?: string;
   cry: string;
   description: string;
-  /** 是否为星光前三弹 6★ 明星宝可梦 */
+  /** 是否为 6★ 明星宝可梦 */
   isOfficialSuperstar?: boolean;
-  /** 星光系列弹次（1/2/3） */
-  officialSeriesVol?: 1 | 2 | 3;
 }
 
 export interface OwnedTag {

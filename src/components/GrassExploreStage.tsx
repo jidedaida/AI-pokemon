@@ -209,7 +209,7 @@ export const GrassExploreStage: React.FC<GrassExploreStageProps> = ({
                 花费 <span className="text-amber-300 tabular-nums">{GRASS_EXPLORE_COST} 游戏币</span> 探索神秘草丛
               </div>
               <div className="text-[11px] text-emerald-200 mt-0.5">
-                {TAG_CATALOG.length} 只宝可梦随机现身（含前三弹 6★ 明星）
+                {TAG_CATALOG.length} 只宝可梦随机现身（含 6★ 明星宝可梦）
               </div>
             </div>
 

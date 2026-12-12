@@ -1,12 +1,8 @@
-import type { PokemonType, SpecialMechanic } from '../types/game';
+import type { PokemonType } from '../types/game';
 
 export interface OfficialMezastarSuperstar {
-  /** 官方星盘编号（1-1-001 ~ 1-3-010） */
+  /** 明星星盘编号 */
   arcadeCode: string;
-  /** 所属弹次（1 / 2 / 3） */
-  vol: 1 | 2 | 3;
-  /** 弹次中文名称 */
-  series: string;
   /** 全国图鉴编号 */
   speciesId: number;
   slug: string;
@@ -17,22 +13,17 @@ export interface OfficialMezastarSuperstar {
   /** [HP, 攻击, 特攻, 防御, 特防, 速度] */
   stats: [number, number, number, number, number, number];
   move: [string, PokemonType, 'Physical' | 'Special', number];
-  mechanic: SpecialMechanic;
-  mechanicLabel?: string;
+  /** 专属插画主体焦点坐标（CSS object-position） */
+  illustrationFocus: string;
 }
 
 /**
- * 游艺机星光系列前三弹 30 只 6★ 明星宝可梦（黑盘）
- * - 第 1 弹：1-1-001 ~ 1-1-010
- * - 第 2 弹：1-2-001 ~ 1-2-010
- * - 第 3 弹：1-3-001 ~ 1-3-010
+ * 30 只 6★ 明星宝可梦（黑盘 · 专属插画）
+ * 仅保留专属插画卡面设定，极巨化 / Mega / Z 招式等附加机制已移除
  */
-export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
-  // ==================== 星光第 1 弹（1-1-001 ~ 1-1-010） ====================
+export const MEZASTAR_SUPERSTARS: OfficialMezastarSuperstar[] = [
   {
     arcadeCode: '1-1-001',
-    vol: 1,
-    series: '星光第1弹',
     speciesId: 150,
     slug: 'mewtwo',
     name: '超梦',
@@ -41,13 +32,10 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
     types: ['Psychic'],
     stats: [182, 138, 186, 118, 118, 162],
     move: ['精神击破', 'Psychic', 'Special', 155],
-    mechanic: 'DYNAMAX',
-    mechanicLabel: '极巨超能',
+    illustrationFocus: '70% 40%',
   },
   {
     arcadeCode: '1-1-002',
-    vol: 1,
-    series: '星光第1弹',
     speciesId: 151,
     slug: 'mew',
     name: '梦幻',
@@ -56,13 +44,10 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
     types: ['Psychic'],
     stats: [172, 132, 132, 132, 132, 132],
     move: ['精神强念', 'Psychic', 'Special', 145],
-    mechanic: 'Z_MOVE',
-    mechanicLabel: '起源超新星大爆炸',
+    illustrationFocus: '52% 44%',
   },
   {
     arcadeCode: '1-1-003',
-    vol: 1,
-    series: '星光第1弹',
     speciesId: 888,
     slug: 'zacian',
     name: '苍响',
@@ -71,13 +56,10 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
     types: ['Steel', 'Fairy'],
     stats: [168, 188, 108, 142, 142, 174],
     move: ['巨兽斩', 'Steel', 'Physical', 160],
-    mechanic: null,
-    mechanicLabel: '剑之王',
+    illustrationFocus: '50% 40%',
   },
   {
     arcadeCode: '1-1-004',
-    vol: 1,
-    series: '星光第1弹',
     speciesId: 889,
     slug: 'zamazenta',
     name: '藏玛然特',
@@ -86,13 +68,10 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
     types: ['Steel', 'Fighting'],
     stats: [174, 158, 106, 172, 172, 156],
     move: ['巨兽弹', 'Steel', 'Physical', 155],
-    mechanic: null,
-    mechanicLabel: '盾之王',
+    illustrationFocus: '54% 42%',
   },
   {
     arcadeCode: '1-1-005',
-    vol: 1,
-    series: '星光第1弹',
     speciesId: 248,
     slug: 'tyranitar',
     name: '班基拉斯',
@@ -101,13 +80,10 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
     types: ['Rock', 'Dark'],
     stats: [178, 164, 118, 138, 128, 92],
     move: ['尖石攻击', 'Rock', 'Physical', 148],
-    mechanic: 'DYNAMAX',
-    mechanicLabel: '极巨岩石',
+    illustrationFocus: '46% 42%',
   },
   {
     arcadeCode: '1-1-006',
-    vol: 1,
-    series: '星光第1弹',
     speciesId: 376,
     slug: 'metagross',
     name: '巨金怪',
@@ -116,13 +92,10 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
     types: ['Steel', 'Psychic'],
     stats: [162, 166, 122, 154, 118, 108],
     move: ['彗星拳', 'Steel', 'Physical', 145],
-    mechanic: 'MEGA',
-    mechanicLabel: '超级巨金怪',
+    illustrationFocus: '44% 42%',
   },
   {
     arcadeCode: '1-1-007',
-    vol: 1,
-    series: '星光第1弹',
     speciesId: 1008,
     slug: 'miraidon',
     name: '密勒顿',
@@ -131,12 +104,10 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
     types: ['Electric', 'Dragon'],
     stats: [174, 114, 172, 132, 142, 166],
     move: ['闪电猛冲', 'Electric', 'Special', 158],
-    mechanic: null,
+    illustrationFocus: '52% 38%',
   },
   {
     arcadeCode: '1-1-008',
-    vol: 1,
-    series: '星光第1弹',
     speciesId: 3,
     slug: 'venusaur',
     name: '妙蛙花',
@@ -145,13 +116,10 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
     types: ['Grass', 'Poison'],
     stats: [162, 112, 136, 116, 130, 112],
     move: ['飞叶风暴', 'Grass', 'Special', 146],
-    mechanic: 'MEGA',
-    mechanicLabel: '超级妙蛙花',
+    illustrationFocus: '52% 45%',
   },
   {
     arcadeCode: '1-1-009',
-    vol: 1,
-    series: '星光第1弹',
     speciesId: 6,
     slug: 'charizard',
     name: '喷火龙',
@@ -160,13 +128,10 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
     types: ['Fire', 'Flying'],
     stats: [164, 118, 146, 106, 112, 128],
     move: ['喷射火焰', 'Fire', 'Special', 150],
-    mechanic: 'MEGA',
-    mechanicLabel: '超级喷火龙X',
+    illustrationFocus: '64% 38%',
   },
   {
     arcadeCode: '1-1-010',
-    vol: 1,
-    series: '星光第1弹',
     speciesId: 9,
     slug: 'blastoise',
     name: '水箭龟',
@@ -175,15 +140,10 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
     types: ['Water'],
     stats: [162, 114, 124, 134, 138, 108],
     move: ['水炮', 'Water', 'Special', 146],
-    mechanic: 'MEGA',
-    mechanicLabel: '超级水箭龟',
+    illustrationFocus: '46% 42%',
   },
-
-  // ==================== 星光第 2 弹（1-2-001 ~ 1-2-010） ====================
   {
     arcadeCode: '1-2-001',
-    vol: 2,
-    series: '星光第2弹',
     speciesId: 382,
     slug: 'kyogre',
     name: '盖欧卡',
@@ -192,12 +152,10 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
     types: ['Water'],
     stats: [180, 126, 182, 118, 166, 120],
     move: ['根源波动', 'Water', 'Special', 158],
-    mechanic: null,
+    illustrationFocus: '14% 42%',
   },
   {
     arcadeCode: '1-2-002',
-    vol: 2,
-    series: '星光第2弹',
     speciesId: 383,
     slug: 'groudon',
     name: '固拉多',
@@ -206,12 +164,10 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
     types: ['Ground'],
     stats: [180, 182, 126, 166, 118, 120],
     move: ['断崖之剑', 'Ground', 'Physical', 158],
-    mechanic: null,
+    illustrationFocus: '30% 42%',
   },
   {
     arcadeCode: '1-2-003',
-    vol: 2,
-    series: '星光第2弹',
     speciesId: 1007,
     slug: 'koraidon',
     name: '故勒顿',
@@ -220,12 +176,10 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
     types: ['Fighting', 'Dragon'],
     stats: [174, 172, 114, 142, 132, 166],
     move: ['全开猛撞', 'Fighting', 'Physical', 158],
-    mechanic: null,
+    illustrationFocus: '80% 40%',
   },
   {
     arcadeCode: '1-2-004',
-    vol: 2,
-    series: '星光第2弹',
     speciesId: 25,
     slug: 'pikachu',
     name: '皮卡丘',
@@ -234,13 +188,10 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
     types: ['Electric'],
     stats: [142, 118, 128, 92, 98, 148],
     move: ['十万伏特', 'Electric', 'Special', 142],
-    mechanic: 'Z_MOVE',
-    mechanicLabel: '千万伏特',
+    illustrationFocus: '56% 44%',
   },
   {
     arcadeCode: '1-2-005',
-    vol: 2,
-    series: '星光第2弹',
     speciesId: 143,
     slug: 'snorlax',
     name: '卡比兽',
@@ -249,13 +200,10 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
     types: ['Normal'],
     stats: [206, 146, 92, 104, 142, 64],
     move: ['终极冲击', 'Normal', 'Physical', 150],
-    mechanic: 'DYNAMAX',
-    mechanicLabel: '超极巨资源再生',
+    illustrationFocus: '50% 42%',
   },
   {
     arcadeCode: '1-2-006',
-    vol: 2,
-    series: '星光第2弹',
     speciesId: 784,
     slug: 'kommo-o',
     name: '杖尾鳞甲龙',
@@ -264,13 +212,10 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
     types: ['Dragon', 'Fighting'],
     stats: [158, 142, 136, 152, 138, 122],
     move: ['鳞片噪音', 'Dragon', 'Special', 146],
-    mechanic: 'Z_MOVE',
-    mechanicLabel: '炽魂热舞烈音爆',
+    illustrationFocus: '14% 42%',
   },
   {
     arcadeCode: '1-2-007',
-    vol: 2,
-    series: '星光第2弹',
     speciesId: 282,
     slug: 'gardevoir',
     name: '沙奈朵',
@@ -279,13 +224,10 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
     types: ['Psychic', 'Fairy'],
     stats: [152, 98, 162, 102, 146, 116],
     move: ['月亮之力', 'Fairy', 'Special', 146],
-    mechanic: 'MEGA',
-    mechanicLabel: '超级沙奈朵',
+    illustrationFocus: '56% 38%',
   },
   {
     arcadeCode: '1-2-008',
-    vol: 2,
-    series: '星光第2弹',
     speciesId: 643,
     slug: 'reshiram',
     name: '莱希拉姆',
@@ -294,12 +236,10 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
     types: ['Dragon', 'Fire'],
     stats: [176, 146, 178, 128, 146, 122],
     move: ['青焰', 'Fire', 'Special', 156],
-    mechanic: null,
+    illustrationFocus: '14% 40%',
   },
   {
     arcadeCode: '1-2-009',
-    vol: 2,
-    series: '星光第2弹',
     speciesId: 644,
     slug: 'zekrom',
     name: '捷克罗姆',
@@ -308,12 +248,10 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
     types: ['Dragon', 'Electric'],
     stats: [176, 178, 146, 146, 128, 122],
     move: ['雷击', 'Electric', 'Physical', 156],
-    mechanic: null,
+    illustrationFocus: '50% 38%',
   },
   {
     arcadeCode: '1-2-010',
-    vol: 2,
-    series: '星光第2弹',
     speciesId: 646,
     slug: 'kyurem',
     name: '酋雷姆',
@@ -322,14 +260,10 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
     types: ['Dragon', 'Ice'],
     stats: [190, 158, 158, 122, 122, 126],
     move: ['冰封世界', 'Ice', 'Special', 152],
-    mechanic: null,
+    illustrationFocus: '18% 40%',
   },
-
-  // ==================== 星光第 3 弹（1-3-001 ~ 1-3-010） ====================
   {
     arcadeCode: '1-3-001',
-    vol: 3,
-    series: '星光第3弹',
     speciesId: 249,
     slug: 'lugia',
     name: '洛奇亚',
@@ -338,13 +272,10 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
     types: ['Psychic', 'Flying'],
     stats: [182, 122, 126, 162, 180, 140],
     move: ['气旋攻击', 'Flying', 'Special', 154],
-    mechanic: 'DYNAMAX',
-    mechanicLabel: '极巨飞冲',
+    illustrationFocus: '44% 38%',
   },
   {
     arcadeCode: '1-3-002',
-    vol: 3,
-    series: '星光第3弹',
     speciesId: 250,
     slug: 'ho-oh',
     name: '凤王',
@@ -353,13 +284,10 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
     types: ['Fire', 'Flying'],
     stats: [182, 162, 140, 122, 180, 122],
     move: ['神圣之火', 'Fire', 'Physical', 156],
-    mechanic: 'DYNAMAX',
-    mechanicLabel: '极巨火爆',
+    illustrationFocus: '28% 40%',
   },
   {
     arcadeCode: '1-3-003',
-    vol: 3,
-    series: '星光第3弹',
     speciesId: 791,
     slug: 'solgaleo',
     name: '索尔迦雷欧',
@@ -368,13 +296,10 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
     types: ['Psychic', 'Steel'],
     stats: [194, 166, 140, 138, 122, 130],
     move: ['流星闪冲', 'Steel', 'Physical', 156],
-    mechanic: 'Z_MOVE',
-    mechanicLabel: '日光回旋下苍穹',
+    illustrationFocus: '34% 42%',
   },
   {
     arcadeCode: '1-3-004',
-    vol: 3,
-    series: '星光第3弹',
     speciesId: 792,
     slug: 'lunala',
     name: '露奈雅拉',
@@ -383,13 +308,10 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
     types: ['Psychic', 'Ghost'],
     stats: [194, 140, 166, 122, 138, 130],
     move: ['暗影之光', 'Ghost', 'Special', 156],
-    mechanic: 'Z_MOVE',
-    mechanicLabel: '月华飞溅落灵霄',
+    illustrationFocus: '76% 42%',
   },
   {
     arcadeCode: '1-3-005',
-    vol: 3,
-    series: '星光第3弹',
     speciesId: 658,
     slug: 'greninja',
     name: '甲贺忍蛙',
@@ -398,13 +320,10 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
     types: ['Water', 'Dark'],
     stats: [154, 128, 142, 102, 106, 158],
     move: ['飞水手里剑', 'Water', 'Special', 146],
-    mechanic: 'Z_MOVE',
-    mechanicLabel: '超级水流大漩涡',
+    illustrationFocus: '38% 42%',
   },
   {
     arcadeCode: '1-3-006',
-    vol: 3,
-    series: '星光第3弹',
     speciesId: 807,
     slug: 'zeraora',
     name: '捷拉奥拉',
@@ -413,13 +332,10 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
     types: ['Electric'],
     stats: [162, 148, 134, 108, 112, 174],
     move: ['等离子闪电拳', 'Electric', 'Physical', 150],
-    mechanic: 'Z_MOVE',
-    mechanicLabel: '终极伏特狂雷闪',
+    illustrationFocus: '72% 42%',
   },
   {
     arcadeCode: '1-3-007',
-    vol: 3,
-    series: '星光第3弹',
     speciesId: 890,
     slug: 'eternatus',
     name: '无极汰那',
@@ -428,13 +344,10 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
     types: ['Poison', 'Dragon'],
     stats: [202, 118, 178, 128, 128, 162],
     move: ['极巨炮', 'Dragon', 'Special', 160],
-    mechanic: 'DYNAMAX',
-    mechanicLabel: '无极光束',
+    illustrationFocus: '50% 42%',
   },
   {
     arcadeCode: '1-3-008',
-    vol: 3,
-    series: '星光第3弹',
     speciesId: 647,
     slug: 'keldeo',
     name: '凯路迪欧',
@@ -443,13 +356,10 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
     types: ['Water', 'Fighting'],
     stats: [164, 108, 162, 122, 122, 142],
     move: ['神秘之剑', 'Fighting', 'Special', 148],
-    mechanic: 'DYNAMAX',
-    mechanicLabel: '极巨水流',
+    illustrationFocus: '16% 42%',
   },
   {
     arcadeCode: '1-3-009',
-    vol: 3,
-    series: '星光第3弹',
     speciesId: 861,
     slug: 'grimmsnarl',
     name: '长毛巨魔',
@@ -458,13 +368,10 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
     types: ['Dark', 'Fairy'],
     stats: [168, 152, 122, 102, 112, 96],
     move: ['灵魂冲击', 'Fairy', 'Physical', 144],
-    mechanic: 'DYNAMAX',
-    mechanicLabel: '超极巨睡魔降临',
+    illustrationFocus: '68% 36%',
   },
   {
     arcadeCode: '1-3-010',
-    vol: 3,
-    series: '星光第3弹',
     speciesId: 718,
     slug: 'zygarde',
     name: '基格尔德',
@@ -473,7 +380,6 @@ export const MEZASTAR_VOL1_TO_3_SUPERSTARS: OfficialMezastarSuperstar[] = [
     types: ['Dragon', 'Ground'],
     stats: [192, 142, 128, 154, 130, 126],
     move: ['核心惩罚者', 'Dragon', 'Special', 156],
-    mechanic: 'BOND',
-    mechanicLabel: '群聚变形·完全体',
+    illustrationFocus: '54% 42%',
   },
 ];

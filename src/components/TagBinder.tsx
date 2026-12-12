@@ -13,7 +13,7 @@ interface TagBinderProps {
   onResetSave: () => void;
 }
 
-type RarityFilter = 'all' | 'superstar' | 'vol1' | 'vol2' | 'vol3' | 'owned' | TagRarity;
+type RarityFilter = 'all' | 'superstar' | 'owned' | TagRarity;
 
 export const TagBinder: React.FC<TagBinderProps> = ({
   save,
@@ -47,9 +47,6 @@ export const TagBinder: React.FC<TagBinderProps> = ({
         const t = TAG_BY_ID[o.tagId];
         if (!t) return false;
         if (rarityFilter === 'superstar' && !t.isOfficialSuperstar) return false;
-        if (rarityFilter === 'vol1' && t.officialSeriesVol !== 1) return false;
-        if (rarityFilter === 'vol2' && t.officialSeriesVol !== 2) return false;
-        if (rarityFilter === 'vol3' && t.officialSeriesVol !== 3) return false;
         if (typeof rarityFilter === 'number' && t.rarity !== rarityFilter) return false;
         if (q) {
           return (
@@ -73,15 +70,9 @@ export const TagBinder: React.FC<TagBinderProps> = ({
 
   const filteredPokedex = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const source =
-      rarityFilter === 'superstar' || rarityFilter === 'vol1' || rarityFilter === 'vol2' || rarityFilter === 'vol3'
-        ? MEZASTAR_SUPERSTAR_TAGS
-        : TAG_CATALOG;
+    const source = rarityFilter === 'superstar' ? MEZASTAR_SUPERSTAR_TAGS : TAG_CATALOG;
     return source.filter((t) => {
       if (rarityFilter === 'owned' && !discoveredSet.has(t.tagId)) return false;
-      if (rarityFilter === 'vol1' && t.officialSeriesVol !== 1) return false;
-      if (rarityFilter === 'vol2' && t.officialSeriesVol !== 2) return false;
-      if (rarityFilter === 'vol3' && t.officialSeriesVol !== 3) return false;
       if (typeof rarityFilter === 'number' && t.rarity !== rarityFilter) return false;
       if (q) {
         return (
@@ -178,7 +169,7 @@ export const TagBinder: React.FC<TagBinderProps> = ({
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="搜索名称或编号（喷火龙、1-1-001）"
+              placeholder="搜索名称或编号（喷火龙、超梦、150）"
               className="w-full pl-8 pr-8 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder:text-slate-400 focus:outline-none focus:border-cyan-400"
             />
             {query && (
@@ -196,10 +187,7 @@ export const TagBinder: React.FC<TagBinderProps> = ({
           <div className="flex items-center gap-1 overflow-x-auto pb-0.5">
             {(
               [
-                { id: 'superstar' as const, label: `★前三弹明星(${MEZASTAR_SUPERSTAR_TAGS.length})` },
-                { id: 'vol1' as const, label: '第1弹(10)' },
-                { id: 'vol2' as const, label: '第2弹(10)' },
-                { id: 'vol3' as const, label: '第3弹(10)' },
+                { id: 'superstar' as const, label: `★明星宝可梦(${MEZASTAR_SUPERSTAR_TAGS.length})` },
                 { id: 'all' as const, label: `全部(${TAG_CATALOG.length})` },
                 { id: 6 as const, label: `6★(${TAG_CATALOG.filter((t) => t.rarity === 6).length})` },
                 { id: 5 as const, label: `5★(${TAG_CATALOG.filter((t) => t.rarity === 5).length})` },
@@ -292,6 +280,7 @@ export const TagBinder: React.FC<TagBinderProps> = ({
                       onError={(e) => {
                         e.currentTarget.style.display = 'none';
                       }}
+                      style={{ objectPosition: tag.illustrationFocus ?? '50% 42%' }}
                       className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-35 grayscale-[55%]"
                     />
                   )}
@@ -316,7 +305,7 @@ export const TagBinder: React.FC<TagBinderProps> = ({
                     />
                   ) : (
                     <div className="relative z-10 px-2 py-0.5 rounded-full bg-slate-950/75 border border-amber-300/40 text-[9px] font-black text-amber-200">
-                      星光第{tag.officialSeriesVol}弹
+                      ★ 明星宝可梦
                     </div>
                   )}
                   <div className="relative z-10 bg-slate-950/75 px-2 py-0.5 rounded-xl">
