@@ -38,6 +38,7 @@ import { DispenseModal } from './DispenseModal';
 import { MashGauge } from './MashGauge';
 import { MezaTagCard } from './MezaTagCard';
 import { ParticleCanvas, type VfxBurst } from './ParticleCanvas';
+import { GalarBattleArena3D } from './GalarBattleArena3D';
 import { Pokemon3DViewer } from './Pokemon3DViewer';
 
 export interface CabinetBattleSignal {
@@ -796,11 +797,22 @@ export const BattleStage: React.FC<BattleStageProps> = ({
         shaking ? 'animate-screen-shake' : ''
       }`}
     >
-      {/* ==================== 上半部：2.5D 街机对战主屏 (58%，分层无遮挡) ==================== */}
+      {/* ==================== 上半部：剑盾伽勒尔 3D 超级竞技场对战主屏 (58%，分层无遮挡) ==================== */}
       <div
         className="relative flex-[58] min-h-0 flex flex-col justify-between overflow-hidden border-b-2 border-cyan-500/40 crt-scanlines"
         style={{ background: area.arenaBg }}
       >
+        <GalarBattleArena3D
+          areaId={area.id}
+          intensity={
+            phase === 'mash_attack' || phase === 'catch_prompt' || phase === 'ball_roulette'
+              ? 'fever'
+              : isCombatDuel
+              ? 'duel'
+              : 'idle'
+          }
+        />
+        <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-slate-950/35 via-transparent 42% to-slate-950/45" />
         <ParticleCanvas burst={vfxBurst} />
 
         {/* 顶部 HUD（统一玻璃栏 + tabular-nums） */}

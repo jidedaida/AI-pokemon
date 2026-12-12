@@ -3,6 +3,7 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { ContactShadows, Environment, Lightformer, OrbitControls, RoundedBox } from '@react-three/drei';
 import * as THREE from 'three';
 import type { ArcadeButtonId } from '../engine/arcadeBus';
+import { ClassicArcadeHallDecor } from './ClassicArcadeHallDecor';
 
 export type CabinetCameraMode = 'front' | 'angled' | 'orbit';
 
@@ -1346,20 +1347,23 @@ export const ArcadeCabinet3DScene: React.FC<ArcadeCabinet3DSceneProps> = (props)
 
       <MezastarCabinetMesh {...props} />
 
+      {/* 两侧经典街机厅纯装饰框体（拳皇 '97 / 三国志Ⅱ / 街头霸王 II / 合金弹头，无需交互） */}
+      <ClassicArcadeHallDecor />
+
       {/* 暗色反光电玩厅地板 + 柔影 + 霓虹网格 */}
       <mesh position={[0, -3.45, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-        <circleGeometry args={[16, 48]} />
+        <circleGeometry args={[22, 56]} />
         <meshStandardMaterial color="#070b14" roughness={0.28} metalness={0.55} />
       </mesh>
-      <ContactShadows position={[0, -3.44, 0]} opacity={0.72} scale={12} blur={2.2} far={5} />
-      <gridHelper args={[24, 28, '#1d4ed8', '#0f172a']} position={[0, -3.43, 0]} />
+      <ContactShadows position={[0, -3.44, 0]} opacity={0.72} scale={20} blur={2.2} far={6} />
+      <gridHelper args={[32, 36, '#1d4ed8', '#0f172a']} position={[0, -3.43, 0]} />
 
       {props.cameraMode === 'orbit' && (
         <OrbitControls
           enableDamping
           dampingFactor={0.07}
           minDistance={4.8}
-          maxDistance={13.5}
+          maxDistance={15.5}
           maxPolarAngle={Math.PI * 0.54}
           target={[0, -0.05, 0]}
         />
